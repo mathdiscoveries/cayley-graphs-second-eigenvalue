@@ -1,0 +1,40 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Li-Xia-Zhou (JCTA 2024) Symmetric-Group Cayley Spectral Conjectures: Conjecture 4.1 Proved for All Odd n >= 7 and Conjecture 6.1 Refuted for Infinitely Many Odd n (Lean 4 Formalization)",
+  "description": "Lean 4.35 + Mathlib formalization resolving Conjecture 4.1 (all odd n >= 7) and refuting strict Conjecture 6.1 (n = 23 counterexample, exact tie criterion S(O) = 1, uniqueness for odd n <= 23, and infinite family n = a! - a + 3 for even a >= 4) of Li, Xia, and Zhou (JCTA 2024, arXiv:2302.04022v1), covering 23 compared theorems and 83 public declarations with zero sorry, zero native_decide, and standard axioms only. Companion paper: 8 of 9 main results in Lean (89%) + 1 by exact certificate. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "algebraic graph theory",
+    "Cayley graphs",
+    "symmetric group"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/cayley-graphs-second-eigenvalue",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.1016/j.jcta.2024.105885",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1090/tran/8155",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+}

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+type: software
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+title: "Li-Xia-Zhou (JCTA 2024) Symmetric-Group Cayley Spectral Conjectures: Conjecture 4.1 Proved for All Odd n >= 7 and Conjecture 6.1 Refuted for Infinitely Many Odd n (Lean 4 Formalization)"
+authors:
+  - family-names: "Hughes"
+    given-names: "Tyler B."
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+version: "v1.0.0"
+date-released: "2026-11-26"
+license: "Apache-2.0"
+repository-code: "https://github.com/mathdiscoveries/cayley-graphs-second-eigenvalue"
+url: "https://mathdiscoveries.org/results/cayley-graphs-second-eigenvalue"

@@ -1,0 +1,101 @@
+module
+
+import CayleyGraphsSecondEigenvalue
+
+/-!
+# CayleyGraphsSecondEigenvalue Verification Entrypoint
+
+Every theorem of the frozen `Spec.lean` is proved in `CayleyGraphsSecondEigenvalue.Basic`
+with an identical statement (checked by the kernel Spec comparator). Each axiom
+footprint printed below must be a subset of `{propext, Classical.choice, Quot.sound}`
+(`allow_native_decide: false`).
+
+Attribution: AI research agents built and directed by Tyler B. Hughes.
+-/
+
+#print axioms CayleyGraphsSecondEigenvalue.conjecture_4_1
+#print axioms CayleyGraphsSecondEigenvalue.conjecture_4_1_identity
+#print axioms CayleyGraphsSecondEigenvalue.F41_boundary
+#print axioms CayleyGraphsSecondEigenvalue.F41_pos
+#print axioms CayleyGraphsSecondEigenvalue.conjecture_4_1_singleton
+#print axioms CayleyGraphsSecondEigenvalue.conjecture_6_1_false
+#print axioms CayleyGraphsSecondEigenvalue.conjecture_6_1_integrality
+#print axioms CayleyGraphsSecondEigenvalue.conjecture_6_1_differences
+#print axioms CayleyGraphsSecondEigenvalue.conjecture_6_1_weighted_average
+#print axioms CayleyGraphsSecondEigenvalue.conjecture_6_1_weak
+#print axioms CayleyGraphsSecondEigenvalue.conjecture_6_1_tie_iff
+#print axioms CayleyGraphsSecondEigenvalue.conjecture_6_1_tie_four_way
+#print axioms CayleyGraphsSecondEigenvalue.conjecture_6_1_even_gap
+#print axioms CayleyGraphsSecondEigenvalue.conjecture_6_1_classify_even
+#print axioms CayleyGraphsSecondEigenvalue.conjecture_6_1_classify_lt
+#print axioms CayleyGraphsSecondEigenvalue.conjecture_6_1_classify_gt
+#print axioms CayleyGraphsSecondEigenvalue.conjecture_6_1_classify_eq
+#print axioms CayleyGraphsSecondEigenvalue.conjecture_6_1_counterexample_23
+#print axioms CayleyGraphsSecondEigenvalue.conjecture_6_1_strict_le_21
+#print axioms CayleyGraphsSecondEigenvalue.conjecture_6_1_unique_23
+#print axioms CayleyGraphsSecondEigenvalue.conjecture_6_1_family
+#print axioms CayleyGraphsSecondEigenvalue.familyN_strictMono
+#print axioms CayleyGraphsSecondEigenvalue.conjecture_6_1_fails_infinitely_often
+#print axioms CayleyGraphsSecondEigenvalue.F41_eq
+#print axioms CayleyGraphsSecondEigenvalue.W_tie_int
+#print axioms CayleyGraphsSecondEigenvalue.P_term
+#print axioms CayleyGraphsSecondEigenvalue.V_noeven
+#print axioms CayleyGraphsSecondEigenvalue.O_sub
+
+-- Every remaining public lemma of `Basic.lean` (the proof helpers), so that the axiom
+-- printout covers the whole public surface of the library (paper gate full coverage).
+#print axioms CayleyGraphsSecondEigenvalue.nz_facts
+#print axioms CayleyGraphsSecondEigenvalue.cycleClassCard_eq
+#print axioms CayleyGraphsSecondEigenvalue.cycleClassCard_pos
+#print axioms CayleyGraphsSecondEigenvalue.factorial_four
+#print axioms CayleyGraphsSecondEigenvalue.factorial_five
+#print axioms CayleyGraphsSecondEigenvalue.cast_pred
+#print axioms CayleyGraphsSecondEigenvalue.even_pred_of_odd
+#print axioms CayleyGraphsSecondEigenvalue.cycleClassCard_pred
+#print axioms CayleyGraphsSecondEigenvalue.cycleClassCard_self
+#print axioms CayleyGraphsSecondEigenvalue.aux_F41_boundary
+#print axioms CayleyGraphsSecondEigenvalue.aux_F41_pos
+#print axioms CayleyGraphsSecondEigenvalue.aux_identity41
+#print axioms CayleyGraphsSecondEigenvalue.aux_singleton41
+#print axioms CayleyGraphsSecondEigenvalue.cycleClassCard_two
+#print axioms CayleyGraphsSecondEigenvalue.mid_one_sub
+#print axioms CayleyGraphsSecondEigenvalue.mid_H_sub_T
+#print axioms CayleyGraphsSecondEigenvalue.two_one_sub
+#print axioms CayleyGraphsSecondEigenvalue.two_T_sub_H
+#print axioms CayleyGraphsSecondEigenvalue.term61
+#print axioms CayleyGraphsSecondEigenvalue.bdry61
+#print axioms CayleyGraphsSecondEigenvalue.sum_split61
+#print axioms CayleyGraphsSecondEigenvalue.assemble61
+#print axioms CayleyGraphsSecondEigenvalue.sum_filter_J
+#print axioms CayleyGraphsSecondEigenvalue.delta_J
+#print axioms CayleyGraphsSecondEigenvalue.aux_differences
+#print axioms CayleyGraphsSecondEigenvalue.sum_int
+#print axioms CayleyGraphsSecondEigenvalue.nat_of_int_nonneg
+#print axioms CayleyGraphsSecondEigenvalue.cycleClassCard_int
+#print axioms CayleyGraphsSecondEigenvalue.chiH_pos
+#print axioms CayleyGraphsSecondEigenvalue.aux_integrality
+#print axioms CayleyGraphsSecondEigenvalue.aux_weighted_average
+#print axioms CayleyGraphsSecondEigenvalue.aux_weak
+#print axioms CayleyGraphsSecondEigenvalue.noeven_two
+#print axioms CayleyGraphsSecondEigenvalue.noeven_odd
+#print axioms CayleyGraphsSecondEigenvalue.noeven_eigs
+#print axioms CayleyGraphsSecondEigenvalue.sub_iff_noeven
+#print axioms CayleyGraphsSecondEigenvalue.tie_of_S1
+#print axioms CayleyGraphsSecondEigenvalue.aux_tie_iff
+#print axioms CayleyGraphsSecondEigenvalue.aux_classify_even
+#print axioms CayleyGraphsSecondEigenvalue.aux_classify_lt
+#print axioms CayleyGraphsSecondEigenvalue.aux_classify_gt
+#print axioms CayleyGraphsSecondEigenvalue.aux_even_gap
+#print axioms CayleyGraphsSecondEigenvalue.eig23_sgn
+#print axioms CayleyGraphsSecondEigenvalue.eig23_H
+#print axioms CayleyGraphsSecondEigenvalue.eig23_Hc
+#print axioms CayleyGraphsSecondEigenvalue.eig23_Tc
+#print axioms CayleyGraphsSecondEigenvalue.aux_counterexample_23
+#print axioms CayleyGraphsSecondEigenvalue.tieTerm_pos
+#print axioms CayleyGraphsSecondEigenvalue.tail21
+#print axioms CayleyGraphsSecondEigenvalue.tail23
+#print axioms CayleyGraphsSecondEigenvalue.aux_strict_le_21
+#print axioms CayleyGraphsSecondEigenvalue.aux_unique_23
+#print axioms CayleyGraphsSecondEigenvalue.fact_ge
+#print axioms CayleyGraphsSecondEigenvalue.familyN_facts
+#print axioms CayleyGraphsSecondEigenvalue.aux_family
