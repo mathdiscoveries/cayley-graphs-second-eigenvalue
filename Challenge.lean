@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. Released under the Apache 2.0 license.
+Attribution: AI research agents built and directed by Tyler B. Hughes.
+-/
 module
 
 public import Mathlib.Data.Rat.Defs
@@ -299,5 +303,133 @@ theorem conjecture_6_1_fails_infinitely_often :
       ¬ (cayleyEig chiHc n I < max61 n I)} := by
   sorry
 
+
+
+/-! ## Supplement theorems (`Supplement.lean`) -/
+
+/-- Theorem 6 (uniqueness and count at `n = 23`): among all `2^20 = 1048576` admissible
+sets at `n = 23`, equality in Conjecture 6.1 holds if and only if `I = {19, 22, 23}`. -/
+theorem conjecture_6_1_unique_23_count :
+    (∀ I : Finset ℕ, Admissible61 23 I →
+        (cayleyEig chiHc 23 I = max61 23 I ↔ I = {19, 22, 23})) ∧
+      ∃ s : Finset (Finset ℕ), (∀ I : Finset ℕ, I ∈ s ↔ Admissible61 23 I) ∧
+        s.card = 2 ^ 20 ∧ (2 : ℕ) ^ 20 = 1048576 := by
+  sorry
+
+/-- Theorem 7 (infinite factorial family, full specification): for even `a ≥ 4`, with
+`n_a = a! - a + 3` and `k_a = n_a - a = a! - 2a + 3`, every stated parity, range,
+admissibility, tie-sum, four-way tie, strict-failure, and strict-growth property holds. -/
+theorem conjecture_6_1_family_full (a : ℕ) (ha : Even a) (h4 : 4 ≤ a) :
+    familyN a - a = a.factorial - 2 * a + 3 ∧
+      Odd (familyN a) ∧ 23 ≤ familyN a ∧
+      Odd (familyN a - a) ∧ 3 ≤ familyN a - a ∧ familyN a - a ≤ familyN a - 4 ∧
+      Admissible61 (familyN a) {familyN a - a, familyN a - 1, familyN a} ∧
+      familyN a - (familyN a - a) = a ∧ familyN a + a - 3 = a.factorial ∧
+      tieSum (familyN a) {familyN a - a} = 1 ∧
+      cayleyEig chiSgn (familyN a) {familyN a - a, familyN a - 1, familyN a} =
+        cayleyEig chiHc (familyN a) {familyN a - a, familyN a - 1, familyN a} ∧
+      cayleyEig chiH (familyN a) {familyN a - a, familyN a - 1, familyN a} =
+        cayleyEig chiHc (familyN a) {familyN a - a, familyN a - 1, familyN a} ∧
+      cayleyEig chiTc (familyN a) {familyN a - a, familyN a - 1, familyN a} =
+        cayleyEig chiHc (familyN a) {familyN a - a, familyN a - 1, familyN a} ∧
+      ¬ (cayleyEig chiHc (familyN a) {familyN a - a, familyN a - 1, familyN a} <
+        max61 (familyN a) {familyN a - a, familyN a - 1, familyN a}) ∧
+      familyN a < familyN (a + 2) := by
+  sorry
+
+/-! ## Pure-kernel Murnaghan–Nakayama definitions and theorems (`Spectrum.lean`) -/
+
+/-- Partitions of `n` into parts at most `m`, as weakly decreasing lists of positive
+parts, listed in increasing lexicographic order; `fuel` must exceed `n`. -/
+def partsAux : ℕ → ℕ → ℕ → List (List ℕ)
+  | 0, _, _ => []
+  | fuel + 1, n, m =>
+    if n = 0 then [[]]
+    else (List.range (min n m)).flatMap fun i =>
+      (partsAux fuel (n - (i + 1)) (i + 1)).map fun l => (i + 1) :: l
+
+/-- All partitions of `n`. -/
+def parts (n : ℕ) : List (List ℕ) :=
+  partsAux (n + 1) n n
+
+/-- The conjugate partition: its `j`-th part counts the parts of `l` larger than `j`. -/
+def conjP (l : List ℕ) : List ℕ :=
+  (List.range (l.headD 0)).map fun j => (l.filter fun x => j < x).length
+
+/-- Product of the hook lengths `l_i - j + l'_j - i - 1` over the cells `(i, j)` of `l`
+(rows and columns counted from `0`). -/
+def hookProd (l : List ℕ) : ℕ :=
+  ((List.range l.length).map fun i =>
+    ((List.range (l.getD i 0)).map fun j =>
+      (l.getD i 0 - j) + ((conjP l).getD j 0 - i) - 1).prod).prod
+
+/-- Hook length formula: `f^l = |l|! / ∏ hooks`. -/
+def dim (l : List ℕ) : ℕ :=
+  (l.sum).factorial / hookProd l
+
+/-- Beta-numbers `l_i + (r - 1 - i)` of a partition with `r` parts (strictly decreasing). -/
+def beta (l : List ℕ) : List ℕ :=
+  (List.range l.length).map fun i => l.getD i 0 + (l.length - 1 - i)
+
+/-- The partition of a strictly decreasing list of beta-numbers (zero parts dropped). -/
+def unbeta (b : List ℕ) : List ℕ :=
+  ((List.range b.length).map fun i => b.getD i 0 - (b.length - 1 - i)).filter (· ≠ 0)
+
+/-- Insert `x` into a strictly decreasing list, keeping it decreasing. -/
+def insertDesc (x : ℕ) : List ℕ → List ℕ
+  | [] => [x]
+  | y :: ys => if y < x then x :: y :: ys else y :: insertDesc x ys
+
+/-- Murnaghan–Nakayama rule at the cycle type `(k, 1^(n-k))`, `1 ≤ k ≤ n = |l|`. -/
+def mnCycle (l : List ℕ) (k : ℕ) : ℤ :=
+  let b := beta l
+  (b.map fun x =>
+    if k ≤ x ∧ x - k ∉ b then
+      (if (b.filter fun y => x - k < y ∧ y < x).length % 2 = 0 then (1 : ℤ) else -1) *
+        (dim (unbeta (insertDesc (x - k) (b.erase x))) : ℤ)
+    else 0).sum
+
+/-- Normalized Murnaghan–Nakayama value `χ_l(k-cycle) / f^l`. -/
+def mnChi (l : List ℕ) : ℕ → ℕ → ℚ :=
+  fun _ k => (mnCycle l k : ℚ) / (dim l : ℚ)
+
+/-- The four partitions tied at `n = 23`, in the order `(1^23)`, `(21, 1^2)`, `(3, 1^20)`,
+`(2^2, 1^19)`. -/
+def tied23 : List (List ℕ) :=
+  [List.replicate 23 1, [21, 1, 1], 3 :: List.replicate 20 1, 2 :: 2 :: List.replicate 19 1]
+
+/-- Proposition 14 (Table 1 against Murnaghan–Nakayama): the seven closed forms equal
+the Murnaghan–Nakayama values of their partitions for every odd `7 ≤ n ≤ 25` and
+every `2 ≤ k ≤ n`. -/
+theorem table1_window : ∀ n, 7 ≤ n → n ≤ 25 → Odd n → ∀ k, 2 ≤ k → k ≤ n →
+    chiB n k = mnChi [n - 1, 1] n k ∧ chiA n k = mnChi [n - 3, 2, 1] n k ∧
+      chiT n k = mnChi [n - 2, 2] n k ∧ chiH n k = mnChi [n - 2, 1, 1] n k ∧
+      chiSgn n k = mnChi (List.replicate n 1) n k ∧
+      chiTc n k = mnChi (2 :: 2 :: List.replicate (n - 4) 1) n k ∧
+      chiHc n k = mnChi (3 :: List.replicate (n - 3) 1) n k := by
+  sorry
+
+/-- Proposition 15 (pure-kernel Murnaghan–Nakayama certificate at `n = 23`): over the
+`1255` distinct partitions of `23`, checks partition validity, `Nodup`, `length = 1255`,
+exact hook-length divisibility, `∑ (f^p)^2 = 23!`, top degree only at `(23)`, second value
+`875 · 18!` exactly at the four tied partitions (total multiplicity `159623`), and third
+value `384142422343680000` only at `(20, 2, 1)`. -/
+theorem spectrum23_certificate :
+    (∀ p ∈ parts 23, p.sum = 23 ∧ (∀ x ∈ p, 0 < x) ∧ p.Pairwise (· ≥ ·)) ∧
+      (parts 23).Nodup ∧ (parts 23).length = 1255 ∧
+      (∀ p ∈ parts 23, hookProd p * dim p = Nat.factorial 23) ∧
+      ((parts 23).map fun p => dim p ^ 2).sum = Nat.factorial 23 ∧
+      cayleyEig (mnChi [23]) 23 {19, 22, 23} = 2355785416891146240000 ∧
+      (∀ p ∈ parts 23, p ≠ [23] →
+        cayleyEig (mnChi p) 23 {19, 22, 23} < 2355785416891146240000) ∧
+      (∀ p ∈ parts 23, p ≠ [23] →
+        cayleyEig (mnChi p) 23 {19, 22, 23} ≤ 875 * (Nat.factorial 18 : ℚ)) ∧
+      (∀ p ∈ parts 23,
+        (cayleyEig (mnChi p) 23 {19, 22, 23} = 875 * (Nat.factorial 18 : ℚ) ↔ p ∈ tied23)) ∧
+      (tied23.map fun p => dim p ^ 2).sum = 159623 ∧
+      (∀ p ∈ parts 23, p ≠ [23] → p ∉ tied23 →
+        cayleyEig (mnChi p) 23 {19, 22, 23} ≤ 384142422343680000 ∧
+          (cayleyEig (mnChi p) 23 {19, 22, 23} = 384142422343680000 ↔ p = [20, 2, 1])) := by
+  sorry
 
 end CayleyGraphsSecondEigenvalueChallenge

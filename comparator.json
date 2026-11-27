@@ -24,7 +24,11 @@
     "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_unique_23",
     "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_family",
     "CayleyGraphsSecondEigenvalueChallenge.familyN_strictMono",
-    "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_fails_infinitely_often"
+    "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_fails_infinitely_often",
+    "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_unique_23_count",
+    "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_family_full",
+    "CayleyGraphsSecondEigenvalueChallenge.table1_window",
+    "CayleyGraphsSecondEigenvalueChallenge.spectrum23_certificate"
   ],
   "definition_names": [
     "CayleyGraphsSecondEigenvalueChallenge.cycleClassCard",
@@ -45,7 +49,18 @@
     "CayleyGraphsSecondEigenvalueChallenge.tieSum",
     "CayleyGraphsSecondEigenvalueChallenge.V61",
     "CayleyGraphsSecondEigenvalueChallenge.P61",
-    "CayleyGraphsSecondEigenvalueChallenge.familyN"
+    "CayleyGraphsSecondEigenvalueChallenge.familyN",
+    "CayleyGraphsSecondEigenvalueChallenge.partsAux",
+    "CayleyGraphsSecondEigenvalueChallenge.parts",
+    "CayleyGraphsSecondEigenvalueChallenge.conjP",
+    "CayleyGraphsSecondEigenvalueChallenge.hookProd",
+    "CayleyGraphsSecondEigenvalueChallenge.dim",
+    "CayleyGraphsSecondEigenvalueChallenge.beta",
+    "CayleyGraphsSecondEigenvalueChallenge.unbeta",
+    "CayleyGraphsSecondEigenvalueChallenge.insertDesc",
+    "CayleyGraphsSecondEigenvalueChallenge.mnCycle",
+    "CayleyGraphsSecondEigenvalueChallenge.mnChi",
+    "CayleyGraphsSecondEigenvalueChallenge.tied23"
   ],
   "permitted_axioms": [
     "propext",

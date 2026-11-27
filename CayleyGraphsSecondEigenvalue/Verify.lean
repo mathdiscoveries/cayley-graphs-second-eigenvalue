@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. Released under the Apache 2.0 license.
+Attribution: AI research agents built and directed by Tyler B. Hughes.
+-/
 module
 
 import CayleyGraphsSecondEigenvalue
@@ -6,7 +10,9 @@ import CayleyGraphsSecondEigenvalue
 # CayleyGraphsSecondEigenvalue Verification Entrypoint
 
 Every theorem of the frozen `Spec.lean` is proved in `CayleyGraphsSecondEigenvalue.Basic`
-with an identical statement (checked by the kernel Spec comparator). Each axiom
+with an identical statement (checked by the kernel Spec comparator). The modules
+`Supplement` and `Spectrum` contribute the further theorems listed after those of
+`Basic`. Each axiom
 footprint printed below must be a subset of `{propext, Classical.choice, Quot.sound}`
 (`allow_native_decide: false`).
 
@@ -99,3 +105,38 @@ Attribution: AI research agents built and directed by Tyler B. Hughes.
 #print axioms CayleyGraphsSecondEigenvalue.fact_ge
 #print axioms CayleyGraphsSecondEigenvalue.familyN_facts
 #print axioms CayleyGraphsSecondEigenvalue.aux_family
+
+-- The supplement and the Murnaghan–Nakayama certificate
+#print axioms CayleyGraphsSecondEigenvalue.Supplement.F41_two
+#print axioms CayleyGraphsSecondEigenvalue.Supplement.F41_even
+#print axioms CayleyGraphsSecondEigenvalue.Supplement.F41_odd
+#print axioms CayleyGraphsSecondEigenvalue.Supplement.F41_three
+#print axioms CayleyGraphsSecondEigenvalue.Supplement.conjecture_4_1_singleton_neg
+#print axioms CayleyGraphsSecondEigenvalue.Supplement.conjecture_6_1_tie_zeros
+#print axioms CayleyGraphsSecondEigenvalue.Supplement.conjecture_6_1_smallest_counterexample_23
+#print axioms CayleyGraphsSecondEigenvalue.Supplement.admissible61_23_count
+#print axioms CayleyGraphsSecondEigenvalue.Supplement.conjecture_6_1_unique_23_count
+#print axioms CayleyGraphsSecondEigenvalue.Supplement.familyN_values
+#print axioms CayleyGraphsSecondEigenvalue.Supplement.familyN_strictMono_even
+#print axioms CayleyGraphsSecondEigenvalue.Supplement.conjecture_6_1_family_full
+#print axioms CayleyGraphsSecondEigenvalue.Supplement.F41_closed_forms
+#print axioms CayleyGraphsSecondEigenvalue.Spectrum.table1_window
+#print axioms CayleyGraphsSecondEigenvalue.Spectrum.table1_window_nonvacuous
+#print axioms CayleyGraphsSecondEigenvalue.Spectrum.parts_valid
+#print axioms CayleyGraphsSecondEigenvalue.Spectrum.parts_chain
+#print axioms CayleyGraphsSecondEigenvalue.Spectrum.parts_nodup
+#print axioms CayleyGraphsSecondEigenvalue.Spectrum.parts_length
+#print axioms CayleyGraphsSecondEigenvalue.Spectrum.hook_exact
+#print axioms CayleyGraphsSecondEigenvalue.Spectrum.dim_sq_sum
+#print axioms CayleyGraphsSecondEigenvalue.Spectrum.eig_top
+#print axioms CayleyGraphsSecondEigenvalue.Spectrum.eig_lt_top
+#print axioms CayleyGraphsSecondEigenvalue.Spectrum.eig_le_second
+#print axioms CayleyGraphsSecondEigenvalue.Spectrum.eig_eq_second
+#print axioms CayleyGraphsSecondEigenvalue.Spectrum.tied23_facts
+#print axioms CayleyGraphsSecondEigenvalue.Spectrum.eig_third
+#print axioms CayleyGraphsSecondEigenvalue.Spectrum.tied23_closed_forms
+#print axioms CayleyGraphsSecondEigenvalue.Spectrum.spectrum23_certificate
+#print axioms CayleyGraphsSecondEigenvalue.Spectrum.parts_ground
+#print axioms CayleyGraphsSecondEigenvalue.Spectrum.dim_ground
+#print axioms CayleyGraphsSecondEigenvalue.Spectrum.mnCycle_ground
+#print axioms CayleyGraphsSecondEigenvalue.Spectrum.mnCycle_mutant
