@@ -32,8 +32,8 @@ sources:
     id: "doi:10.1016/j.jcta.2024.105885"
     type: paper
     location: "https://doi.org/10.1016/j.jcta.2024.105885"
-    relationship: background
-    note: "Primary source posing Conjecture 4.1 and Conjecture 6.1 and stating Proposition 2.1, Lemma 2.3, Table 2, Theorem 4.6(c), and Theorem 6.3(b); verified directly from the full LaTeX source of arXiv:2302.04022v1 (journal version of record [to check])."
+    relationship: independently-proves
+    note: "Primary source posing Conjectures 4.1 and 6.1. Its Lemma 4.3(d) (lambda_{(n-2,1^2)} >= lambda_{(3,1^{n-3})}, with equality if and only if I contains only odd numbers other than n-1 and n-2), restated in the note after Conjecture 6.1, is independently proved for odd n >= 7 and {n-1,n} subseteq I by conjecture_6_1_weak, conjecture_6_1_differences with conjecture_6_1_integrality, and conjecture_6_1_classify_even. The Table 2 closed forms (with Lemma 2.3) are the trusted input of cayleyEig and are checked against Murnaghan-Nakayama for odd 7 <= n <= 25 by table1_window. Proposition 2.1 and Theorems 4.6(c) and 6.3(b) are not formalized. Full LaTeX source of arXiv:2302.04022v1 read; the journal version's internal numbering is [to check]."
   - title: "Aldous's spectral gap conjecture for normal sets"
     authors:
       - "Ori Parzanchevski"
@@ -42,7 +42,7 @@ sources:
     type: paper
     location: "https://doi.org/10.1090/tran/8155"
     relationship: background
-    note: "Full text read from arXiv:1804.02776v3 (Lemma 2.1, Theorem 1.7, and Table 1, the source of Table 2 in Li, Xia, and Zhou)."
+    note: "Full text read from arXiv:1804.02776v3 (Lemma 2.1, Theorem 1.7, and Table 1, the source of Table 2 in Li, Xia, and Zhou). Table 1 rows are the trusted input of chiB/chiT/chiH/chiA and are checked against Murnaghan-Nakayama on odd 7 <= n <= 25 by table1_window."
   - title: "The hook graphs of the symmetric group"
     authors:
       - "J. S. Frame"
