@@ -20,6 +20,19 @@ Li, Xia and Zhou (J. Combin. Theory Ser. A 206 (2024) 105885, arXiv:2302.04022v1
 Conjectures 4.1 and 6.1 on the second largest eigenvalue of the normal Cayley graph
 `Cay(S_n, C(n, I))`.
 
+## Modelling choices (trust boundary)
+
+* The representation theory of `S_n` (Specht modules, the Frobenius eigenvalue formula
+  for normal Cayley graphs, and the closed-form normalized character values of Table 2
+  and Lemma 2.3 of Li, Xia and Zhou) is NOT formalized here; `cayleyEig` is defined
+  directly as the Frobenius sum over `k ∈ I` of `|C(n, k)| · χ(k) / χ(1)` using those
+  closed forms (`table1_window` checks them against the Murnaghan–Nakayama rule for odd
+  `7 ≤ n ≤ 25`).
+* Theorems 4.6(c) and 6.3(b) of Li, Xia and Zhou (the reduction of the second largest
+  eigenvalue to the listed candidate irreducible characters) are NOT formalized here; the
+  compared theorems state the candidate-eigenvalue comparisons directly, together with the
+  finite Murnaghan–Nakayama check over all 1,255 partitions of 23 (`spectrum23_certificate`).
+
 Attribution: AI research agents built and directed by Tyler B. Hughes.
 No human mathematician has yet refereed the proof.
 -/

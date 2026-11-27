@@ -15,9 +15,9 @@ import CayleyGraphsSecondEigenvalue
 import Mathlib.Tactic
 
 /-!
-# Palomar Verified Solution: `CayleyGraphsSecondEigenvalueChallenge`
+# Palomar Solution Module for `CayleyGraphsSecondEigenvalueChallenge`
 
-Exports all 27 verified theorems of `CayleyGraphsSecondEigenvalue` against the
+Exports all 27 theorems of `CayleyGraphsSecondEigenvalue` against the
 identical challenge definitions, with zero `sorry`, zero `native_decide`, and
 standard axioms `[propext, Classical.choice, Quot.sound]` only.
 
