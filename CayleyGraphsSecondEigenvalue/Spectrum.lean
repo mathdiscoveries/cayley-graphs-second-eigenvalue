@@ -268,12 +268,61 @@ private theorem sumPartsAux_eq (g : List ℕ → ℕ) :
       rw [List.map_map]
       exact ih (n - (i + 1)) (i + 1) ((i + 1) :: revPref)
 
+private theorem getD_le_of_forall_le : ∀ (l : List ℕ) (i a : ℕ),
+    (∀ x ∈ l, x ≤ a) → l.getD i 0 ≤ a
+  | [], _, a, _ => Nat.zero_le a
+  | b :: _, 0, _, h => h b (by simp)
+  | _ :: rest, i + 1, a, h => getD_le_of_forall_le rest i a (fun x hx => h x (by simp [hx]))
+
+private theorem getD_le_headD_of_pairwise : ∀ (p : List ℕ) (i : ℕ),
+    p.Pairwise (· ≥ ·) → p.getD i 0 ≤ p.headD 0
+  | [], _, _ => Nat.le_refl 0
+  | a :: _, 0, _ => Nat.le_refl a
+  | a :: rest, i + 1, hpw => by
+    simp only [List.headD_cons, List.getD_cons_succ]
+    exact getD_le_of_forall_le rest i a (List.pairwise_cons.mp hpw).1
+
+private theorem list_int_sum_eq_zero : ∀ (l : List ℤ), (∀ x ∈ l, x = 0) → l.sum = 0
+  | [], _ => rfl
+  | a :: t, h => by
+    simp only [List.sum_cons, h a (by simp), zero_add]
+    exact list_int_sum_eq_zero t (fun x hx => h x (by simp [hx]))
+
+private theorem mnCycle_eq_zero_of_head_add_len_le {p : List ℕ} {k : ℕ}
+    (hpw : p.Pairwise (· ≥ ·)) (hle : p.headD 0 + p.length ≤ k) :
+    mnCycle p k = 0 := by
+  unfold mnCycle
+  apply list_int_sum_eq_zero
+  intro z hz
+  rw [List.mem_map] at hz
+  rcases hz with ⟨x, hx, rfl⟩
+  rw [beta, List.mem_map] at hx
+  rcases hx with ⟨i, hi, rfl⟩
+  rw [List.mem_range] at hi
+  have hget : p.getD i 0 ≤ p.headD 0 := getD_le_headD_of_pairwise p i hpw
+  have hlt : ¬ (k ≤ p.getD i 0 + (p.length - 1 - i)) := by omega
+  exact ite_eq_right (fun h => hlt h.1)
+
 private def w19_23 : ℤ := 56693019164221440000
 private def w22_23 : ℤ := 1175091669949317120000
 private def w23_23 : ℤ := 1124000727777607680000
 private def top23_int : ℤ := 2355785416891146240000
 private def second23_int : ℤ := 5602076992512000000
 private def third23_int : ℤ := 384142422343680000
+
+private def scale23 : ℤ := 5 * (Nat.factorial 18 : ℤ)
+private def w19_s : ℤ := 1771
+private def w22_s : ℤ := 36708
+private def w23_s : ℤ := 35112
+
+private theorem scale23_facts :
+    0 < scale23 ∧
+      w19_23 = scale23 * w19_s ∧
+      w22_23 = scale23 * w22_s ∧
+      w23_23 = scale23 * w23_s ∧
+      second23_int = scale23 * 175 ∧
+      third23_int = scale23 * 12 := by
+  decide +kernel
 
 private theorem w_vals_23 :
     cycleClassCard 23 19 = (w19_23 : ℚ) ∧
@@ -285,6 +334,32 @@ private theorem w_vals_23 :
 private def eig23Num (p : List ℕ) : ℤ :=
   w19_23 * mnCycle p 19 + w22_23 * mnCycle p 22 + w23_23 * mnCycle p 23
 
+private def eig23Scaled (p : List ℕ) : ℤ :=
+  (if p.headD 0 + p.length ≤ 19 then 0 else w19_s * mnCycle p 19) +
+  (if p.headD 0 + p.length ≤ 22 then 0 else w22_s * mnCycle p 22) +
+  (if p.headD 0 + p.length ≤ 23 then 0 else w23_s * mnCycle p 23)
+
+private theorem eig23Num_eq_scaled {p : List ℕ} (hpw : p.Pairwise (· ≥ ·)) :
+    eig23Num p = scale23 * eig23Scaled p := by
+  unfold eig23Num eig23Scaled
+  have h19 : (if p.headD 0 + p.length ≤ 19 then 0 else w19_s * mnCycle p 19) =
+      w19_s * mnCycle p 19 := by
+    split_ifs with h
+    · rw [mnCycle_eq_zero_of_head_add_len_le hpw h, mul_zero]
+    · rfl
+  have h22 : (if p.headD 0 + p.length ≤ 22 then 0 else w22_s * mnCycle p 22) =
+      w22_s * mnCycle p 22 := by
+    split_ifs with h
+    · rw [mnCycle_eq_zero_of_head_add_len_le hpw h, mul_zero]
+    · rfl
+  have h23 : (if p.headD 0 + p.length ≤ 23 then 0 else w23_s * mnCycle p 23) =
+      w23_s * mnCycle p 23 := by
+    split_ifs with h
+    · rw [mnCycle_eq_zero_of_head_add_len_le hpw h, mul_zero]
+    · rfl
+  rw [h19, h22, h23, scale23_facts.2.1, scale23_facts.2.2.1, scale23_facts.2.2.2.1]
+  ring
+
 private theorem cayleyEig_mnChi_23 (p : List ℕ) :
     cayleyEig (mnChi p) 23 {19, 22, 23} = (eig23Num p : ℚ) / (dim p : ℚ) := by
   have h1922 : (19 : ℕ) ∉ ({22, 23} : Finset ℕ) := by decide
@@ -294,31 +369,329 @@ private theorem cayleyEig_mnChi_23 (p : List ℕ) :
   push_cast
   ring
 
-private def checkP23 (p : List ℕ) : Bool :=
-  let d : ℕ := dim p
-  let di : ℤ := (d : ℤ)
-  let num : ℤ := eig23Num p
-  let isTop : Bool := decide (p = [23])
-  let isTied : Bool := decide (p ∈ tied23)
-  let isThird : Bool := decide (p = [20, 2, 1])
-  decide (hookProd p * d = Nat.factorial 23) &&
-  decide (0 < d) &&
-  (isTop || (decide (num < top23_int * di) && decide (num ≤ second23_int * di))) &&
-  (decide (num = second23_int * di) == isTied) &&
-  (isTop || isTied || (decide (num ≤ third23_int * di) && (decide (num = third23_int * di) == isThird)))
-
-private theorem checkP23_all_true : allPartsAux [] checkP23 24 23 23 = true := by
+private theorem hook_exact_all_true :
+    allPartsAux [] (fun p => decide (Nat.factorial 23 % hookProd p = 0)) 24 23 23 = true := by
   decide +kernel
 
-private theorem checkP23_of_mem {p : List ℕ} (hp : p ∈ parts 23) : checkP23 p = true :=
-  allPartsAux_sound checkP23 24 23 23 [] checkP23_all_true p hp
+private theorem hook_exact_of_mem {p : List ℕ} (hp : p ∈ parts 23) :
+    hookProd p * dim p = Nat.factorial 23 := by
+  have hmod : Nat.factorial 23 % hookProd p = 0 :=
+    of_decide_eq_true (allPartsAux_sound _ 24 23 23 [] hook_exact_all_true p hp)
+  have hsum : p.sum = 23 := (partsAux_valid_gen 24 23 23 p hp).1
+  rw [dim, hsum]
+  exact Nat.mul_div_cancel' (Nat.dvd_of_mod_eq_zero hmod)
 
 private theorem dim_pos_of_mem {p : List ℕ} (hp : p ∈ parts 23) : 0 < dim p := by
-  have h := checkP23_of_mem hp
-  simp only [checkP23, Bool.and_eq_true, decide_eq_true_eq] at h
-  exact h.1.1.1.2
+  have h := hook_exact_of_mem hp
+  have hpos : 0 < Nat.factorial 23 := Nat.factorial_pos 23
+  by_contra hle
+  have h0 : dim p = 0 := by omega
+  rw [h0, mul_zero] at h
+  omega
+
+private def intLtNat (x : ℤ) (m : ℕ) : Bool :=
+  match x with
+  | Int.ofNat a => decide (a < m)
+  | Int.negSucc _ => true
+
+private theorem intLtNat_sound {x : ℤ} {m : ℕ} (h : intLtNat x m = true) : x < (m : ℤ) := by
+  cases x with
+  | ofNat a =>
+    simp only [intLtNat, decide_eq_true_eq] at h
+    exact Int.ofNat_lt.mpr h
+  | negSucc a =>
+    exact Int.lt_of_lt_of_le (Int.negSucc_lt_zero a) (Int.natCast_nonneg m)
+
+private def intEqNat (x : ℤ) (m : ℕ) : Bool :=
+  match x with
+  | Int.ofNat a => decide (a = m)
+  | Int.negSucc _ => false
+
+private theorem intEqNat_sound {x : ℤ} {m : ℕ} (h : intEqNat x m = true) : x = (m : ℤ) := by
+  cases x with
+  | ofNat a =>
+    simp only [intEqNat, decide_eq_true_eq] at h
+    exact congrArg Int.ofNat h
+  | negSucc _ =>
+    simp only [intEqNat, Bool.false_eq_true] at h
+
+private def isTied23 (p : List ℕ) : Bool :=
+  p == List.replicate 23 1 || p == [21, 1, 1] ||
+  p == 3 :: List.replicate 20 1 || p == 2 :: 2 :: List.replicate 19 1
+
+private theorem isTied23_iff (p : List ℕ) : isTied23 p = true ↔ p ∈ tied23 := by
+  simp only [isTied23, tied23, Bool.or_eq_true, beq_iff_eq, List.mem_cons, List.not_mem_nil,
+    or_false, or_assoc]
+
+private def checkEig23 (p : List ℕ) : Bool :=
+  if p.headD 0 + p.length ≤ 19 then true
+  else if p == [23] then true
+  else if isTied23 p then
+    intEqNat (eig23Scaled p) (175 * dim p)
+  else if p == [20, 2, 1] then
+    intEqNat (eig23Scaled p) (12 * dim p)
+  else
+    intLtNat (eig23Scaled p) (12 * dim p)
+
+private theorem checkEig23_b1 : allPartsAux [1] checkEig23 23 22 1 = true := by decide +kernel
+private theorem checkEig23_b2 : allPartsAux [2] checkEig23 23 21 2 = true := by decide +kernel
+private theorem checkEig23_b3 : allPartsAux [3] checkEig23 23 20 3 = true := by decide +kernel
+private theorem checkEig23_b4 : allPartsAux [4] checkEig23 23 19 4 = true := by decide +kernel
+private theorem checkEig23_b5 : allPartsAux [5] checkEig23 23 18 5 = true := by decide +kernel
+private theorem checkEig23_b6 : allPartsAux [6] checkEig23 23 17 6 = true := by decide +kernel
+private theorem checkEig23_b7 : allPartsAux [7] checkEig23 23 16 7 = true := by decide +kernel
+private theorem checkEig23_b8 : allPartsAux [8] checkEig23 23 15 8 = true := by decide +kernel
+private theorem checkEig23_b9 : allPartsAux [9] checkEig23 23 14 9 = true := by decide +kernel
+private theorem checkEig23_b10 : allPartsAux [10] checkEig23 23 13 10 = true := by decide +kernel
+private theorem checkEig23_b11 : allPartsAux [11] checkEig23 23 12 11 = true := by decide +kernel
+private theorem checkEig23_b12 : allPartsAux [12] checkEig23 23 11 12 = true := by decide +kernel
+private theorem checkEig23_b13 : allPartsAux [13] checkEig23 23 10 13 = true := by decide +kernel
+private theorem checkEig23_b14 : allPartsAux [14] checkEig23 23 9 14 = true := by decide +kernel
+private theorem checkEig23_b15 : allPartsAux [15] checkEig23 23 8 15 = true := by decide +kernel
+private theorem checkEig23_b16 : allPartsAux [16] checkEig23 23 7 16 = true := by decide +kernel
+private theorem checkEig23_b17 : allPartsAux [17] checkEig23 23 6 17 = true := by decide +kernel
+private theorem checkEig23_b18 : allPartsAux [18] checkEig23 23 5 18 = true := by decide +kernel
+private theorem checkEig23_b19 : allPartsAux [19] checkEig23 23 4 19 = true := by decide +kernel
+private theorem checkEig23_b20 : allPartsAux [20] checkEig23 23 3 20 = true := by decide +kernel
+private theorem checkEig23_b21 : allPartsAux [21] checkEig23 23 2 21 = true := by decide +kernel
+private theorem checkEig23_b22 : allPartsAux [22] checkEig23 23 1 22 = true := by decide +kernel
+private theorem checkEig23_b23 : allPartsAux [23] checkEig23 23 0 23 = true := by decide +kernel
+
+private theorem checkEig23_all_true : allPartsAux [] checkEig23 24 23 23 = true := by
+  simp only [allPartsAux, OfNat.ofNat_ne_zero, ↓reduceIte, Nat.min_self, List.all_eq_true,
+    List.mem_range]
+  intro i hi
+  interval_cases i
+  · exact checkEig23_b1
+  · exact checkEig23_b2
+  · exact checkEig23_b3
+  · exact checkEig23_b4
+  · exact checkEig23_b5
+  · exact checkEig23_b6
+  · exact checkEig23_b7
+  · exact checkEig23_b8
+  · exact checkEig23_b9
+  · exact checkEig23_b10
+  · exact checkEig23_b11
+  · exact checkEig23_b12
+  · exact checkEig23_b13
+  · exact checkEig23_b14
+  · exact checkEig23_b15
+  · exact checkEig23_b16
+  · exact checkEig23_b17
+  · exact checkEig23_b18
+  · exact checkEig23_b19
+  · exact checkEig23_b20
+  · exact checkEig23_b21
+  · exact checkEig23_b22
+  · exact checkEig23_b23
+
+private theorem eig23Num_classified {p : List ℕ} (hp : p ∈ parts 23) :
+    p = [23] ∨
+    (p ∈ tied23 ∧ eig23Num p = second23_int * (dim p : ℤ)) ∨
+    (p = [20, 2, 1] ∧ eig23Num p = third23_int * (dim p : ℤ)) ∨
+    (p ≠ [23] ∧ p ∉ tied23 ∧ p ≠ [20, 2, 1] ∧ eig23Num p < third23_int * (dim p : ℤ)) := by
+  have hpw := (partsAux_valid_gen 24 23 23 p hp).2.2.1
+  have hsc : eig23Num p = scale23 * eig23Scaled p := eig23Num_eq_scaled hpw
+  have hd : 0 < dim p := dim_pos_of_mem hp
+  have hc : checkEig23 p = true :=
+    allPartsAux_sound checkEig23 24 23 23 [] checkEig23_all_true p hp
+  by_cases h19 : p.headD 0 + p.length ≤ 19
+  · have hzero : eig23Scaled p = 0 := by
+      unfold eig23Scaled
+      have h22 : p.headD 0 + p.length ≤ 22 := by omega
+      have h23 : p.headD 0 + p.length ≤ 23 := by omega
+      rw [ite_eq_left h19, ite_eq_left h22, ite_eq_left h23]
+      rfl
+    have hntop : p ≠ [23] := by rintro rfl; simp at h19
+    have hntied : p ∉ tied23 := by
+      intro hm
+      simp only [tied23, List.mem_cons, List.not_mem_nil, or_false] at hm
+      rcases hm with rfl | rfl | rfl | rfl <;> simp at h19
+    have hnthird : p ≠ [20, 2, 1] := by rintro rfl; simp at h19
+    right; right; right
+    refine ⟨hntop, hntied, hnthird, ?_⟩
+    rw [hsc, hzero, mul_zero]
+    unfold third23_int
+    omega
+  · unfold checkEig23 at hc
+    rw [ite_eq_right h19] at hc
+    by_cases htop : p = [23]
+    · exact Or.inl htop
+    · have htopB : (p == [23]) = false := beq_false_of_ne htop
+      simp only [htopB, Bool.false_eq_true, ↓reduceIte] at hc
+      by_cases htied : p ∈ tied23
+      · have htiedB : isTied23 p = true := (isTied23_iff p).mpr htied
+        simp only [htiedB, ↓reduceIte] at hc
+        have heq := intEqNat_sound hc
+        right; left
+        refine ⟨htied, ?_⟩
+        rw [hsc, heq, scale23_facts.2.2.2.2.1]
+        push_cast
+        ring
+      · have htiedB : isTied23 p = false := Bool.eq_false_iff.mpr (mt (isTied23_iff p).mp htied)
+        simp only [htiedB, Bool.false_eq_true, ↓reduceIte] at hc
+        by_cases hthird : p = [20, 2, 1]
+        · have hthirdB : (p == [20, 2, 1]) = true := beq_iff_eq.mpr hthird
+          simp only [hthirdB, ↓reduceIte] at hc
+          have heq := intEqNat_sound hc
+          right; right; left
+          refine ⟨hthird, ?_⟩
+          rw [hsc, heq, scale23_facts.2.2.2.2.2]
+          push_cast
+          ring
+        · have hthirdB : (p == [20, 2, 1]) = false := beq_false_of_ne hthird
+          simp only [hthirdB, Bool.false_eq_true, ↓reduceIte] at hc
+          have hlt := intLtNat_sound hc
+          right; right; right
+          refine ⟨htop, htied, hthird, ?_⟩
+          rw [hsc, scale23_facts.2.2.2.2.2]
+          have hmul : scale23 * eig23Scaled p < scale23 * ((12 * dim p : ℕ) : ℤ) :=
+            mul_lt_mul_of_pos_left hlt scale23_facts.1
+          push_cast at hmul
+          linarith
 
 /-! ## Table 1 against the Murnaghan–Nakayama rule -/
+
+private def sgnInt (k : ℕ) : ℤ := if k % 2 = 0 then -1 else 1
+private def chiBNum (n k : ℕ) : ℤ := (n : ℤ) - k - 1
+private def chiBDen (n : ℕ) : ℤ := (n : ℤ) - 1
+private def chiANum (n k : ℕ) : ℤ :=
+  ((n : ℤ) - k) * ((n : ℤ) - k - 2) * ((n : ℤ) - k - 4) - (if k = 3 then 3 else 0)
+private def chiADen (n : ℕ) : ℤ := (n : ℤ) * ((n : ℤ) - 2) * ((n : ℤ) - 4)
+private def chiTNum (n k : ℕ) : ℤ :=
+  ((n : ℤ) - k) * ((n : ℤ) - k - 3) + (if k = 2 then 2 else 0)
+private def chiTDen (n : ℕ) : ℤ := (n : ℤ) * ((n : ℤ) - 3)
+private def chiHNum (n k : ℕ) : ℤ :=
+  ((n : ℤ) - k - 1) * ((n : ℤ) - k - 2) - (if k = 2 then 2 else 0)
+private def chiHDen (n : ℕ) : ℤ := ((n : ℤ) - 1) * ((n : ℤ) - 2)
+private def chiTcNum (n k : ℕ) : ℤ := sgnInt k * chiTNum n k
+private def chiHcNum (n k : ℕ) : ℤ := sgnInt k * chiHNum n k
+
+private theorem chiSgn_eq_rat (n k : ℕ) : chiSgn n k = (sgnInt k : ℚ) / (1 : ℚ) := by
+  unfold chiSgn sgnInt
+  by_cases h : Even k
+  · have h2 : k % 2 = 0 := Nat.even_iff.mp h
+    rw [ite_eq_left h, ite_eq_left h2]
+    norm_num
+  · have h2 : k % 2 ≠ 0 := mt Nat.even_iff.mpr h
+    rw [ite_eq_right h, ite_eq_right h2]
+    norm_num
+
+private theorem chiB_eq_rat (n k : ℕ) : chiB n k = (chiBNum n k : ℚ) / (chiBDen n : ℚ) := by
+  unfold chiB chiBNum chiBDen; push_cast; rfl
+
+private theorem chiA_eq_rat (n k : ℕ) : chiA n k = (chiANum n k : ℚ) / (chiADen n : ℚ) := by
+  unfold chiA chiANum chiADen; split_ifs <;> (push_cast; rfl)
+
+private theorem chiT_eq_rat (n k : ℕ) : chiT n k = (chiTNum n k : ℚ) / (chiTDen n : ℚ) := by
+  unfold chiT chiTNum chiTDen; split_ifs <;> (push_cast; rfl)
+
+private theorem chiH_eq_rat (n k : ℕ) : chiH n k = (chiHNum n k : ℚ) / (chiHDen n : ℚ) := by
+  unfold chiH chiHNum chiHDen; split_ifs <;> (push_cast; rfl)
+
+private theorem chiTc_eq_rat (n k : ℕ) : chiTc n k = (chiTcNum n k : ℚ) / (chiTDen n : ℚ) := by
+  unfold chiTc chiTcNum
+  rw [chiSgn_eq_rat, chiT_eq_rat]
+  simp only [div_one, Int.cast_mul, mul_div_assoc]
+
+private theorem chiHc_eq_rat (n k : ℕ) : chiHc n k = (chiHcNum n k : ℚ) / (chiHDen n : ℚ) := by
+  unfold chiHc chiHcNum
+  rw [chiSgn_eq_rat, chiH_eq_rat]
+  simp only [div_one, Int.cast_mul, mul_div_assoc]
+
+private theorem rat_div_eq_mnChi {num den : ℤ} {l : List ℕ} {n k : ℕ} {d : ℕ}
+    (hden : den ≠ 0) (hd : dim l = d) (hdpos : 0 < d)
+    (heq : num * (d : ℤ) = mnCycle l k * den) :
+    (num : ℚ) / (den : ℚ) = mnChi l n k := by
+  unfold mnChi
+  rw [hd]
+  have hdenQ : (den : ℚ) ≠ 0 := by exact_mod_cast hden
+  have hdimQ : (d : ℚ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hdpos)
+  rw [div_eq_div_iff hdenQ hdimQ]
+  exact_mod_cast heq
+
+private def checkTable1Row (n dB dA dT dH dSgn dTc dHc k : ℕ) : Bool :=
+  decide (chiBNum n k * (dB : ℤ) = mnCycle [n - 1, 1] k * chiBDen n) &&
+  decide (chiANum n k * (dA : ℤ) = mnCycle [n - 3, 2, 1] k * chiADen n) &&
+  decide (chiTNum n k * (dT : ℤ) = mnCycle [n - 2, 2] k * chiTDen n) &&
+  decide (chiHNum n k * (dH : ℤ) = mnCycle [n - 2, 1, 1] k * chiHDen n) &&
+  decide (sgnInt k * (dSgn : ℤ) = mnCycle (List.replicate n 1) k) &&
+  decide (chiTcNum n k * (dTc : ℤ) = mnCycle (2 :: 2 :: List.replicate (n - 4) 1) k * chiTDen n) &&
+  decide (chiHcNum n k * (dHc : ℤ) = mnCycle (3 :: List.replicate (n - 3) 1) k * chiHDen n)
+
+private def checkTable1N (n : ℕ) : Bool :=
+  let dB := n - 1
+  let dA := n * (n - 2) * (n - 4) / 3
+  let dT := n * (n - 3) / 2
+  let dH := (n - 1) * (n - 2) / 2
+  decide (dim [n - 1, 1] = dB) &&
+  decide (dim [n - 3, 2, 1] = dA) &&
+  decide (dim [n - 2, 2] = dT) &&
+  decide (dim [n - 2, 1, 1] = dH) &&
+  decide (dim (List.replicate n 1) = 1) &&
+  decide (dim (2 :: 2 :: List.replicate (n - 4) 1) = dT) &&
+  decide (dim (3 :: List.replicate (n - 3) 1) = dH) &&
+  (List.range (n - 1)).all (fun i => checkTable1Row n dB dA dT dH 1 dT dH (i + 2))
+
+private theorem table1_of_checkTable1N {n : ℕ} (h7 : 7 ≤ n) (hc : checkTable1N n = true) :
+    ∀ k, 2 ≤ k → k ≤ n →
+      chiB n k = mnChi [n - 1, 1] n k ∧ chiA n k = mnChi [n - 3, 2, 1] n k ∧
+        chiT n k = mnChi [n - 2, 2] n k ∧ chiH n k = mnChi [n - 2, 1, 1] n k ∧
+        chiSgn n k = mnChi (List.replicate n 1) n k ∧
+        chiTc n k = mnChi (2 :: 2 :: List.replicate (n - 4) 1) n k ∧
+        chiHc n k = mnChi (3 :: List.replicate (n - 3) 1) n k := by
+  simp only [checkTable1N, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true,
+    List.mem_range] at hc
+  obtain ⟨⟨⟨⟨⟨⟨⟨hdB, hdA⟩, hdT⟩, hdH⟩, hdSgn⟩, hdTc⟩, hdHc⟩, hrows⟩ := hc
+  intro k hk2 hkn
+  have hrow := hrows (k - 2) (by omega)
+  rw [show k - 2 + 2 = k by omega] at hrow
+  simp only [checkTable1Row, Bool.and_eq_true, decide_eq_true_eq] at hrow
+  obtain ⟨⟨⟨⟨⟨⟨hB, hA⟩, hT⟩, hH⟩, hSgn⟩, hTc⟩, hHc⟩ := hrow
+  have hBden : chiBDen n ≠ 0 := by unfold chiBDen; omega
+  have hAden : chiADen n ≠ 0 := by
+    unfold chiADen
+    exact mul_ne_zero (mul_ne_zero (by omega) (by omega)) (by omega)
+  have hTden : chiTDen n ≠ 0 := by
+    unfold chiTDen
+    exact mul_ne_zero (by omega) (by omega)
+  have hHden : chiHDen n ≠ 0 := by
+    unfold chiHDen
+    exact mul_ne_zero (by omega) (by omega)
+  have hposB : 0 < n - 1 := by omega
+  have hposA : 0 < n * (n - 2) * (n - 4) / 3 := by
+    have h1 : 3 ≤ n - 4 := by omega
+    have h2 : 0 < n * (n - 2) := Nat.mul_pos (by omega) (by omega)
+    have h3 : 3 ≤ n * (n - 2) * (n - 4) := le_trans h1 (Nat.le_mul_of_pos_left _ h2)
+    omega
+  have hposT : 0 < n * (n - 3) / 2 := by
+    have h1 : 2 ≤ n - 3 := by omega
+    have h3 : 2 ≤ n * (n - 3) := le_trans h1 (Nat.le_mul_of_pos_left _ (by omega))
+    omega
+  have hposH : 0 < (n - 1) * (n - 2) / 2 := by
+    have h1 : 2 ≤ n - 2 := by omega
+    have h3 : 2 ≤ (n - 1) * (n - 2) := le_trans h1 (Nat.le_mul_of_pos_left _ (by omega))
+    omega
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [chiB_eq_rat]; exact rat_div_eq_mnChi hBden hdB hposB hB
+  · rw [chiA_eq_rat]; exact rat_div_eq_mnChi hAden hdA hposA hA
+  · rw [chiT_eq_rat]; exact rat_div_eq_mnChi hTden hdT hposT hT
+  · rw [chiH_eq_rat]; exact rat_div_eq_mnChi hHden hdH hposH hH
+  · rw [chiSgn_eq_rat]; exact rat_div_eq_mnChi one_ne_zero hdSgn Nat.one_pos (by simpa using hSgn)
+  · rw [chiTc_eq_rat]; exact rat_div_eq_mnChi hTden hdTc hposT hTc
+  · rw [chiHc_eq_rat]; exact rat_div_eq_mnChi hHden hdHc hposH hHc
+
+private theorem checkTable1_7 : checkTable1N 7 = true := by decide +kernel
+private theorem checkTable1_9 : checkTable1N 9 = true := by decide +kernel
+private theorem checkTable1_11 : checkTable1N 11 = true := by decide +kernel
+private theorem checkTable1_13 : checkTable1N 13 = true := by decide +kernel
+private theorem checkTable1_15 : checkTable1N 15 = true := by decide +kernel
+private theorem checkTable1_17 : checkTable1N 17 = true := by decide +kernel
+private theorem checkTable1_19 : checkTable1N 19 = true := by decide +kernel
+private theorem checkTable1_21 : checkTable1N 21 = true := by decide +kernel
+private theorem checkTable1_23 : checkTable1N 23 = true := by decide +kernel
+private theorem checkTable1_25 : checkTable1N 25 = true := by decide +kernel
 
 /-- The seven closed forms of the specification equal the Murnaghan–Nakayama values of
 `(n-1,1)`, `(n-3,2,1)`, `(n-2,2)`, `(n-2,1^2)`, `(1^n)`, `(2^2,1^(n-4))` and `(3,1^(n-3))`
@@ -329,7 +702,27 @@ theorem table1_window : ∀ n, 7 ≤ n → n ≤ 25 → Odd n → ∀ k, 2 ≤ k
       chiSgn n k = mnChi (List.replicate n 1) n k ∧
       chiTc n k = mnChi (2 :: 2 :: List.replicate (n - 4) 1) n k ∧
       chiHc n k = mnChi (3 :: List.replicate (n - 3) 1) n k := by
-  decide +kernel
+  intro n h7 h25 hn
+  interval_cases n
+  · exact table1_of_checkTable1N (by omega) checkTable1_7
+  · exact absurd hn (by decide)
+  · exact table1_of_checkTable1N (by omega) checkTable1_9
+  · exact absurd hn (by decide)
+  · exact table1_of_checkTable1N (by omega) checkTable1_11
+  · exact absurd hn (by decide)
+  · exact table1_of_checkTable1N (by omega) checkTable1_13
+  · exact absurd hn (by decide)
+  · exact table1_of_checkTable1N (by omega) checkTable1_15
+  · exact absurd hn (by decide)
+  · exact table1_of_checkTable1N (by omega) checkTable1_17
+  · exact absurd hn (by decide)
+  · exact table1_of_checkTable1N (by omega) checkTable1_19
+  · exact absurd hn (by decide)
+  · exact table1_of_checkTable1N (by omega) checkTable1_21
+  · exact absurd hn (by decide)
+  · exact table1_of_checkTable1N (by omega) checkTable1_23
+  · exact absurd hn (by decide)
+  · exact table1_of_checkTable1N (by omega) checkTable1_25
 
 /-- Non-vacuity of `table1_window`: its premises hold at `n = 7`, `k = 2`. -/
 theorem table1_window_nonvacuous :
@@ -363,11 +756,8 @@ theorem parts_length : (parts 23).length = 1255 := by
   exact h.symm.trans parts_length_tree
 
 /-- The hook product divides `23!` exactly for every partition of `23`. -/
-theorem hook_exact : ∀ p ∈ parts 23, hookProd p * dim p = Nat.factorial 23 := by
-  intro p hp
-  have h := checkP23_of_mem hp
-  simp only [checkP23, Bool.and_eq_true, decide_eq_true_eq] at h
-  exact h.1.1.1.1
+theorem hook_exact : ∀ p ∈ parts 23, hookProd p * dim p = Nat.factorial 23 :=
+  fun _ hp => hook_exact_of_mem hp
 
 private theorem dim_sq_sum_tree :
     sumPartsAux [] (fun p => dim p ^ 2) 24 23 23 = Nat.factorial 23 := by
@@ -392,13 +782,14 @@ theorem eig_top :
 theorem eig_lt_top : ∀ p ∈ parts 23, p ≠ [23] →
     cayleyEig (mnChi p) 23 {19, 22, 23} < 2355785416891146240000 := by
   intro p hp hne
-  have hc := checkP23_of_mem hp
   have hd_pos : (0 : ℚ) < (dim p : ℚ) := Nat.cast_pos.mpr (dim_pos_of_mem hp)
-  simp only [checkP23, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at hc
+  have hdZ : (0 : ℤ) < (dim p : ℤ) := Int.natCast_pos.mpr (dim_pos_of_mem hp)
   have hlt : eig23Num p < top23_int * (dim p : ℤ) := by
-    rcases hc.1.1.2 with htop | h
+    rcases eig23Num_classified hp with htop | ⟨_, heq⟩ | ⟨_, heq⟩ | ⟨_, _, _, hlt⟩
     · exact absurd htop hne
-    · exact h.1
+    · rw [heq]; unfold second23_int top23_int; nlinarith
+    · rw [heq]; unfold third23_int top23_int; nlinarith
+    · unfold third23_int top23_int at *; nlinarith
   rw [cayleyEig_mnChi_23, div_lt_iff₀ hd_pos]
   have hq : (eig23Num p : ℚ) < ((top23_int * (dim p : ℤ) : ℤ) : ℚ) := by exact_mod_cast hlt
   simpa [top23_int] using hq
@@ -407,13 +798,14 @@ theorem eig_lt_top : ∀ p ∈ parts 23, p ≠ [23] →
 theorem eig_le_second : ∀ p ∈ parts 23, p ≠ [23] →
     cayleyEig (mnChi p) 23 {19, 22, 23} ≤ 875 * (Nat.factorial 18 : ℚ) := by
   intro p hp hne
-  have hc := checkP23_of_mem hp
   have hd_pos : (0 : ℚ) < (dim p : ℚ) := Nat.cast_pos.mpr (dim_pos_of_mem hp)
-  simp only [checkP23, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at hc
+  have hdZ : (0 : ℤ) < (dim p : ℤ) := Int.natCast_pos.mpr (dim_pos_of_mem hp)
   have hle : eig23Num p ≤ second23_int * (dim p : ℤ) := by
-    rcases hc.1.1.2 with htop | h
+    rcases eig23Num_classified hp with htop | ⟨_, heq⟩ | ⟨_, heq⟩ | ⟨_, _, _, hlt⟩
     · exact absurd htop hne
-    · exact h.2
+    · rw [heq]
+    · rw [heq]; unfold third23_int second23_int; nlinarith
+    · unfold third23_int second23_int at *; nlinarith
   rw [cayleyEig_mnChi_23, w_vals_23.2.2.2, div_le_iff₀ hd_pos]
   exact_mod_cast hle
 
@@ -421,16 +813,28 @@ theorem eig_le_second : ∀ p ∈ parts 23, p ≠ [23] →
 theorem eig_eq_second : ∀ p ∈ parts 23,
     (cayleyEig (mnChi p) 23 {19, 22, 23} = 875 * (Nat.factorial 18 : ℚ) ↔ p ∈ tied23) := by
   intro p hp
-  have hc := checkP23_of_mem hp
-  have hd_ne : (dim p : ℚ) ≠ 0 := ne_of_gt (Nat.cast_pos.mpr (dim_pos_of_mem hp))
-  simp only [checkP23, Bool.and_eq_true, beq_iff_eq, decide_eq_decide] at hc
-  rw [cayleyEig_mnChi_23, w_vals_23.2.2.2, div_eq_iff hd_ne]
-  have hiff : ((eig23Num p : ℚ) = (second23_int : ℚ) * (dim p : ℚ)) ↔
-      (eig23Num p = second23_int * (dim p : ℤ)) := by
-    constructor
-    · intro h; exact_mod_cast h
-    · intro h; exact_mod_cast h
-  exact hiff.trans hc.1.2
+  have hd_pos : (0 : ℚ) < (dim p : ℚ) := Nat.cast_pos.mpr (dim_pos_of_mem hp)
+  have hd_ne : (dim p : ℚ) ≠ 0 := ne_of_gt hd_pos
+  have hdZ : (0 : ℤ) < (dim p : ℤ) := Int.natCast_pos.mpr (dim_pos_of_mem hp)
+  rcases eig23Num_classified hp with rfl | ⟨htied, heq⟩ | ⟨rfl, heq⟩ | ⟨_, hntied, _, hlt⟩
+  · constructor
+    · intro h; rw [eig_top.1, w_vals_23.2.2.2] at h; unfold second23_int at h; norm_num at h
+    · intro h; exfalso; revert h; decide
+  · constructor
+    · intro _; exact htied
+    · intro _; rw [cayleyEig_mnChi_23, w_vals_23.2.2.2, div_eq_iff hd_ne]; exact_mod_cast heq
+  · constructor
+    · intro h
+      rw [cayleyEig_mnChi_23, w_vals_23.2.2.2, div_eq_iff hd_ne] at h
+      have hZ : eig23Num [20, 2, 1] = second23_int * (dim [20, 2, 1] : ℤ) := by exact_mod_cast h
+      rw [heq] at hZ; unfold third23_int second23_int at hZ; nlinarith
+    · intro h; exfalso; revert h; decide
+  · constructor
+    · intro h
+      rw [cayleyEig_mnChi_23, w_vals_23.2.2.2, div_eq_iff hd_ne] at h
+      have hZ : eig23Num p = second23_int * (dim p : ℤ) := by exact_mod_cast h
+      unfold third23_int second23_int at *; nlinarith
+    · intro h; exact absurd h hntied
 
 /-- The tied partitions are partitions of `23`, of degrees `1, 231, 231, 230`, with total
 multiplicity `1 + 231² + 231² + 230² = 159623`. -/
@@ -449,33 +853,38 @@ theorem eig_third : (∀ p ∈ parts 23, p ≠ [23] → p ∉ tied23 →
       cayleyEig (mnChi p) 23 {19, 22, 23} ≤ 384142422343680000 ∧
         (cayleyEig (mnChi p) 23 {19, 22, 23} = 384142422343680000 ↔ p = [20, 2, 1])) ∧
     875 * (Nat.factorial 18 : ℚ) / 384142422343680000 = 175 / 12 := by
-  refine ⟨?_, by decide +kernel⟩
+  refine ⟨?_, by norm_num [Nat.factorial]⟩
   intro p hp hne hnt
-  have hc := checkP23_of_mem hp
   have hd_pos : (0 : ℚ) < (dim p : ℚ) := Nat.cast_pos.mpr (dim_pos_of_mem hp)
   have hd_ne : (dim p : ℚ) ≠ 0 := ne_of_gt hd_pos
-  simp only [checkP23, Bool.and_eq_true, Bool.or_eq_true] at hc
-  have hrest : decide (eig23Num p ≤ third23_int * (dim p : ℤ)) = true ∧
-      (decide (eig23Num p = third23_int * (dim p : ℤ)) == decide (p = [20, 2, 1])) = true := by
-    rcases hc.2 with h1 | h2
-    · rcases h1 with htop | htied
-      · exact absurd (of_decide_eq_true htop) hne
-      · exact absurd (of_decide_eq_true htied) hnt
-    · exact h2
-  constructor
-  · rw [cayleyEig_mnChi_23, div_le_iff₀ hd_pos]
-    have hle : eig23Num p ≤ third23_int * (dim p : ℤ) := of_decide_eq_true hrest.1
-    have hq : (eig23Num p : ℚ) ≤ ((third23_int * (dim p : ℤ) : ℤ) : ℚ) := by exact_mod_cast hle
-    simpa [third23_int] using hq
-  · rw [cayleyEig_mnChi_23, div_eq_iff hd_ne]
-    have hiff1 : ((eig23Num p : ℚ) = 384142422343680000 * (dim p : ℚ)) ↔
-        (eig23Num p = third23_int * (dim p : ℤ)) := by
-      constructor
-      · intro h; exact_mod_cast h
-      · intro h; exact_mod_cast h
-    have hiff2 : (eig23Num p = third23_int * (dim p : ℤ)) ↔ p = [20, 2, 1] := by
-      simpa [beq_iff_eq, decide_eq_decide] using hrest.2
-    exact hiff1.trans hiff2
+  rcases eig23Num_classified hp with htop | ⟨htied, _⟩ | ⟨rfl, heq⟩ | ⟨_, _, hnthird, hlt⟩
+  · exact absurd htop hne
+  · exact absurd htied hnt
+  · constructor
+    · rw [cayleyEig_mnChi_23, div_le_iff₀ hd_pos]
+      have hq : (eig23Num [20, 2, 1] : ℚ) = ((third23_int * (dim [20, 2, 1] : ℤ) : ℤ) : ℚ) := by
+        exact_mod_cast heq
+      have hq' : (eig23Num [20, 2, 1] : ℚ) = 384142422343680000 * (dim [20, 2, 1] : ℚ) := by
+        simpa [third23_int] using hq
+      exact le_of_eq hq'
+    · constructor
+      · intro _; rfl
+      · intro _
+        rw [cayleyEig_mnChi_23, div_eq_iff hd_ne]
+        have hq : (eig23Num [20, 2, 1] : ℚ) = ((third23_int * (dim [20, 2, 1] : ℤ) : ℤ) : ℚ) := by
+          exact_mod_cast heq
+        simpa [third23_int] using hq
+  · constructor
+    · rw [cayleyEig_mnChi_23, div_le_iff₀ hd_pos]
+      have hq : (eig23Num p : ℚ) < ((third23_int * (dim p : ℤ) : ℤ) : ℚ) := by exact_mod_cast hlt
+      exact le_of_lt (by simpa [third23_int] using hq)
+    · constructor
+      · intro h
+        rw [cayleyEig_mnChi_23, div_eq_iff hd_ne] at h
+        have hZ : eig23Num p = third23_int * (dim p : ℤ) := by
+          unfold third23_int; exact_mod_cast h
+        omega
+      · intro h; exact absurd h hnthird
 
 /-- At the four tied partitions the Murnaghan–Nakayama eigenvalue equals the closed-form
 eigenvalue of the specification. -/
