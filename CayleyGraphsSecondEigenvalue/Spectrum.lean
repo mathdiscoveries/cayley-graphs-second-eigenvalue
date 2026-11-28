@@ -13,9 +13,11 @@ import Mathlib.Tactic
 Copyright (c) 2026 Tyler B. Hughes. Released under the Apache 2.0 license.
 Attribution: AI research agents built and directed by Tyler B. Hughes.
 
-This module moves two finite computations of the paper into the Lean kernel. Each of
-its theorems is proved by `decide +kernel`, so the kernel itself evaluates the
-combinatorics; no `native_decide` and no compiled code is trusted.
+This module moves two finite computations of the paper into the Lean kernel. Each finite
+numerical check is proved by `decide +kernel` over tree-structured recursion on `partsAux`
+(keeping kernel stack depth bounded by `O(n)` for independent kernels such as `nanoda`), so
+the kernel itself evaluates the combinatorics; no `native_decide` and no compiled code is
+trusted.
 
 * `table1_window`: the closed forms `chiSgn … chiA` of the frozen specification (Table 2
   and Lemma 2.3 of Li, Xia and Zhou) agree with the Murnaghan–Nakayama value
@@ -114,6 +116,208 @@ def mnChi (l : List ℕ) : ℕ → ℕ → ℚ :=
 def tied23 : List (List ℕ) :=
   [List.replicate 23 1, [21, 1, 1], 3 :: List.replicate 20 1, 2 :: 2 :: List.replicate 19 1]
 
+/-! ## Shallow-stack structural and tree-evaluation helpers -/
+
+private theorem partsAux_valid_gen : ∀ fuel n m p, p ∈ partsAux fuel n m →
+    p.sum = n ∧ (∀ x ∈ p, 0 < x) ∧ p.Pairwise (· ≥ ·) ∧ (∀ x ∈ p, x ≤ m) := by
+  intro fuel
+  induction fuel with
+  | zero => intro n m p hp; simp [partsAux] at hp
+  | succ fuel ih =>
+    intro n m p hp
+    simp only [partsAux] at hp
+    split_ifs at hp with hn
+    · subst hn
+      simp only [List.mem_singleton] at hp
+      subst hp
+      exact ⟨rfl, by simp, List.Pairwise.nil, by simp⟩
+    · rw [List.mem_flatMap] at hp
+      rcases hp with ⟨i, hi, hl⟩
+      rw [List.mem_range] at hi
+      rw [List.mem_map] at hl
+      rcases hl with ⟨l, hl, rfl⟩
+      obtain ⟨hsum, hpos, hpw, hle⟩ := ih (n - (i + 1)) (i + 1) l hl
+      refine ⟨?_, ?_, ?_, ?_⟩
+      · simp only [List.sum_cons, hsum]; omega
+      · intro x hx
+        simp only [List.mem_cons] at hx
+        rcases hx with rfl | hx
+        · omega
+        · exact hpos x hx
+      · exact List.Pairwise.cons (fun y hy => hle y hy) hpw
+      · intro x hx
+        simp only [List.mem_cons] at hx
+        rcases hx with rfl | hx
+        · omega
+        · have := hle x hx; omega
+
+private theorem list_lex_cons_lt {a b : ℕ} {l₁ l₂ : List ℕ} (h : a < b) :
+    a :: l₁ < b :: l₂ :=
+  List.Lex.rel h
+
+private theorem list_lex_cons_mono {a : ℕ} {l₁ l₂ : List ℕ} (h : l₁ < l₂) :
+    a :: l₁ < a :: l₂ :=
+  List.Lex.cons h
+
+private theorem partsAux_pairwise_lt : ∀ fuel n m, (partsAux fuel n m).Pairwise (· < ·) := by
+  intro fuel
+  induction fuel with
+  | zero => intro n m; simp [partsAux]
+  | succ fuel ih =>
+    intro n m
+    simp only [partsAux]
+    split_ifs with hn
+    · exact List.pairwise_singleton _ _
+    · rw [List.pairwise_flatMap]
+      refine ⟨?_, ?_⟩
+      · intro i _
+        exact (ih (n - (i + 1)) (i + 1)).map _ (fun _ _ h => list_lex_cons_mono h)
+      · exact List.pairwise_lt_range.imp fun {i j} hij p₁ hp₁ p₂ hp₂ => by
+          rw [List.mem_map] at hp₁ hp₂
+          rcases hp₁ with ⟨l₁, _, rfl⟩
+          rcases hp₂ with ⟨l₂, _, rfl⟩
+          exact list_lex_cons_lt (Nat.succ_lt_succ hij)
+
+private theorem mem_partsAux_of_valid : ∀ fuel n m p,
+    p.sum = n → (∀ x ∈ p, 0 < x) → p.Pairwise (· ≥ ·) → (∀ x ∈ p, x ≤ m) →
+    n < fuel → p ∈ partsAux fuel n m := by
+  intro fuel
+  induction fuel with
+  | zero => intro n _ _ _ _ _ _ h; omega
+  | succ fuel ih =>
+    intro n m p hsum hpos hpw hle hlt
+    cases p with
+    | nil =>
+      simp only [List.sum_nil] at hsum
+      subst hsum
+      simp [partsAux]
+    | cons a l =>
+      have ha_pos : 0 < a := hpos a (by simp)
+      have ha_le_m : a ≤ m := hle a (by simp)
+      have ha_le_n : a ≤ n := by simp only [List.sum_cons] at hsum; omega
+      have hn_ne : n ≠ 0 := by omega
+      simp only [partsAux, hn_ne, ↓reduceIte, List.mem_flatMap, List.mem_range, List.mem_map]
+      refine ⟨a - 1, by omega, l, ?_, by simp [Nat.sub_add_cancel ha_pos]⟩
+      have hpw' := List.pairwise_cons.mp hpw
+      have hsub : a - 1 + 1 = a := Nat.sub_add_cancel ha_pos
+      rw [hsub]
+      apply ih (n - a) a l
+      · simp only [List.sum_cons] at hsum; omega
+      · intro x hx; exact hpos x (by simp [hx])
+      · exact hpw'.2
+      · intro x hx; exact hpw'.1 x hx
+      · omega
+
+private def allPartsAux (revPref : List ℕ) (P : List ℕ → Bool) : ℕ → ℕ → ℕ → Bool
+  | 0, _, _ => true
+  | fuel + 1, n, m =>
+    if n = 0 then P (revPref.reverseAux [])
+    else (List.range (min n m)).all fun i =>
+      allPartsAux ((i + 1) :: revPref) P fuel (n - (i + 1)) (i + 1)
+
+private theorem allPartsAux_sound (P : List ℕ → Bool) :
+    ∀ fuel n m revPref, allPartsAux revPref P fuel n m = true →
+      ∀ p ∈ partsAux fuel n m, P (revPref.reverseAux p) = true := by
+  intro fuel
+  induction fuel with
+  | zero => intro n m revPref _ p hp; simp [partsAux] at hp
+  | succ fuel ih =>
+    intro n m revPref hall p hp
+    simp only [allPartsAux] at hall
+    simp only [partsAux] at hp
+    split_ifs at hall hp with hn
+    · simp only [List.mem_singleton] at hp
+      subst hp
+      exact hall
+    · rw [List.all_eq_true] at hall
+      rw [List.mem_flatMap] at hp
+      rcases hp with ⟨i, hi, hl⟩
+      rw [List.mem_map] at hl
+      rcases hl with ⟨l, hl, rfl⟩
+      exact ih (n - (i + 1)) (i + 1) ((i + 1) :: revPref) (hall i hi) l hl
+
+private def sumPartsAux (revPref : List ℕ) (g : List ℕ → ℕ) : ℕ → ℕ → ℕ → ℕ
+  | 0, _, _ => 0
+  | fuel + 1, n, m =>
+    if n = 0 then g (revPref.reverseAux [])
+    else ((List.range (min n m)).map fun i =>
+      sumPartsAux ((i + 1) :: revPref) g fuel (n - (i + 1)) (i + 1)).sum
+
+private theorem list_sum_flatMap {α : Type*} (l : List α) (f : α → List ℕ) :
+    (l.flatMap f).sum = (l.map fun x => (f x).sum).sum := by
+  induction l with
+  | nil => simp
+  | cons a t ih => simp only [List.flatMap_cons, List.sum_append, List.map_cons, List.sum_cons, ih]
+
+private theorem sumPartsAux_eq (g : List ℕ → ℕ) :
+    ∀ fuel n m revPref,
+      sumPartsAux revPref g fuel n m =
+        ((partsAux fuel n m).map fun p => g (revPref.reverseAux p)).sum := by
+  intro fuel
+  induction fuel with
+  | zero => intro n m revPref; simp [sumPartsAux, partsAux]
+  | succ fuel ih =>
+    intro n m revPref
+    simp only [sumPartsAux, partsAux]
+    split_ifs with hn
+    · simp
+    · rw [List.map_flatMap, list_sum_flatMap]
+      congr 1
+      apply List.map_congr_left
+      intro i _
+      rw [List.map_map]
+      exact ih (n - (i + 1)) (i + 1) ((i + 1) :: revPref)
+
+private def w19_23 : ℤ := 56693019164221440000
+private def w22_23 : ℤ := 1175091669949317120000
+private def w23_23 : ℤ := 1124000727777607680000
+private def top23_int : ℤ := 2355785416891146240000
+private def second23_int : ℤ := 5602076992512000000
+private def third23_int : ℤ := 384142422343680000
+
+private theorem w_vals_23 :
+    cycleClassCard 23 19 = (w19_23 : ℚ) ∧
+      cycleClassCard 23 22 = (w22_23 : ℚ) ∧
+      cycleClassCard 23 23 = (w23_23 : ℚ) ∧
+      875 * (Nat.factorial 18 : ℚ) = (second23_int : ℚ) := by
+  decide +kernel
+
+private def eig23Num (p : List ℕ) : ℤ :=
+  w19_23 * mnCycle p 19 + w22_23 * mnCycle p 22 + w23_23 * mnCycle p 23
+
+private theorem cayleyEig_mnChi_23 (p : List ℕ) :
+    cayleyEig (mnChi p) 23 {19, 22, 23} = (eig23Num p : ℚ) / (dim p : ℚ) := by
+  have h1922 : (19 : ℕ) ∉ ({22, 23} : Finset ℕ) := by decide
+  have h2223 : (22 : ℕ) ∉ ({23} : Finset ℕ) := by decide
+  rw [cayleyEig, Finset.sum_insert h1922, Finset.sum_insert h2223, Finset.sum_singleton]
+  simp only [mnChi, eig23Num, w_vals_23.1, w_vals_23.2.1, w_vals_23.2.2.1]
+  push_cast
+  ring
+
+private def checkP23 (p : List ℕ) : Bool :=
+  let d : ℕ := dim p
+  let di : ℤ := (d : ℤ)
+  let num : ℤ := eig23Num p
+  let isTop : Bool := decide (p = [23])
+  let isTied : Bool := decide (p ∈ tied23)
+  let isThird : Bool := decide (p = [20, 2, 1])
+  decide (hookProd p * d = Nat.factorial 23) &&
+  decide (0 < d) &&
+  (isTop || (decide (num < top23_int * di) && decide (num ≤ second23_int * di))) &&
+  (decide (num = second23_int * di) == isTied) &&
+  (isTop || isTied || (decide (num ≤ third23_int * di) && (decide (num = third23_int * di) == isThird)))
+
+private theorem checkP23_all_true : allPartsAux [] checkP23 24 23 23 = true := by
+  decide +kernel
+
+private theorem checkP23_of_mem {p : List ℕ} (hp : p ∈ parts 23) : checkP23 p = true :=
+  allPartsAux_sound checkP23 24 23 23 [] checkP23_all_true p hp
+
+private theorem dim_pos_of_mem {p : List ℕ} (hp : p ∈ parts 23) : 0 < dim p := by
+  have h := checkP23_of_mem hp
+  simp only [checkP23, Bool.and_eq_true, decide_eq_true_eq] at h
+  exact h.1.1.1.2
+
 /-! ## Table 1 against the Murnaghan–Nakayama rule -/
 
 /-- The seven closed forms of the specification equal the Murnaghan–Nakayama values of
@@ -137,27 +341,43 @@ theorem table1_window_nonvacuous :
 /-- Every entry of `parts 23` is a partition of `23`. -/
 theorem parts_valid : ∀ p ∈ parts 23,
     p.sum = 23 ∧ (∀ x ∈ p, 0 < x) ∧ p.Pairwise (· ≥ ·) := by
-  decide +kernel
+  intro p hp
+  obtain ⟨h1, h2, h3, _⟩ := partsAux_valid_gen 24 23 23 p hp
+  exact ⟨h1, h2, h3⟩
 
 /-- `parts 23` is strictly increasing in lexicographic order. -/
-theorem parts_chain : (parts 23).IsChain (· < ·) := by
-  decide +kernel
+theorem parts_chain : (parts 23).IsChain (· < ·) :=
+  List.isChain_iff_pairwise.mpr (partsAux_pairwise_lt 24 23 23)
 
 /-- `parts 23` has no repeated entry. -/
 theorem parts_nodup : (parts 23).Nodup :=
-  (List.isChain_iff_pairwise.mp parts_chain).imp ne_of_lt
+  (partsAux_pairwise_lt 24 23 23).imp ne_of_lt
+
+private theorem parts_length_tree : sumPartsAux [] (fun _ => 1) 24 23 23 = 1255 := by
+  decide +kernel
 
 /-- `parts 23` has `1255` entries. -/
 theorem parts_length : (parts 23).length = 1255 := by
-  decide +kernel
+  have h := sumPartsAux_eq (fun _ => 1) 24 23 23 []
+  simp only [List.map_const', List.sum_replicate, smul_eq_mul, mul_one] at h
+  exact h.symm.trans parts_length_tree
 
 /-- The hook product divides `23!` exactly for every partition of `23`. -/
 theorem hook_exact : ∀ p ∈ parts 23, hookProd p * dim p = Nat.factorial 23 := by
+  intro p hp
+  have h := checkP23_of_mem hp
+  simp only [checkP23, Bool.and_eq_true, decide_eq_true_eq] at h
+  exact h.1.1.1.1
+
+private theorem dim_sq_sum_tree :
+    sumPartsAux [] (fun p => dim p ^ 2) 24 23 23 = Nat.factorial 23 := by
   decide +kernel
 
 /-- The squared degrees sum to `23!`. -/
 theorem dim_sq_sum : ((parts 23).map fun p => dim p ^ 2).sum = Nat.factorial 23 := by
-  decide +kernel
+  have h := sumPartsAux_eq (fun p => dim p ^ 2) 24 23 23 []
+  simp only [List.reverseAux_nil] at h
+  exact h.symm.trans dim_sq_sum_tree
 
 /-! ## The spectrum of `Cay(S_23, C(23, {19, 22, 23}))` -/
 
@@ -171,23 +391,57 @@ theorem eig_top :
 /-- Every other partition gives a value below the degree. -/
 theorem eig_lt_top : ∀ p ∈ parts 23, p ≠ [23] →
     cayleyEig (mnChi p) 23 {19, 22, 23} < 2355785416891146240000 := by
-  decide +kernel
+  intro p hp hne
+  have hc := checkP23_of_mem hp
+  have hd_pos : (0 : ℚ) < (dim p : ℚ) := Nat.cast_pos.mpr (dim_pos_of_mem hp)
+  simp only [checkP23, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at hc
+  have hlt : eig23Num p < top23_int * (dim p : ℤ) := by
+    rcases hc.1.1.2 with htop | h
+    · exact absurd htop hne
+    · exact h.1
+  rw [cayleyEig_mnChi_23, div_lt_iff₀ hd_pos]
+  have hq : (eig23Num p : ℚ) < ((top23_int * (dim p : ℤ) : ℤ) : ℚ) := by exact_mod_cast hlt
+  simpa [top23_int] using hq
 
 /-- Every partition other than `(23)` gives at most `875 · 18!`. -/
 theorem eig_le_second : ∀ p ∈ parts 23, p ≠ [23] →
     cayleyEig (mnChi p) 23 {19, 22, 23} ≤ 875 * (Nat.factorial 18 : ℚ) := by
-  decide +kernel
+  intro p hp hne
+  have hc := checkP23_of_mem hp
+  have hd_pos : (0 : ℚ) < (dim p : ℚ) := Nat.cast_pos.mpr (dim_pos_of_mem hp)
+  simp only [checkP23, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at hc
+  have hle : eig23Num p ≤ second23_int * (dim p : ℤ) := by
+    rcases hc.1.1.2 with htop | h
+    · exact absurd htop hne
+    · exact h.2
+  rw [cayleyEig_mnChi_23, w_vals_23.2.2.2, div_le_iff₀ hd_pos]
+  exact_mod_cast hle
 
 /-- The value `875 · 18!` is attained exactly at the four tied partitions. -/
 theorem eig_eq_second : ∀ p ∈ parts 23,
     (cayleyEig (mnChi p) 23 {19, 22, 23} = 875 * (Nat.factorial 18 : ℚ) ↔ p ∈ tied23) := by
-  decide +kernel
+  intro p hp
+  have hc := checkP23_of_mem hp
+  have hd_ne : (dim p : ℚ) ≠ 0 := ne_of_gt (Nat.cast_pos.mpr (dim_pos_of_mem hp))
+  simp only [checkP23, Bool.and_eq_true, beq_iff_eq, decide_eq_decide] at hc
+  rw [cayleyEig_mnChi_23, w_vals_23.2.2.2, div_eq_iff hd_ne]
+  have hiff : ((eig23Num p : ℚ) = (second23_int : ℚ) * (dim p : ℚ)) ↔
+      (eig23Num p = second23_int * (dim p : ℤ)) := by
+    constructor
+    · intro h; exact_mod_cast h
+    · intro h; exact_mod_cast h
+  exact hiff.trans hc.1.2
 
 /-- The tied partitions are partitions of `23`, of degrees `1, 231, 231, 230`, with total
 multiplicity `1 + 231² + 231² + 230² = 159623`. -/
 theorem tied23_facts : (∀ p ∈ tied23, p ∈ parts 23) ∧ tied23.map dim = [1, 231, 231, 230] ∧
     (tied23.map fun p => dim p ^ 2).sum = 159623 := by
-  decide +kernel
+  refine ⟨?_, by decide +kernel, by decide +kernel⟩
+  intro p hp
+  have hval : p.sum = 23 ∧ (∀ x ∈ p, 0 < x) ∧ p.Pairwise (· ≥ ·) ∧ (∀ x ∈ p, x ≤ 23) := by
+    revert p hp
+    decide +kernel
+  exact mem_partsAux_of_valid 24 23 23 p hval.1 hval.2.1 hval.2.2.1 hval.2.2.2 (by omega)
 
 /-- Below the tie, every value is at most `384142422343680000`, attained only at
 `(20, 2, 1)`; the ratio of `875 · 18!` to it is `175 / 12`. -/
@@ -195,7 +449,33 @@ theorem eig_third : (∀ p ∈ parts 23, p ≠ [23] → p ∉ tied23 →
       cayleyEig (mnChi p) 23 {19, 22, 23} ≤ 384142422343680000 ∧
         (cayleyEig (mnChi p) 23 {19, 22, 23} = 384142422343680000 ↔ p = [20, 2, 1])) ∧
     875 * (Nat.factorial 18 : ℚ) / 384142422343680000 = 175 / 12 := by
-  decide +kernel
+  refine ⟨?_, by decide +kernel⟩
+  intro p hp hne hnt
+  have hc := checkP23_of_mem hp
+  have hd_pos : (0 : ℚ) < (dim p : ℚ) := Nat.cast_pos.mpr (dim_pos_of_mem hp)
+  have hd_ne : (dim p : ℚ) ≠ 0 := ne_of_gt hd_pos
+  simp only [checkP23, Bool.and_eq_true, Bool.or_eq_true] at hc
+  have hrest : decide (eig23Num p ≤ third23_int * (dim p : ℤ)) = true ∧
+      (decide (eig23Num p = third23_int * (dim p : ℤ)) == decide (p = [20, 2, 1])) = true := by
+    rcases hc.2 with h1 | h2
+    · rcases h1 with htop | htied
+      · exact absurd (of_decide_eq_true htop) hne
+      · exact absurd (of_decide_eq_true htied) hnt
+    · exact h2
+  constructor
+  · rw [cayleyEig_mnChi_23, div_le_iff₀ hd_pos]
+    have hle : eig23Num p ≤ third23_int * (dim p : ℤ) := of_decide_eq_true hrest.1
+    have hq : (eig23Num p : ℚ) ≤ ((third23_int * (dim p : ℤ) : ℤ) : ℚ) := by exact_mod_cast hle
+    simpa [third23_int] using hq
+  · rw [cayleyEig_mnChi_23, div_eq_iff hd_ne]
+    have hiff1 : ((eig23Num p : ℚ) = 384142422343680000 * (dim p : ℚ)) ↔
+        (eig23Num p = third23_int * (dim p : ℤ)) := by
+      constructor
+      · intro h; exact_mod_cast h
+      · intro h; exact_mod_cast h
+    have hiff2 : (eig23Num p = third23_int * (dim p : ℤ)) ↔ p = [20, 2, 1] := by
+      simpa [beq_iff_eq, decide_eq_decide] using hrest.2
+    exact hiff1.trans hiff2
 
 /-- At the four tied partitions the Murnaghan–Nakayama eigenvalue equals the closed-form
 eigenvalue of the specification. -/
