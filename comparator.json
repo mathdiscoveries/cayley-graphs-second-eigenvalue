@@ -28,7 +28,8 @@
     "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_unique_23_count",
     "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_family_full",
     "CayleyGraphsSecondEigenvalueChallenge.table1_window",
-    "CayleyGraphsSecondEigenvalueChallenge.spectrum23_certificate"
+    "CayleyGraphsSecondEigenvalueChallenge.spectrum23_certificate",
+    "CayleyGraphsSecondEigenvalueChallenge.paper_proposition_9"
   ],
   "definition_names": [
     "CayleyGraphsSecondEigenvalueChallenge.cycleClassCard",
@@ -60,7 +61,11 @@
     "CayleyGraphsSecondEigenvalueChallenge.insertDesc",
     "CayleyGraphsSecondEigenvalueChallenge.mnCycle",
     "CayleyGraphsSecondEigenvalueChallenge.mnChi",
-    "CayleyGraphsSecondEigenvalueChallenge.tied23"
+    "CayleyGraphsSecondEigenvalueChallenge.tied23",
+    "CayleyGraphsSecondEigenvalueChallenge.IsPartition",
+    "CayleyGraphsSecondEigenvalueChallenge.cycleUnionFinset",
+    "CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph",
+    "CayleyGraphsSecondEigenvalueChallenge.cayley23Graph"
   ],
   "permitted_axioms": [
     "propext",

@@ -7,6 +7,7 @@ module
 public import CayleyGraphsSecondEigenvalue.Basic
 public import CayleyGraphsSecondEigenvalue.Supplement
 public import CayleyGraphsSecondEigenvalue.Spectrum
+public import CayleyGraphsSecondEigenvalue.PaperMaxLean
 
 /-!
 # CayleyGraphsSecondEigenvalue

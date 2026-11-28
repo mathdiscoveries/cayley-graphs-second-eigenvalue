@@ -11,13 +11,18 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Algebra.Group.Even
 public import Mathlib.Algebra.Ring.Parity
+public import Mathlib.Combinatorics.SimpleGraph.Cayley
+public import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.Analysis.Complex.Basic
 import CayleyGraphsSecondEigenvalue
 import Mathlib.Tactic
 
 /-!
 # Palomar Solution Module for `CayleyGraphsSecondEigenvalueChallenge`
 
-Exports all 27 theorems of `CayleyGraphsSecondEigenvalue` against the
+Exports all 28 theorems of `CayleyGraphsSecondEigenvalue` against the
 identical challenge definitions, with zero `sorry`, zero `native_decide`, and
 standard axioms `[propext, Classical.choice, Quot.sound]` only.
 
@@ -473,5 +478,62 @@ theorem spectrum23_certificate :
           (cayleyEig (mnChi p) 23 {19, 22, 23} = 384142422343680000 ↔ p = [20, 2, 1])) := by
   simp only [parts_eq, mnChi_eq]
   exact CayleyGraphsSecondEigenvalue.Spectrum.spectrum23_certificate
+
+/-! ## Unconditional Cayley Graph Spectrum at `n = 23` (`PaperMaxLean.lean`) -/
+
+/-- Validity predicate for a partition `l` of `n`. -/
+def IsPartition (n : ℕ) (l : List ℕ) : Prop :=
+  l.sum = n ∧ (∀ x ∈ l, 0 < x) ∧ l.Pairwise (· ≥ ·)
+
+/-- The union `C(n, I)` of conjugacy classes of `k`-cycles in `Equiv.Perm (Fin n)` for `k ∈ I`. -/
+def cycleUnionFinset (n : ℕ) (I : Finset ℕ) : Finset (Equiv.Perm (Fin n)) :=
+  Finset.univ.filter fun g => ∃ k ∈ I, g.cycleType = {k}
+
+/-- The normal Cayley graph `Cay(S_n, C(n, I))` on `Equiv.Perm (Fin n)`. -/
+def cayleyCycleGraph (n : ℕ) (I : Finset ℕ) : SimpleGraph (Equiv.Perm (Fin n)) :=
+  SimpleGraph.mulCayley (cycleUnionFinset n I : Set (Equiv.Perm (Fin n)))
+
+/-- The counterexample Cayley graph `Cay(S_23, C(23, {19, 22, 23}))` of Proposition 9. -/
+def cayley23Graph : SimpleGraph (Equiv.Perm (Fin 23)) :=
+  cayleyCycleGraph 23 {19, 22, 23}
+
+/-- **Proposition 9 (unconditional full spectrum on `Cay(S_23, C(23, {19, 22, 23}))`):**
+The actual normal Cayley graph `cayley23Graph` on `Equiv.Perm (Fin 23)` is regular of degree
+`2355785416891146240000`; its full complex adjacency spectrum is indexed by all valid
+partitions `p` of `23`; its largest real eigenvalue is its degree (multiplicity `1`, attained
+uniquely by `[23]`); its exact second largest real eigenvalue is `875 * 18!` (multiplicity
+`159623`, attained by exactly the four tied partitions in `tied23`); and its exact third
+largest real eigenvalue is `384142422343680000` (multiplicity `(dim [20, 2, 1])^2`, attained
+uniquely by `[20, 2, 1]`, with ratio `175 / 12`). -/
+theorem paper_proposition_9 [DecidableRel cayley23Graph.Adj] :
+    cayley23Graph.IsRegularOfDegree 2355785416891146240000 ∧
+    (∀ μ : ℂ, Module.End.HasEigenvalue (cayley23Graph.adjMatrix ℂ).toLin' μ ↔
+      ∃ p : List ℕ, IsPartition 23 p ∧
+        (cayleyEig (mnChi p) 23 {19, 22, 23} : ℂ) = μ) ∧
+    (∀ μ : ℝ, Module.End.HasEigenvalue (cayley23Graph.adjMatrix ℝ).toLin' μ →
+      μ ≤ 2355785416891146240000) ∧
+    Module.End.HasEigenvalue (cayley23Graph.adjMatrix ℝ).toLin' 2355785416891146240000 ∧
+    Module.finrank ℝ (Module.End.eigenspace (cayley23Graph.adjMatrix ℝ).toLin'
+      2355785416891146240000) = 1 ∧
+    (∀ p : List ℕ, IsPartition 23 p →
+      (cayleyEig (mnChi p) 23 {19, 22, 23} = 2355785416891146240000 ↔ p = [23])) ∧
+    (∀ μ : ℝ, Module.End.HasEigenvalue (cayley23Graph.adjMatrix ℝ).toLin' μ →
+      μ < 2355785416891146240000 → μ ≤ 875 * (Nat.factorial 18 : ℝ)) ∧
+    Module.End.HasEigenvalue (cayley23Graph.adjMatrix ℝ).toLin' (875 * (Nat.factorial 18 : ℝ)) ∧
+    Module.finrank ℝ (Module.End.eigenspace (cayley23Graph.adjMatrix ℝ).toLin'
+      (875 * (Nat.factorial 18 : ℝ))) = 159623 ∧
+    (∀ p : List ℕ, IsPartition 23 p →
+      (cayleyEig (mnChi p) 23 {19, 22, 23} = 875 * (Nat.factorial 18 : ℚ) ↔
+        p ∈ tied23)) ∧
+    (∀ μ : ℝ, Module.End.HasEigenvalue (cayley23Graph.adjMatrix ℝ).toLin' μ →
+      μ < 875 * (Nat.factorial 18 : ℝ) → μ ≤ 384142422343680000) ∧
+    Module.End.HasEigenvalue (cayley23Graph.adjMatrix ℝ).toLin' 384142422343680000 ∧
+    Module.finrank ℝ (Module.End.eigenspace (cayley23Graph.adjMatrix ℝ).toLin'
+      384142422343680000) = (dim [20, 2, 1]) ^ 2 ∧
+    (∀ p : List ℕ, IsPartition 23 p → p ≠ [23] → p ∉ tied23 →
+      (cayleyEig (mnChi p) 23 {19, 22, 23} = 384142422343680000 ↔ p = [20, 2, 1])) ∧
+    (875 * (Nat.factorial 18 : ℝ)) / 384142422343680000 = 175 / 12 := by
+  simp only [mnChi_eq]
+  exact @CayleyGraphsSecondEigenvalue.PaperMaxLean.paper_proposition_9 ‹DecidableRel cayley23Graph.Adj›
 
 end CayleyGraphsSecondEigenvalueChallenge
