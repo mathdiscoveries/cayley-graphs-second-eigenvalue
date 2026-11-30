@@ -88,7 +88,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "Independent cross-model blind AI auditors directed by Tyler B. Hughes (gpt-6.2-astra, gemini-4-neon-xhigh, claude-opus-5-5)"
-  notes: "Checked via CayleyGraphsSecondEigenvalue/VerifyDraft4.lean (228/228 public declarations across all eight library modules, zero sorry, zero native_decide, standard axioms only), Palomar Comparator (28 compared theorems, 34 definitions), and cross-model blind statement-fidelity audits (including blind Anthropic audit of paper_proposition_9). Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline. No human mathematician has yet refereed the proof."
+  notes: "Checked via CayleyGraphsSecondEigenvalue/VerifyDraft4.lean (228/228 public declarations across all eight library modules, zero sorry, zero native_decide, standard axioms only), Palomar Comparator (28 compared theorems, 34 definitions), and cross-model blind statement-fidelity audits (including blind Anthropic audit of paper_proposition_9). Independent mechanical Lean checking and automated editorial review take place in the Palomar submission pipeline after this package is submitted. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "CayleyGraphsSecondEigenvalueChallenge"
