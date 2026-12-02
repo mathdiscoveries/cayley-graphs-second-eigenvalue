@@ -65,21 +65,16 @@ status:
 automation:
   methods:
     - method: agent
-      models:
-        - "claude-fable-5-2"
-        - "claude-opus-5-5"
-        - "gpt-6.2-astra"
-        - "gemini-4-neon-xhigh"
-        - "gemini-4-carbon"
-      framework: "Ourotrix autonomous cross-model discovery, formalization, and verification pipeline directed by Tyler B. Hughes"
-      tool_setup: "Statement-first frozen specification and proofs authored in Lean 4.35 + Mathlib with pure-kernel decide +kernel Murnaghan-Nakayama verification, formalized S_n character theory and normal Cayley spectrum theorem, and independent cross-model blind back-translation and statement-fidelity audit."
+      models: []
+      framework: "AI systems built and directed by Tyler B. Hughes"
+      tool_setup: "Statement-first frozen specification and proofs authored in Lean 4.35 + Mathlib with pure-kernel decide +kernel Murnaghan-Nakayama verification, formalized S_n character theory and normal Cayley spectrum theorem, and independent blind back-translation and statement-fidelity audit."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Statement-first pure-kernel Lean 4 formalization with zero sorry, zero native_decide, and cross-model blind verification."
+      prompting_notes: "Statement-first pure-kernel Lean 4 formalization with zero sorry, zero native_decide, and blind verification."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "Proposition 9 (paper_proposition_9) is proved directly on Mathlib's SimpleGraph.mulCayley for Cay(S_23, C(23, {19, 22, 23})) with zero external representation-theory assumptions. For the general-n theorems (Theorems 1-7 and Corollary 8), cayleyEig is defined as the Frobenius sum over k in I of |C(n,k)| times the closed-form normalized characters of Li, Xia, and Zhou Table 2 and Lemma 2.3 (arXiv:2302.04022v1); Spectrum.table1_window and MaxLeanProp9.table1_irreducible_characters_window verify those closed forms as true normalized irreducible characters of S_n over odd 7 <= n <= 25, while for n > 25 identifying those sums with graph eigenvalues still takes Table 2 and Lemma 2.3 of Li, Xia, and Zhou as external input. The external four-candidate reduction Theorem 6.3(b) (and background Theorem 4.6(c)) of Li, Xia, and Zhou remain outside Lean."
@@ -87,8 +82,8 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "Independent cross-model blind AI auditors directed by Tyler B. Hughes (gpt-6.2-astra, gemini-4-neon-xhigh, claude-opus-5-5)"
-  notes: "Checked via CayleyGraphsSecondEigenvalue/VerifyDraft4.lean (228/228 public declarations across all eight library modules, zero sorry, zero native_decide, standard axioms only), Palomar Comparator (28 compared theorems, 34 definitions), and cross-model blind statement-fidelity audits (including blind Anthropic audit of paper_proposition_9). Independent mechanical Lean checking and automated editorial review take place in the Palomar submission pipeline after this package is submitted. No human mathematician has yet refereed the proof."
+    - "Independent blind AI auditors directed by Tyler B. Hughes"
+  notes: "Checked via CayleyGraphsSecondEigenvalue/VerifyDraft4.lean (228/228 public declarations across all eight library modules, zero sorry, zero native_decide, standard axioms only), Palomar Comparator (28 compared theorems, 34 definitions), and independent blind statement-fidelity audits (including paper_proposition_9). Independent mechanical Lean checking and automated editorial review take place in the Palomar submission pipeline after this package is submitted. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "CayleyGraphsSecondEigenvalueChallenge"
