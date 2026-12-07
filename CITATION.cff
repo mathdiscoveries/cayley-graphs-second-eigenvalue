@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
-message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
-title: "Li-Xia-Zhou (JCTA 2024) Symmetric-Group Cayley Spectral Conjectures: Conjecture 4.1 Proved for All Odd n >= 7 and Conjecture 6.1 Refuted for Infinitely Many Odd n (Lean 4 Formalization)"
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+title: "Closed-Form Character-Sum Theorems for Li-Xia-Zhou (JCTA 2024) Conjectures 4.1 and 6.1 and Direct Adjacency Spectrum of Cay(S_23, C(23, {19, 22, 23})) (Lean 4 Formalization)"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."
