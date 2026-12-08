@@ -19,9 +19,8 @@ import Mathlib.Data.Nat.Choose.Basic
 /-!
 # Proved library: `CayleyGraphsSecondEigenvalue`
 
-Every definition and theorem statement below is copied verbatim from the
-frozen `Spec.lean` (the kernel comparator checks the copy); every open proof obligation of
-the Spec is replaced here by a pure-kernel proof.
+This module proves the core general-order character-sum definitions and theorems
+exported through `Solution.lean` for comparison against `Challenge.lean`.
 
 Li, Xia and Zhou (J. Combin. Theory Ser. A 206 (2024) 105885, arXiv:2302.04022v1),
 Conjectures 4.1 and 6.1 on the second largest eigenvalue of the normal Cayley graph
@@ -39,8 +38,11 @@ Attribution: AI research agents built and directed by Tyler B. Hughes.
   `cayleyEig χ n I` is exactly that sum for a normalized-character function `χ n k`.
 * The normalized characters `chiSgn … chiA` are the closed forms of Li–Xia–Zhou Table 2
   (citing Parzanchevski–Puder 2020) together with Lemma 2.3 (`χ_{ζ'} = sgn · χ_ζ`), with
-  `j = n - k` fixed points, evaluated in `ℚ`. Representation theory of `S_n` is NOT
-  formalized here; these closed forms are the stated input of the specification.
+  `j = n - k` fixed points, evaluated in `ℚ`. Representation theory of `S_n` is not
+  formalized in `Basic.lean` itself (subsequent modules `CauchyFrobenius`, `CayleySpectrum`,
+  `SymmetricGroupCharacters`, and `MaxLeanProp9` formalize it for odd `7 ≤ n ≤ 25` and for
+  the unconditional `n = 23` adjacency spectrum); for general odd `n > 25`, these closed
+  forms remain the stated input of the general-order specification.
 * The reduction of the second largest eigenvalue to the four candidate
   partitions (Li–Xia–Zhou Theorem 4.6(c), Theorem 6.3(b)) is NOT formalized; the
   conjectures as printed compare only the candidate eigenvalues, and that comparison is
@@ -307,7 +309,7 @@ theorem conjecture_4_1 (n : ℕ) (I : Finset ℕ) (h : Admissible41 n I) :
     have hf : (0 : ℚ) < ((n - 5).factorial : ℚ) := by positivity
     nlinarith [mul_pos hc1 hf]
 
-/-- Theorem 1, Part 1 (exact signed identity), with `D₁ = λ_A - λ_B`, `D₂ = λ_A - λ_{Tc}`:
+/-- Lemma 10 (exact signed identity), with `D₁ = λ_A - λ_B`, `D₂ = λ_A - λ_{Tc}`:
 `(2n-5)(n-5) D₁ + 3(n-3) D₂ = -3(n-3) ∑_{k ∈ I, k ≤ n-2} w_k F_k`. -/
 theorem conjecture_4_1_identity (n : ℕ) (I : Finset ℕ) (h : Admissible41 n I) :
     (2 * (n : ℚ) - 5) * ((n : ℚ) - 5) * (cayleyEig chiA n I - cayleyEig chiB n I) +
@@ -316,16 +318,16 @@ theorem conjecture_4_1_identity (n : ℕ) (I : Finset ℕ) (h : Admissible41 n I
         ∑ k ∈ I.filter (fun k => k ≤ n - 2), cycleClassCard n k * F41 n k := by
   exact aux_identity41 n I h
 
-/-- Theorem 1, Part 2 (boundary cancellation): `F_{n-1} = 0` for odd `n ≥ 7`. -/
+/-- Section 3.1 (boundary cancellation): `F_{n-1} = 0` for odd `n ≥ 7`. -/
 theorem F41_boundary (n : ℕ) (hn : Odd n) (h7 : 7 ≤ n) : F41 n (n - 1) = 0 := by
   exact aux_F41_boundary n hn h7
 
-/-- Theorem 1, Part 2 (strict positivity): `F_k > 0` for odd `n ≥ 7` and `2 ≤ k ≤ n-2`. -/
+/-- Lemma 11 (positivity conclusion): `F_k > 0` for odd `n ≥ 7` and `2 ≤ k ≤ n-2`. -/
 theorem F41_pos (n k : ℕ) (hn : Odd n) (h7 : 7 ≤ n) (hk2 : 2 ≤ k) (hk : k ≤ n - 2) :
     0 < F41 n k := by
   exact aux_F41_pos n k hn h7 hk2 hk
 
-/-- Theorem 1, Part 3 (singleton case `I = {n-1}`):
+/-- Section 3.1 (singleton case `I = {n-1}`):
 `D₁ = 3(n-3)(n-5)!` and `D₂ = -(2n-5)(n-5)(n-5)!`. -/
 theorem conjecture_4_1_singleton (n : ℕ) (hn : Odd n) (h7 : 7 ≤ n) :
     cayleyEig chiA n {n - 1} - cayleyEig chiB n {n - 1} =
@@ -1094,14 +1096,14 @@ theorem conjecture_6_1_false :
   intro hall
   exact aux_counterexample_23.2.2.2.2.2.2 (hall 23 {19, 22, 23} aux_counterexample_23.1)
 
-/-- Theorem 2, Part 1 (integrality): `V ∈ ℤ`, `P ∈ ℤ_{≥0}`, and `P = 0` iff `I` contains no
+/-- Proposition 13 (integrality): `V ∈ ℤ`, `P ∈ ℤ_{≥0}`, and `P = 0` iff `I` contains no
 even integer `≤ n - 3`. -/
 theorem conjecture_6_1_integrality (n : ℕ) (I : Finset ℕ) (h : Admissible61 n I) :
     (∃ z : ℤ, V61 n I = z) ∧ (∃ m : ℕ, P61 n I = m) ∧
       (P61 n I = 0 ↔ ∀ k ∈ I, Even k → n - 3 < k) := by
   exact aux_integrality n I h
 
-/-- Theorem 2, Part 2 (exact differences (B-i), (B-ii), (B-iii)), `δ = [2 ∈ I]`:
+/-- Proposition 12 (exact differences (B-i), (B-ii), (B-iii)), `δ = [2 ∈ I]`:
 `λ_{Hc} - λ_{sgn} = n(n-3)V + 2nδ`, `λ_{Hc} - λ_H = -2P`, `λ_{Hc} - λ_{Tc} = -2V + 2δ`. -/
 theorem conjecture_6_1_differences (n : ℕ) (I : Finset ℕ) (h : Admissible61 n I) :
     cayleyEig chiHc n I - cayleyEig chiSgn n I =
@@ -1111,7 +1113,7 @@ theorem conjecture_6_1_differences (n : ℕ) (I : Finset ℕ) (h : Admissible61 
         -2 * V61 n I + 2 * (if 2 ∈ I then 1 else 0) := by
   exact aux_differences n I h
 
-/-- Theorem 2, Part 3 (weighted average): if `2 ∉ I` then
+/-- Proposition 16 (weighted average): if `2 ∉ I` then
 `(n-1)(n-2) λ_{Hc} = n(n-3) λ_{Tc} + 2 λ_{sgn}`. -/
 theorem conjecture_6_1_weighted_average (n : ℕ) (I : Finset ℕ) (h : Admissible61 n I)
     (h2 : 2 ∉ I) :
@@ -1119,12 +1121,12 @@ theorem conjecture_6_1_weighted_average (n : ℕ) (I : Finset ℕ) (h : Admissib
       (n : ℚ) * ((n : ℚ) - 3) * cayleyEig chiTc n I + 2 * cayleyEig chiSgn n I := by
   exact aux_weighted_average n I h h2
 
-/-- Theorem 2, Part 4 (weakened Conjecture 6.1 with `≤`). -/
+/-- Theorem 2 (weakened Conjecture 6.1 with `≤`). -/
 theorem conjecture_6_1_weak (n : ℕ) (I : Finset ℕ) (h : Admissible61 n I) :
     cayleyEig chiHc n I ≤ max61 n I := by
   exact aux_weak n I h
 
-/-- Theorem 2, Part 4 (exact tie criterion): equality holds iff
+/-- Theorem 3 (exact tie criterion): equality holds iff
 `I = O ∪ {n-1, n}` with `O ⊆ {3, 5, …, n-2}` and `S(O) = 1`. -/
 theorem conjecture_6_1_tie_iff (n : ℕ) (I : Finset ℕ) (h : Admissible61 n I) :
     cayleyEig chiHc n I = max61 n I ↔
@@ -1132,7 +1134,7 @@ theorem conjecture_6_1_tie_iff (n : ℕ) (I : Finset ℕ) (h : Admissible61 n I)
         tieSum n (I.filter (fun k => k ≤ n - 2)) = 1) := by
   exact aux_tie_iff n I h
 
-/-- Theorem 2, Part 4 (four-way tie): at equality all four candidate eigenvalues coincide. -/
+/-- Theorem 3 (four-way tie): at equality all four candidate eigenvalues coincide. -/
 theorem conjecture_6_1_tie_four_way (n : ℕ) (I : Finset ℕ) (h : Admissible61 n I)
     (htie : cayleyEig chiHc n I = max61 n I) :
     cayleyEig chiSgn n I = cayleyEig chiHc n I ∧ cayleyEig chiH n I = cayleyEig chiHc n I ∧
@@ -1140,21 +1142,21 @@ theorem conjecture_6_1_tie_four_way (n : ℕ) (I : Finset ℕ) (h : Admissible61
   obtain ⟨hs, hS⟩ := (aux_tie_iff n I h).mp htie
   exact tie_of_S1 h ((sub_iff_noeven h).mp hs) hS
 
-/-- Theorem 2, Part 4 (even gap): when the inequality is strict, the gap is a positive
+/-- Corollary 17 (even gap): when the inequality is strict, the gap is a positive
 even integer. -/
 theorem conjecture_6_1_even_gap (n : ℕ) (I : Finset ℕ) (h : Admissible61 n I)
     (hlt : cayleyEig chiHc n I < max61 n I) :
     ∃ m : ℕ, 1 ≤ m ∧ max61 n I - cayleyEig chiHc n I = 2 * (m : ℚ) := by
   exact aux_even_gap n I h hlt
 
-/-- Theorem 2, Part 5 (classification, even case): if `I` contains an even integer
+/-- Section 3.2 (even-length exclusion): if `I` contains an even integer
 `≤ n - 3` then `λ_{(3,1^{n-3})}^I < λ_{(n-2,1^2)}^I`. -/
 theorem conjecture_6_1_classify_even (n : ℕ) (I : Finset ℕ) (h : Admissible61 n I)
     (he : ∃ k ∈ I, Even k ∧ k ≤ n - 3) :
     cayleyEig chiHc n I < cayleyEig chiH n I := by
   exact aux_classify_even n I h he
 
-/-- Theorem 2, Part 5 (classification, `S(O) < 1`):
+/-- Appendix B trichotomy (`S(O) < 1`):
 `λ_{Tc} > λ_{Hc} = λ_H > λ_{sgn}`. -/
 theorem conjecture_6_1_classify_lt (n : ℕ) (I : Finset ℕ) (h : Admissible61 n I)
     (hno : ∀ k ∈ I, Even k → n - 3 < k)
@@ -1163,7 +1165,7 @@ theorem conjecture_6_1_classify_lt (n : ℕ) (I : Finset ℕ) (h : Admissible61 
       cayleyEig chiH n I < cayleyEig chiTc n I := by
   exact aux_classify_lt n I h hno hS
 
-/-- Theorem 2, Part 5 (classification, `S(O) > 1`):
+/-- Appendix B trichotomy (`S(O) > 1`):
 `λ_{sgn} > λ_{Hc} = λ_H > λ_{Tc}`. -/
 theorem conjecture_6_1_classify_gt (n : ℕ) (I : Finset ℕ) (h : Admissible61 n I)
     (hno : ∀ k ∈ I, Even k → n - 3 < k)
@@ -1172,7 +1174,7 @@ theorem conjecture_6_1_classify_gt (n : ℕ) (I : Finset ℕ) (h : Admissible61 
       cayleyEig chiH n I < cayleyEig chiSgn n I := by
   exact aux_classify_gt n I h hno hS
 
-/-- Theorem 2, Part 5 (classification, `S(O) = 1`): all four candidates are equal. -/
+/-- Appendix B trichotomy (`S(O) = 1`): all four candidates are equal. -/
 theorem conjecture_6_1_classify_eq (n : ℕ) (I : Finset ℕ) (h : Admissible61 n I)
     (hno : ∀ k ∈ I, Even k → n - 3 < k)
     (hS : tieSum n (I.filter (fun k => k ≤ n - 2)) = 1) :
@@ -1180,7 +1182,7 @@ theorem conjecture_6_1_classify_eq (n : ℕ) (I : Finset ℕ) (h : Admissible61 
       cayleyEig chiTc n I = cayleyEig chiHc n I := by
   exact tie_of_S1 h hno hS
 
-/-- Theorem 3, Part 1 (counterexample): at `n = 23`, `I = {19, 22, 23}` is admissible and all
+/-- Theorem 4 (counterexample): at `n = 23`, `I = {19, 22, 23}` is admissible and all
 four candidate eigenvalues equal `875 · 18! = 5602076992512000000`, so the strict
 inequality of Conjecture 6.1 fails. -/
 theorem conjecture_6_1_counterexample_23 :
@@ -1193,14 +1195,14 @@ theorem conjecture_6_1_counterexample_23 :
       ¬ (cayleyEig chiHc 23 {19, 22, 23} < max61 23 {19, 22, 23}) := by
   exact aux_counterexample_23
 
-/-- Theorem 3, Part 2 (no tie below 23): for odd `7 ≤ n ≤ 21` the strict inequality of
+/-- Theorem 5 (no tie below 23): for odd `7 ≤ n ≤ 21` the strict inequality of
 Conjecture 6.1 holds for every admissible `I`. -/
 theorem conjecture_6_1_strict_le_21 (n : ℕ) (I : Finset ℕ) (h : Admissible61 n I)
     (h21 : n ≤ 21) :
     cayleyEig chiHc n I < max61 n I := by
   exact aux_strict_le_21 n I h h21
 
-/-- Theorem 3, Part 2 (uniqueness at 23): among admissible `I` at `n = 23`, equality in
+/-- Theorem 6 core (uniqueness at 23): among admissible `I` at `n = 23`, equality in
 Conjecture 6.1 holds exactly for `I = {19, 22, 23}`. -/
 theorem conjecture_6_1_unique_23 (I : Finset ℕ) (h : Admissible61 23 I) :
     cayleyEig chiHc 23 I = max61 23 I ↔ I = {19, 22, 23} := by
@@ -1275,7 +1277,7 @@ lemma aux_family (a : ℕ) (ha : Even a) (h4 : 4 ≤ a) :
   rw [e1, e2, e3]
   simp
 
-/-- Theorem 3, Part 3 (infinite family): for every even `a ≥ 4`, `n_a = a! - a + 3 ≥ 23` is
+/-- Theorem 7 core (infinite family): for every even `a ≥ 4`, `n_a = a! - a + 3 ≥ 23` is
 odd, `I_a = {n_a - a, n_a - 1, n_a}` is admissible, `S({n_a - a}) = 1`, all four candidate
 eigenvalues are equal, and the strict inequality of Conjecture 6.1 fails. -/
 theorem conjecture_6_1_family (a : ℕ) (ha : Even a) (h4 : 4 ≤ a) :
@@ -1292,7 +1294,7 @@ theorem conjecture_6_1_family (a : ℕ) (ha : Even a) (h4 : 4 ≤ a) :
         max61 (familyN a) {familyN a - a, familyN a - 1, familyN a}) := by
   exact aux_family a ha h4
 
-/-- Theorem 3, Part 3 (the family is strictly increasing): `n_a < n_{a+2}` for `a ≥ 4`. -/
+/-- Theorem 7 (strict growth of the factorial family): `n_a < n_{a+2}` for `a ≥ 4`. -/
 theorem familyN_strictMono (a : ℕ) (h4 : 4 ≤ a) : familyN a < familyN (a + 2) := by
   unfold familyN
   have h1 := Nat.self_le_factorial a
@@ -1305,7 +1307,7 @@ theorem familyN_strictMono (a : ℕ) (h4 : 4 ≤ a) : familyN a < familyN (a + 2
   have h4' : 2 * a.factorial + 2 ≤ (a + 2).factorial := by rw [h2]; linarith
   omega
 
-/-- Theorem 3 (headline): the strict inequality of Conjecture 6.1 fails for infinitely many
+/-- Corollary 8 (headline): the strict inequality of Conjecture 6.1 fails for infinitely many
 odd `n`. -/
 theorem conjecture_6_1_fails_infinitely_often :
     Set.Infinite {n : ℕ | ∃ I : Finset ℕ, Admissible61 n I ∧

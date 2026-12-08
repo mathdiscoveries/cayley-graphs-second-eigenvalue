@@ -13,13 +13,15 @@ import Mathlib.Tactic
 Copyright (c) 2026 Tyler B. Hughes. Released under the Apache 2.0 license.
 Attribution: AI research agents built and directed by Tyler B. Hughes.
 
-This module moves two finite computations of the paper into the Lean kernel. Each finite
-numerical check is proved by `decide +kernel` over tree-structured recursion on `partsAux`
-(keeping kernel stack depth bounded by `O(n)` for independent kernels such as `nanoda`), so
-the kernel itself evaluates the combinatorics; no `native_decide` and no compiled code is
-trusted.
+This module moves two finite computations of the paper into the Lean kernel, both proved by
+`decide +kernel` (so the kernel itself evaluates the combinatorics; no `native_decide` and no
+compiled code is trusted): the `n = 23` partition-spectrum certificate uses tree-structured
+recursion matching `partsAux` (keeping kernel stack depth bounded by `O(n)` for independent
+kernels such as `nanoda`), whereas the character-formula window `table1_window` checks
+explicitly constructed partitions over finite cycle-length enumerations via integer
+cross-multiplication.
 
-* `table1_window`: the closed forms `chiSgn … chiA` of the frozen specification (Table 2
+* `table1_window`: the closed forms `chiSgn … chiA` of `Basic.lean` (Table 2
   and Lemma 2.3 of Li, Xia and Zhou) agree with the Murnaghan–Nakayama value
   `mnChi`, for every odd `n` with `7 ≤ n ≤ 25` and every `2 ≤ k ≤ n`.
 * `spectrum23_certificate`: over the list `parts 23` of the 1255 partitions of `23`, the
@@ -27,7 +29,7 @@ trusted.
   value only at `(23)`, their second largest value `875 · 18!` exactly at the four tied
   partitions, and their third value only at `(20, 2, 1)`.
 
-## What is defined here, and what stays outside Lean
+## What `Spectrum.lean` computes vs. subsequent representation-theory modules
 
 * `parts n` lists the partitions of `n` as weakly decreasing lists of positive parts.
   `parts_valid`, `parts_nodup` and `parts_length` check the list at `n = 23`.
@@ -39,14 +41,18 @@ trusted.
   `(-1)^height · f^(p minus the hook)`. `mnChi p _ k = mnCycle p k / dim p` is the
   normalized value.
 
-That `dim p` is the degree of the irreducible character indexed by `p` (hook length
-formula), that `mnCycle p k` is its value at a `k`-cycle (Murnaghan–Nakayama rule), that
-the irreducible characters of `S_n` are indexed by the partitions of `n`, and that the
-eigenvalues of the normal Cayley graph are the sums `cayleyEig` (Frobenius formula) are
-standard theorems that this library does NOT formalize (Mathlib has no Specht modules,
-hook length formula or Murnaghan–Nakayama rule). `dim_sq_sum` checks the consequence
-`∑ (f^p)^2 = 23!`, which shows that the list misses no partition once those theorems are
-granted.
+`Spectrum.lean` itself defines and evaluates these combinatorial functions in `ℚ` and checks
+`dim_sq_sum` (`∑ (f^p)^2 = 23!`). The representation-theoretic bridges—identifying `dim p`
+with the degree of the irreducible `S_n`-character indexed by `p` (hook-length formula),
+`mnCycle p k` with its value at a `k`-cycle (single-cycle Murnaghan–Nakayama rule), the
+partition indexing of `Irrep(S_n)`, and the Frobenius eigenvalue formula on normal Cayley
+graphs—are formalized separately in `CauchyFrobenius.lean`, `CayleySpectrum.lean`,
+`SymmetricGroupCharacters.lean`, `MaxLeanProp9.lean`, and `PaperMaxLean.lean`, yielding
+the unconditional full adjacency spectrum of `Cay(S_23, C(23, {19, 22, 23}))`
+(`paper_proposition_9`) and verifying all seven Table 1 closed forms as true normalized
+irreducible `S_n`-characters for odd `7 ≤ n ≤ 25`. For general odd `n > 25`, interpreting
+the closed forms `chiSgn … chiA` as graph eigenvalues still takes Table 2 and Lemma 2.3 of
+Li, Xia, and Zhou as external input (and Theorems 4.6(c) and 6.3(b) remain external).
 -/
 
 @[expose] public section

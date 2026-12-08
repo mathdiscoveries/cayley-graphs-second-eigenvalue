@@ -7,14 +7,14 @@ module
 import CayleyGraphsSecondEigenvalue
 
 /-!
-# CayleyGraphsSecondEigenvalue Verification Entrypoint
+# Legacy Axiom Audit Entrypoint (`Basic`, `Supplement`, `Spectrum`: 116 theorems/lemmas)
 
-Every theorem of the frozen `Spec.lean` is proved in `CayleyGraphsSecondEigenvalue.Basic`
-with an identical statement (checked by the kernel Spec comparator). The modules
-`Supplement` and `Spectrum` contribute the further theorems listed after those of
-`Basic`. Each axiom
-footprint printed below must be a subset of `{propext, Classical.choice, Quot.sound}`
-(`allow_native_decide: false`).
+Legacy axiom-printout file querying 116 public theorems and lemmas across the original
+three modules (`Basic`, `Supplement`, and `Spectrum`; excluding public definitions and the
+later representation-theory modules). For the current full eight-module theorem-and-lemma
+audit (228 public theorems and lemmas across `PaperMaxLean`), see
+`CayleyGraphsSecondEigenvalue/VerifyDraft4.lean`. Each axiom footprint printed below must
+be a subset of `{propext, Classical.choice, Quot.sound}` (`allow_native_decide: false`).
 
 Attribution: AI research agents built and directed by Tyler B. Hughes.
 -/
@@ -48,8 +48,8 @@ Attribution: AI research agents built and directed by Tyler B. Hughes.
 #print axioms CayleyGraphsSecondEigenvalue.V_noeven
 #print axioms CayleyGraphsSecondEigenvalue.O_sub
 
--- Every remaining public lemma of `Basic.lean` (the proof helpers), so that the axiom
--- printout covers the whole public surface of the library (paper gate full coverage).
+-- Remaining public theorems and lemmas of `Basic.lean` in this legacy 116-declaration audit
+-- (see `VerifyDraft4.lean` for the current 228-theorem/lemma audit across all eight modules).
 #print axioms CayleyGraphsSecondEigenvalue.nz_facts
 #print axioms CayleyGraphsSecondEigenvalue.cycleClassCard_eq
 #print axioms CayleyGraphsSecondEigenvalue.cycleClassCard_pos

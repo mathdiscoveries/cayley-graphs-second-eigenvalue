@@ -25,7 +25,8 @@ symmetric group `Equiv.Perm (Fin n)` via Frobenius's symmetric-polynomial / Vand
 2. **Double counting**: `∑_{g ∈ S_n} P_g(X) P_g(Y) = n! · cauchyHomog m n`.
 3. **Frobenius virtual characters**: `frobChar m n β g := [X^β](vanderRev m * permPowerSum (Fin m) g)`
    is a `ℤ`-linear combination of permutation characters, satisfies `frobChar m n β g⁻¹ = frobChar m n β g`,
-   and is orthonormal across strictly decreasing `β` via `CauchyFrobenius.det_geomSeries_eq`.
+   and is orthonormal across strictly decreasing `β` of partition weight `∑ i, β i = n + m(m - 1)/2`
+   via `CauchyFrobenius.det_geomSeries_eq`.
 4. **Hook length formula (`frobChar_one_eq_dim`)**: via `det_descFactorial_rev` and the
    row-by-row hook bijection `{1, ..., β_i} = {h(i,j)} ⊔ {β_i - β_r : i < r}`,
    `frobChar m n (betaVec m l) 1 = Spectrum.dim l > 0` for every valid partition `l` of `n`.
