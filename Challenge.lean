@@ -29,10 +29,13 @@ Conjectures 4.1 and 6.1 on the second largest eigenvalue of the normal Cayley gr
 
 * **Proposition 9 (`paper_proposition_9`):** Stated and proved directly on Mathlib's
   standard normal Cayley graph `SimpleGraph.mulCayley` for `Cay(S_23, C(23, {19, 22, 23}))`
-  on `Equiv.Perm (Fin 23)` and its actual adjacency matrices over `ℂ` and `ℝ`, via
-  formalized Maschke, Wedderburn–Artin, Frobenius character, hook-length, and
-  Murnaghan–Nakayama (`k`-cycle) theorems (`CayleySpectrum`, `CauchyFrobenius`,
-  `SymmetricGroupCharacters`, `MaxLeanProp9`).
+  on `Equiv.Perm (Fin 23)` via formalized Maschke, Wedderburn–Artin, Frobenius character,
+  hook-length, and Murnaghan–Nakayama (`k`-cycle) theorems (`CayleySpectrum`,
+  `CauchyFrobenius`, `SymmetricGroupCharacters`, `MaxLeanProp9`): this compared theorem
+  characterizes the set of complex eigenvalues and gives exact values and multiplicities
+  for the three largest distinct real eigenvalues, while the general multiplicity formula
+  for every eigenvalue is proved in the supporting library theorem
+  `MaxLeanProp9.cayley23_spectrum_complex`.
 * **General-`n` theorems (Theorems 1–7, Corollary 8):** Formulated on `cayleyEig`,
   the Frobenius sum over `k ∈ I` of `|C(n, k)| · χ(k) / χ(1)` using the Table 2 and
   Lemma 2.3 closed-form normalized characters of Li, Xia, and Zhou. `table1_window`
@@ -473,14 +476,16 @@ def cayleyCycleGraph (n : ℕ) (I : Finset ℕ) : SimpleGraph (Equiv.Perm (Fin n
 def cayley23Graph : SimpleGraph (Equiv.Perm (Fin 23)) :=
   cayleyCycleGraph 23 {19, 22, 23}
 
-/-- **Proposition 9 (unconditional full spectrum on `Cay(S_23, C(23, {19, 22, 23}))`):**
+/-- **Proposition 9 (unconditional complex eigenvalue set and top-three real spectrum on
+`Cay(S_23, C(23, {19, 22, 23}))`):**
 The actual normal Cayley graph `cayley23Graph` on `Equiv.Perm (Fin 23)` is regular of degree
-`2355785416891146240000`; its full complex adjacency spectrum is indexed by all valid
+`2355785416891146240000`; its set of complex adjacency eigenvalues is indexed by all valid
 partitions `p` of `23`; its largest real eigenvalue is its degree (multiplicity `1`, attained
 uniquely by `[23]`); its exact second largest real eigenvalue is `875 * 18!` (multiplicity
 `159623`, attained by exactly the four tied partitions in `tied23`); and its exact third
 largest real eigenvalue is `384142422343680000` (multiplicity `(dim [20, 2, 1])^2`, attained
-uniquely by `[20, 2, 1]`, with ratio `175 / 12`). -/
+uniquely by `[20, 2, 1]`, with ratio `175 / 12`). The general multiplicity formula for every
+eigenvalue is proved in the supporting library theorem `MaxLeanProp9.cayley23_spectrum_complex`. -/
 theorem paper_proposition_9 [DecidableRel cayley23Graph.Adj] :
     cayley23Graph.IsRegularOfDegree 2355785416891146240000 ∧
     (∀ μ : ℂ, Module.End.HasEigenvalue (cayley23Graph.adjMatrix ℂ).toLin' μ ↔

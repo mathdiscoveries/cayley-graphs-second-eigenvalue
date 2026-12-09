@@ -29,14 +29,15 @@ open CayleyGraphsSecondEigenvalue.Spectrum
 
 /-- **Proposition 9 (`prop:spectrum23`, unconditional):** For `n = 23` and `I = {19, 22, 23}`,
 the normal Cayley graph `cayley23Graph = Cay(S_23, C(23, {19, 22, 23}))` on `Equiv.Perm (Fin 23)`
-is regular of degree `2355785416891146240000`; its full complex spectrum is indexed by all valid
+is regular of degree `2355785416891146240000`; its set of complex eigenvalues is indexed by all valid
 partitions `p` of `23` via `cayleyEig (mnChi p) 23 {19, 22, 23}`; its largest real eigenvalue is
 its degree `2355785416891146240000` (multiplicity `1`, attained among all partitions of `23`
 uniquely by `[23]`); its exact second largest real eigenvalue is `875 * 18! = 5602076992512000000`
 (multiplicity `159623`, attained among all partitions of `23` by exactly the four partitions
 `[1^23]`, `[21, 1, 1]`, `[3, 1^20]`, `[2, 2, 1^19]` in `Spectrum.tied23`); and its exact third
 largest real eigenvalue is `384142422343680000` (multiplicity `(dim [20, 2, 1])^2`, attained
-uniquely by `[20, 2, 1]`, with ratio `175/12`). -/
+uniquely by `[20, 2, 1]`, with ratio `175/12`). The general multiplicity formula for every
+eigenvalue is proved separately in `MaxLeanProp9.cayley23_spectrum_complex`. -/
 theorem paper_proposition_9 [DecidableRel cayley23Graph.Adj] :
     cayley23Graph.IsRegularOfDegree 2355785416891146240000 ∧
     (∀ μ : ℂ, Module.End.HasEigenvalue (cayley23Graph.adjMatrix ℂ).toLin' μ ↔

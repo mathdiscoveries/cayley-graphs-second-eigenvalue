@@ -48,8 +48,9 @@ with the degree of the irreducible `S_n`-character indexed by `p` (hook-length f
 partition indexing of `Irrep(S_n)`, and the Frobenius eigenvalue formula on normal Cayley
 graphs—are formalized separately in `CauchyFrobenius.lean`, `CayleySpectrum.lean`,
 `SymmetricGroupCharacters.lean`, `MaxLeanProp9.lean`, and `PaperMaxLean.lean`, yielding
-the unconditional full adjacency spectrum of `Cay(S_23, C(23, {19, 22, 23}))`
-(`paper_proposition_9`) and verifying all seven Table 1 closed forms as true normalized
+the unconditional complex eigenvalue set and top-three real spectrum of `Cay(S_23, C(23, {19, 22, 23}))`
+(`paper_proposition_9`, with the general multiplicity formula for every eigenvalue proved in
+`MaxLeanProp9.cayley23_spectrum_complex`) and verifying all seven Table 1 closed forms as true normalized
 irreducible `S_n`-characters for odd `7 ≤ n ≤ 25`. For general odd `n > 25`, interpreting
 the closed forms `chiSgn … chiA` as graph eigenvalues still takes Table 2 and Lemma 2.3 of
 Li, Xia, and Zhou as external input (and Theorems 4.6(c) and 6.3(b) remain external).
