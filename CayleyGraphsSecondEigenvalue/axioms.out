@@ -1,0 +1,462 @@
+'CayleyGraphsSecondEigenvalue.conjecture_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.conjecture_4_1_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.F41_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.F41_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.conjecture_4_1_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.conjecture_6_1_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.conjecture_6_1_integrality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.conjecture_6_1_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.conjecture_6_1_weighted_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.conjecture_6_1_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.conjecture_6_1_tie_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.conjecture_6_1_tie_four_way' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.conjecture_6_1_even_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.conjecture_6_1_classify_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.conjecture_6_1_classify_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.conjecture_6_1_classify_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.conjecture_6_1_classify_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.conjecture_6_1_counterexample_23' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.conjecture_6_1_strict_le_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.conjecture_6_1_unique_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.conjecture_6_1_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.familyN_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.conjecture_6_1_fails_infinitely_often' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.F41_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.W_tie_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.P_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.V_noeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.O_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.nz_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.cycleClassCard_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.cycleClassCard_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.factorial_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.factorial_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.cast_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.even_pred_of_odd' depends on axioms: [propext, Quot.sound]
+'CayleyGraphsSecondEigenvalue.cycleClassCard_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.cycleClassCard_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.aux_F41_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.aux_F41_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.aux_identity41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.aux_singleton41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.cycleClassCard_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.mid_one_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.mid_H_sub_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.two_one_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.two_T_sub_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.term61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.bdry61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.sum_split61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.assemble61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.sum_filter_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.delta_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.aux_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.sum_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.nat_of_int_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.cycleClassCard_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.chiH_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.aux_integrality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.aux_weighted_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.aux_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.noeven_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.noeven_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.noeven_eigs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.sub_iff_noeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.tie_of_S1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.aux_tie_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.aux_classify_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.aux_classify_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.aux_classify_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.aux_even_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.eig23_sgn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.eig23_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.eig23_Hc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.eig23_Tc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.aux_counterexample_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.tieTerm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.tail21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.tail23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.aux_strict_le_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.aux_unique_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.fact_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.familyN_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.aux_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Supplement.F41_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Supplement.F41_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Supplement.F41_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Supplement.F41_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Supplement.conjecture_4_1_singleton_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.Supplement.conjecture_6_1_tie_zeros' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.Supplement.conjecture_6_1_smallest_counterexample_23' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.Supplement.admissible61_23_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.Supplement.conjecture_6_1_unique_23_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.Supplement.familyN_values' depends on axioms: [propext]
+'CayleyGraphsSecondEigenvalue.Supplement.familyN_strictMono_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.Supplement.conjecture_6_1_family_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.Supplement.F41_closed_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Spectrum.table1_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Spectrum.table1_window_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.Spectrum.parts_valid' depends on axioms: [propext, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Spectrum.parts_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Spectrum.parts_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Spectrum.parts_length' depends on axioms: [propext, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Spectrum.hook_exact' depends on axioms: [propext, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Spectrum.dim_sq_sum' depends on axioms: [propext, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Spectrum.eig_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Spectrum.eig_lt_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Spectrum.eig_le_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Spectrum.eig_eq_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Spectrum.tied23_facts' depends on axioms: [propext, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Spectrum.eig_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Spectrum.tied23_closed_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Spectrum.spectrum23_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.Spectrum.parts_ground' does not depend on any axioms
+'CayleyGraphsSecondEigenvalue.Spectrum.dim_ground' depends on axioms: [propext]
+'CayleyGraphsSecondEigenvalue.Spectrum.mnCycle_ground' depends on axioms: [propext, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Spectrum.mnCycle_mutant' depends on axioms: [propext, Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.esymmFin_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.esymmFin_insert_erase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.det_cauchyLower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.cauchyLower_mul_vandermondeT_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.cauchyLower_mul_vandermondeT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.prod_one_sub_eq_sum_esymm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.cauchyPolyMat_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.det_cauchyPolyMat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.det_vandermondeRev' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.det_vandermondeRev_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.det_descFactorial_rev' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.prod_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.rename_vanderRev' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.vanderRev_eq_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.pairFinsupp_inl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.pairFinsupp_inr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.coeff_geomSeries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.one_sub_mul_geomSeries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.det_geomSeries_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.coeff_prod_geomSeries_perm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.perm_eq_one_of_strictAnti' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.coeff_det_geomSeries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.coeff_geomTrunc_eq_geomSeries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.coeff_prod_geomSeries_eq_geomTrunc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.coeff_prod_geomSeries_eq_cauchyHomog' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.matrix_comm_eq_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.mulCayley_adj_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.normalGenSet_inv_mul_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.cayleyElem_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.mulLeft_cayleyElem_eq_adjMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.existsGroupAlgebraBlocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.rep_character' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.rep_character_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.asAlgebraHom_rep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.rep_isIrreducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.rep_noniso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.block_char_orthonormal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.sum_dim_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.character_eq_sum_nat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.isVirtualCharacter_of_rep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.isVirtualCharacter_sum_zsmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.inner_eq_sum_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.virtual_character_is_irrep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.phi_cayleyElem_eq_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.cayley_eigenspace_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.cayley_hasEigenvalue_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.cayley_spectrum_of_complete_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.linearIndependent_map_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.finrank_eigenspace_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.hasEigenvalue_map_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.permRep_character' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.permPowerSum_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.permPowerSum_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.permPowerSum_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.mem_permOrbits_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.permOrbits_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.permOrbits_pairwise_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.orbitOf_mem_permOrbits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.mem_orbitOf_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.orbitOf_eq_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.fixed_iff_const_on_orbits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.permOrbits_map_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.permPowerSum_eq_prod_orbits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.coeff_permPowerSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.sum_permChar_eq_factorial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.sum_permPowerSum_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.sum_permPowerSum_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.frobChar_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.frobChar_eq_sum_permChar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.frobChar_isVirtualCharacter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.coeff_rename_vanderRev_deg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.frobChar_orthonormal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.IsPartition.length_le' depends on axioms: [propext, Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.IsPartition.getD_antitone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.betaVec_strictAnti' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.betaVec_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.betaVec_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.frobChar_one_mul_fact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.lt_conjP_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.row_hook_prod_mul_diff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.hookProd_mul_vandermonde_eq_fact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.frobChar_one_eq_dim' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.coeff_alternating_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.coeff_alternating_eq_zero_of_rep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.beta_getD_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.beta_length' depends on axioms: [propext, Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.insertDesc_erase_props' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.unbeta_isPartition_and_betaVec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.strictAnti_eq_of_range_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.strictAnti_of_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.sign_slidePerm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.slidePerm_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.length_filter_ofFn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.neg_one_pow_cast_rat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.frobChar_cycle_eq_mnCycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.cycleUnionFinset_isNormalGenSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.card_cycleClassFinset_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.cycleUnionFinset_eq_biUnion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.pairwiseDisjoint_cycleClassFinset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.card_cycleUnionFinset_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph_isRegularOfDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.sum_frobChar_cycleUnion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.adjMatrix_map_ringHom' depends on axioms: [propext, Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23_spectrum_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.mem_parts23_of_isPartition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.proposition_9_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.proposition_9_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.proposition_9_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.exists_unique_irrep_of_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.table1_irreducible_characters_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.PaperMaxLean.paper_proposition_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

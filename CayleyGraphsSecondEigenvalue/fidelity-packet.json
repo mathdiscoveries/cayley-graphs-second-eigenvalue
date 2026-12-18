@@ -1,0 +1,705 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.Admissible41",
+      "type": "ℕ → Finset ℕ → Prop",
+      "value": "fun (n : ℕ) (I : Finset ℕ) => Odd n ∧ 7 ≤ n ∧ n - 1 ∈ I ∧ I ⊆ Finset.Icc 2 (n - 1)"
+    },
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.Admissible61",
+      "type": "ℕ → Finset ℕ → Prop",
+      "value": "fun (n : ℕ) (I : Finset ℕ) => Odd n ∧ 7 ≤ n ∧ n - 1 ∈ I ∧ n ∈ I ∧ I ⊆ Finset.Icc 2 n"
+    },
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.F41",
+      "type": "ℕ → ℕ → ℚ",
+      "value": "fun (n k : ℕ) =>\n  CayleyGraphsSecondEigenvalueChallenge.tau41 n * CayleyGraphsSecondEigenvalueChallenge.chiB n k -\n      (CayleyGraphsSecondEigenvalueChallenge.tau41 n + 1) * CayleyGraphsSecondEigenvalueChallenge.chiA n k +\n    CayleyGraphsSecondEigenvalueChallenge.chiTc n k"
+    },
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.IsPartition",
+      "type": "ℕ → List ℕ → Prop",
+      "value": "fun (n : ℕ) (l : List ℕ) => l.sum = n ∧ (∀ x ∈ l, 0 < x) ∧ List.Pairwise (fun (x1 x2 : ℕ) => x1 ≥ x2) l"
+    },
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.P61",
+      "type": "ℕ → Finset ℕ → ℚ",
+      "value": "fun (n : ℕ) (I : Finset ℕ) =>\n  ∑ k ∈ I with Even k ∧ 2 ≤ k ∧ k ≤ n - 3,\n    CayleyGraphsSecondEigenvalueChallenge.cycleClassCard n k * CayleyGraphsSecondEigenvalueChallenge.chiH n k"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.V61",
+      "type": "ℕ → Finset ℕ → ℚ",
+      "value": "fun (n : ℕ) (I : Finset ℕ) =>\n  ↑(n - 4).factorial *\n    (1 - ∑ k ∈ I with Odd k ∧ 3 ≤ k ∧ k ≤ n - 2, CayleyGraphsSecondEigenvalueChallenge.tieTerm n k +\n      ∑ k ∈ I with Even k ∧ 4 ≤ k ∧ k ≤ n - 3, CayleyGraphsSecondEigenvalueChallenge.tieTerm n k)",
+      "value_typed": "fun (n : ℕ) (I : Finset ℕ) =>\n  (↑(n - 4).factorial : ℚ) *\n    (1 - ∑ k ∈ I with Odd k ∧ 3 ≤ k ∧ k ≤ n - 2, CayleyGraphsSecondEigenvalueChallenge.tieTerm n k +\n      ∑ k ∈ I with Even k ∧ 4 ≤ k ∧ k ≤ n - 3, CayleyGraphsSecondEigenvalueChallenge.tieTerm n k)"
+    },
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.beta",
+      "type": "List ℕ → List ℕ",
+      "value": "fun (l : List ℕ) => List.map (fun (i : ℕ) => l.getD i 0 + (l.length - 1 - i)) (List.range l.length)"
+    },
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.cayley23Graph",
+      "type": "SimpleGraph (Equiv.Perm (Fin 23))",
+      "value": "CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph 23 {19, 22, 23}"
+    },
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph",
+      "type": "(n : ℕ) → Finset ℕ → SimpleGraph (Equiv.Perm (Fin n))",
+      "value": "fun (n : ℕ) (I : Finset ℕ) => SimpleGraph.mulCayley ↑(CayleyGraphsSecondEigenvalueChallenge.cycleUnionFinset n I)",
+      "value_typed": "fun (n : ℕ) (I : Finset ℕ) =>\n  SimpleGraph.mulCayley (↑(CayleyGraphsSecondEigenvalueChallenge.cycleUnionFinset n I) : Set (Equiv.Perm (Fin n)))"
+    },
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.cayleyEig",
+      "type": "(ℕ → ℕ → ℚ) → ℕ → Finset ℕ → ℚ",
+      "value": "fun (χ : ℕ → ℕ → ℚ) (n : ℕ) (I : Finset ℕ) => ∑ k ∈ I, CayleyGraphsSecondEigenvalueChallenge.cycleClassCard n k * χ n k"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.chiA",
+      "type": "ℕ → ℕ → ℚ",
+      "value": "fun (n k : ℕ) => ((↑n - ↑k) * (↑n - ↑k - 2) * (↑n - ↑k - 4) - if k = 3 then 3 else 0) / (↑n * (↑n - 2) * (↑n - 4))",
+      "value_typed": "fun (n k : ℕ) =>\n  (((↑n : ℚ) - (↑k : ℚ)) * ((↑n : ℚ) - (↑k : ℚ) - 2) * ((↑n : ℚ) - (↑k : ℚ) - 4) - if k = 3 then 3 else 0) /\n    ((↑n : ℚ) * ((↑n : ℚ) - 2) * ((↑n : ℚ) - 4))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.chiB",
+      "type": "ℕ → ℕ → ℚ",
+      "value": "fun (n k : ℕ) => (↑n - ↑k - 1) / (↑n - 1)",
+      "value_typed": "fun (n k : ℕ) => ((↑n : ℚ) - (↑k : ℚ) - 1) / ((↑n : ℚ) - 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.chiH",
+      "type": "ℕ → ℕ → ℚ",
+      "value": "fun (n k : ℕ) => ((↑n - ↑k - 1) * (↑n - ↑k - 2) - if k = 2 then 2 else 0) / ((↑n - 1) * (↑n - 2))",
+      "value_typed": "fun (n k : ℕ) =>\n  (((↑n : ℚ) - (↑k : ℚ) - 1) * ((↑n : ℚ) - (↑k : ℚ) - 2) - if k = 2 then 2 else 0) / (((↑n : ℚ) - 1) * ((↑n : ℚ) - 2))"
+    },
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.chiHc",
+      "type": "ℕ → ℕ → ℚ",
+      "value": "fun (n k : ℕ) => CayleyGraphsSecondEigenvalueChallenge.chiSgn n k * CayleyGraphsSecondEigenvalueChallenge.chiH n k"
+    },
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.chiSgn",
+      "type": "ℕ → ℕ → ℚ",
+      "value": "fun (_n k : ℕ) => if Even k then -1 else 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.chiT",
+      "type": "ℕ → ℕ → ℚ",
+      "value": "fun (n k : ℕ) => ((↑n - ↑k) * (↑n - ↑k - 3) + if k = 2 then 2 else 0) / (↑n * (↑n - 3))",
+      "value_typed": "fun (n k : ℕ) =>\n  (((↑n : ℚ) - (↑k : ℚ)) * ((↑n : ℚ) - (↑k : ℚ) - 3) + if k = 2 then 2 else 0) / ((↑n : ℚ) * ((↑n : ℚ) - 3))"
+    },
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.chiTc",
+      "type": "ℕ → ℕ → ℚ",
+      "value": "fun (n k : ℕ) => CayleyGraphsSecondEigenvalueChallenge.chiSgn n k * CayleyGraphsSecondEigenvalueChallenge.chiT n k"
+    },
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjP",
+      "type": "List ℕ → List ℕ",
+      "value": "fun (l : List ℕ) =>\n  List.map (fun (j : ℕ) => (List.filter (fun (x : ℕ) => decide (j < x)) l).length) (List.range (l.headD 0))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.cycleClassCard",
+      "type": "ℕ → ℕ → ℚ",
+      "value": "fun (n k : ℕ) => ↑(n.descFactorial k) / ↑k",
+      "value_typed": "fun (n k : ℕ) => (↑(n.descFactorial k) : ℚ) / (↑k : ℚ)"
+    },
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.cycleUnionFinset",
+      "type": "(n : ℕ) → Finset ℕ → Finset (Equiv.Perm (Fin n))",
+      "value": "fun (n : ℕ) (I : Finset ℕ) => {g : Equiv.Perm (Fin n) | ∃ k ∈ I, g.cycleType = {k}}"
+    },
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.dim",
+      "type": "List ℕ → ℕ",
+      "value": "fun (l : List ℕ) => l.sum.factorial / CayleyGraphsSecondEigenvalueChallenge.hookProd l"
+    },
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.familyN",
+      "type": "ℕ → ℕ",
+      "value": "fun (a : ℕ) => a.factorial - a + 3"
+    },
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.hookProd",
+      "type": "List ℕ → ℕ",
+      "value": "fun (l : List ℕ) =>\n  (List.map\n      (fun (i : ℕ) =>\n        (List.map (fun (j : ℕ) => l.getD i 0 - j + ((CayleyGraphsSecondEigenvalueChallenge.conjP l).getD j 0 - i) - 1)\n            (List.range (l.getD i 0))).prod)\n      (List.range l.length)).prod"
+    },
+    {
+      "equations": [
+        {
+          "name": "CayleyGraphsSecondEigenvalueChallenge.insertDesc.eq_1",
+          "statement": "∀ (x : ℕ), CayleyGraphsSecondEigenvalueChallenge.insertDesc x [] = [x]"
+        },
+        {
+          "name": "CayleyGraphsSecondEigenvalueChallenge.insertDesc.eq_2",
+          "statement": "∀ (x y : ℕ) (ys : List ℕ), CayleyGraphsSecondEigenvalueChallenge.insertDesc x (y :: ys) = if y < x then x :: y :: ys else y :: CayleyGraphsSecondEigenvalueChallenge.insertDesc x ys"
+        }
+      ],
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.insertDesc",
+      "type": "ℕ → List ℕ → List ℕ",
+      "value": "fun (x : ℕ) (x_1 : List ℕ) => List.brecOn x_1 (CayleyGraphsSecondEigenvalueChallenge.insertDesc._f x)"
+    },
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.max61",
+      "type": "ℕ → Finset ℕ → ℚ",
+      "value": "fun (n : ℕ) (I : Finset ℕ) =>\n  max\n    (max (CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiSgn n I)\n      (CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiH n I))\n    (CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiTc n I)"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℚ",
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.mnChi",
+      "type": "List ℕ → ℕ → ℕ → ℚ",
+      "value": "fun (l : List ℕ) (x k : ℕ) =>\n  ↑(CayleyGraphsSecondEigenvalueChallenge.mnCycle l k) / ↑(CayleyGraphsSecondEigenvalueChallenge.dim l)",
+      "value_typed": "fun (l : List ℕ) (x k : ℕ) =>\n  (↑(CayleyGraphsSecondEigenvalueChallenge.mnCycle l k) : ℚ) / (↑(CayleyGraphsSecondEigenvalueChallenge.dim l) : ℚ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.mnCycle",
+      "type": "List ℕ → ℕ → ℤ",
+      "value": "fun (l : List ℕ) (k : ℕ) =>\n  have b := CayleyGraphsSecondEigenvalueChallenge.beta l;\n  (List.map\n      (fun (x : ℕ) =>\n        if k ≤ x ∧ x - k ∉ b then\n          (if (List.filter (fun (y : ℕ) => decide (x - k < y ∧ y < x)) b).length % 2 = 0 then 1 else -1) *\n            ↑(CayleyGraphsSecondEigenvalueChallenge.dim\n                (CayleyGraphsSecondEigenvalueChallenge.unbeta\n                  (CayleyGraphsSecondEigenvalueChallenge.insertDesc (x - k) (b.erase x))))\n        else 0)\n      b).sum",
+      "value_typed": "fun (l : List ℕ) (k : ℕ) =>\n  have b := CayleyGraphsSecondEigenvalueChallenge.beta l;\n  (List.map\n      (fun (x : ℕ) =>\n        if k ≤ x ∧ x - k ∉ b then\n          (if (List.filter (fun (y : ℕ) => decide (x - k < y ∧ y < x)) b).length % 2 = 0 then 1 else -1) *\n            (↑(CayleyGraphsSecondEigenvalueChallenge.dim\n                  (CayleyGraphsSecondEigenvalueChallenge.unbeta\n                    (CayleyGraphsSecondEigenvalueChallenge.insertDesc (x - k) (b.erase x)))) :\n              ℤ)\n        else 0)\n      b).sum"
+    },
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.parts",
+      "type": "ℕ → List (List ℕ)",
+      "value": "fun (n : ℕ) => CayleyGraphsSecondEigenvalueChallenge.partsAux (n + 1) n n"
+    },
+    {
+      "equations": [
+        {
+          "name": "CayleyGraphsSecondEigenvalueChallenge.partsAux.eq_1",
+          "statement": "∀ (x x_1 : ℕ), CayleyGraphsSecondEigenvalueChallenge.partsAux 0 x x_1 = []"
+        },
+        {
+          "name": "CayleyGraphsSecondEigenvalueChallenge.partsAux.eq_2",
+          "statement": "∀ (x x_1 fuel : ℕ), CayleyGraphsSecondEigenvalueChallenge.partsAux fuel.succ x x_1 = if x = 0 then [[]] else List.flatMap (fun (i : ℕ) => List.map (fun (l : List ℕ) => (i + 1) :: l) (CayleyGraphsSecondEigenvalueChallenge.partsAux fuel (x - (i + 1)) (i + 1))) (List.range (min x x_1))"
+        }
+      ],
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.partsAux",
+      "type": "ℕ → ℕ → ℕ → List (List ℕ)",
+      "value": "fun (x x_1 x_2 : ℕ) =>\n  Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ → List (List ℕ)) x CayleyGraphsSecondEigenvalueChallenge.partsAux._f x_1\n    x_2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.tau41",
+      "type": "ℕ → ℚ",
+      "value": "fun (n : ℕ) => (2 * ↑n - 5) * (↑n - 5) / (3 * (↑n - 3))",
+      "value_typed": "fun (n : ℕ) => (2 * (↑n : ℚ) - 5) * ((↑n : ℚ) - 5) / (3 * ((↑n : ℚ) - 3))"
+    },
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.tieSum",
+      "type": "ℕ → Finset ℕ → ℚ",
+      "value": "fun (n : ℕ) (O : Finset ℕ) => ∑ k ∈ O, CayleyGraphsSecondEigenvalueChallenge.tieTerm n k"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.tieTerm",
+      "type": "ℕ → ℕ → ℚ",
+      "value": "fun (n k : ℕ) => (2 * ↑n - ↑k - 3) / ↑(n - k).factorial",
+      "value_typed": "fun (n k : ℕ) => (2 * (↑n : ℚ) - (↑k : ℚ) - 3) / (↑(n - k).factorial : ℚ)"
+    },
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.tied23",
+      "type": "List (List ℕ)",
+      "value": "[List.replicate 23 1, [21, 1, 1], 3 :: List.replicate 20 1, 2 :: 2 :: List.replicate 19 1]"
+    },
+    {
+      "kind": "def",
+      "name": "CayleyGraphsSecondEigenvalueChallenge.unbeta",
+      "type": "List ℕ → List ℕ",
+      "value": "fun (b : List ℕ) =>\n  List.filter (fun (x : ℕ) => decide (x ≠ 0))\n    (List.map (fun (i : ℕ) => b.getD i 0 - (b.length - 1 - i)) (List.range b.length))"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.Admissible41",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.Admissible61",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.F41_boundary",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.F41_pos",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.P61",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.V61",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.beta",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiA",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiB",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiH",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiT",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1_identity",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1_singleton",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_eq",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_even",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_gt",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_lt",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_family",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_family_full",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_integrality",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_tie_iff",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.cycleClassCard",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.dim",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.familyN",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.hookProd",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.mnChi",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.mnCycle",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.mnCycle",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.paper_proposition_9",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.table1_window",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.tau41",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.tieTerm",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.tieTerm",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.unbeta",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "CayleyGraphsSecondEigenvalueChallenge.F41_boundary",
+      "statement": "∀ (n : ℕ), Odd n → 7 ≤ n → CayleyGraphsSecondEigenvalueChallenge.F41 n (n - 1) = 0",
+      "statement_sha256": "358ec144be5c75a2acba06206b059a42c1d1b13b700802ede638d175bfefb57c"
+    },
+    {
+      "name": "CayleyGraphsSecondEigenvalueChallenge.F41_pos",
+      "statement": "∀ (n k : ℕ), Odd n → 7 ≤ n → 2 ≤ k → k ≤ n - 2 → 0 < CayleyGraphsSecondEigenvalueChallenge.F41 n k",
+      "statement_sha256": "65d0181a14bc804813de1d04ed835604bed082e7b083e289eff48f09e347eb3f"
+    },
+    {
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1",
+      "statement": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible41 n I → CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiA n I < max (CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiB n I) (CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiTc n I)",
+      "statement_sha256": "67a2d2c566a6e36d6105262d317c65084e1f38830bb069314fbe305ba8c4ed07"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1_identity",
+      "statement": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible41 n I → (2 * ↑n - 5) * (↑n - 5) * (CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiA n I - CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiB n I) + 3 * (↑n - 3) * (CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiA n I - CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiTc n I) = -(3 * (↑n - 3)) * ∑ k ∈ I with k ≤ n - 2, CayleyGraphsSecondEigenvalueChallenge.cycleClassCard n k * CayleyGraphsSecondEigenvalueChallenge.F41 n k",
+      "statement_sha256": "f911bf18807e246349f733b76bd070e6773c3094a4e9da296cf140a22ce63958",
+      "statement_typed": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible41 n I → (2 * (↑n : ℚ) - 5) * ((↑n : ℚ) - 5) * (CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiA n I - CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiB n I) + 3 * ((↑n : ℚ) - 3) * (CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiA n I - CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiTc n I) = -(3 * ((↑n : ℚ) - 3)) * ∑ k ∈ I with k ≤ n - 2, CayleyGraphsSecondEigenvalueChallenge.cycleClassCard n k * CayleyGraphsSecondEigenvalueChallenge.F41 n k"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1_singleton",
+      "statement": "∀ (n : ℕ), Odd n → 7 ≤ n → CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiA n {n - 1} - CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiB n {n - 1} = 3 * (↑n - 3) * ↑(n - 5).factorial ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiA n {n - 1} - CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiTc n {n - 1} = -((2 * ↑n - 5) * (↑n - 5) * ↑(n - 5).factorial)",
+      "statement_sha256": "d8fd0357e51b0bbbbba7d8d8b7fa7d2e9ee69357736a9f3a433cc7af3a591c0a",
+      "statement_typed": "∀ (n : ℕ), Odd n → 7 ≤ n → CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiA n {n - 1} - CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiB n {n - 1} = 3 * ((↑n : ℚ) - 3) * (↑(n - 5).factorial : ℚ) ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiA n {n - 1} - CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiTc n {n - 1} = -((2 * (↑n : ℚ) - 5) * ((↑n : ℚ) - 5) * (↑(n - 5).factorial : ℚ))"
+    },
+    {
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_eq",
+      "statement": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible61 n I → (∀ k ∈ I, Even k → n - 3 < k) → CayleyGraphsSecondEigenvalueChallenge.tieSum n ({k ∈ I | k ≤ n - 2}) = 1 → CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiSgn n I = CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiH n I = CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiTc n I = CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I",
+      "statement_sha256": "9e3cc6e4f358314921f749a35c9e76108d92f83f27b8fa15905c0df0340286d3"
+    },
+    {
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_even",
+      "statement": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible61 n I → (∃ k ∈ I, Even k ∧ k ≤ n - 3) → CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I < CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiH n I",
+      "statement_sha256": "6d3397fa0744b8579a5010375e7427cf82747da88abc422b97549f58e7e8c093"
+    },
+    {
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_gt",
+      "statement": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible61 n I → (∀ k ∈ I, Even k → n - 3 < k) → 1 < CayleyGraphsSecondEigenvalueChallenge.tieSum n ({k ∈ I | k ≤ n - 2}) → CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiTc n I < CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I = CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiH n I ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiH n I < CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiSgn n I",
+      "statement_sha256": "c47588651d063f0bae525a7113cec4b10f8894cfd9b45ff00b95c0502de56efd"
+    },
+    {
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_lt",
+      "statement": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible61 n I → (∀ k ∈ I, Even k → n - 3 < k) → CayleyGraphsSecondEigenvalueChallenge.tieSum n ({k ∈ I | k ≤ n - 2}) < 1 → CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiSgn n I < CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I = CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiH n I ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiH n I < CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiTc n I",
+      "statement_sha256": "11dbfbd93fe385ad0e22210926d23d67522c9ca02d7dddf09f6a203c3bb7bb98"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_counterexample_23",
+      "statement": "CayleyGraphsSecondEigenvalueChallenge.Admissible61 23 {19, 22, 23} ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiSgn 23 {19, 22, 23} = 875 * ↑(Nat.factorial 18) ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiH 23 {19, 22, 23} = 875 * ↑(Nat.factorial 18) ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc 23 {19, 22, 23} = 875 * ↑(Nat.factorial 18) ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiTc 23 {19, 22, 23} = 875 * ↑(Nat.factorial 18) ∧ 875 * ↑(Nat.factorial 18) = 5602076992512000000 ∧ ¬CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc 23 {19, 22, 23} < CayleyGraphsSecondEigenvalueChallenge.max61 23 {19, 22, 23}",
+      "statement_sha256": "0e961930c352845c36ed4264bc7037d313d57726839b90c0fd08ae4e9a1b86fa",
+      "statement_typed": "CayleyGraphsSecondEigenvalueChallenge.Admissible61 23 {19, 22, 23} ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiSgn 23 {19, 22, 23} = 875 * (↑(Nat.factorial 18) : ℚ) ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiH 23 {19, 22, 23} = 875 * (↑(Nat.factorial 18) : ℚ) ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc 23 {19, 22, 23} = 875 * (↑(Nat.factorial 18) : ℚ) ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiTc 23 {19, 22, 23} = 875 * (↑(Nat.factorial 18) : ℚ) ∧ 875 * (↑(Nat.factorial 18) : ℚ) = 5602076992512000000 ∧ ¬CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc 23 {19, 22, 23} < CayleyGraphsSecondEigenvalueChallenge.max61 23 {19, 22, 23}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_differences",
+      "statement": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible61 n I → (CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I - CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiSgn n I = ↑n * (↑n - 3) * CayleyGraphsSecondEigenvalueChallenge.V61 n I + 2 * ↑n * if 2 ∈ I then 1 else 0) ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I - CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiH n I = -2 * CayleyGraphsSecondEigenvalueChallenge.P61 n I ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I - CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiTc n I = -2 * CayleyGraphsSecondEigenvalueChallenge.V61 n I + 2 * if 2 ∈ I then 1 else 0",
+      "statement_sha256": "a06371bf6f8f5648697a51bf91167e60b97bf471190364cca1ad34d7b9aac400",
+      "statement_typed": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible61 n I → (CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I - CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiSgn n I = (↑n : ℚ) * ((↑n : ℚ) - 3) * CayleyGraphsSecondEigenvalueChallenge.V61 n I + 2 * (↑n : ℚ) * if 2 ∈ I then 1 else 0) ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I - CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiH n I = -2 * CayleyGraphsSecondEigenvalueChallenge.P61 n I ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I - CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiTc n I = -2 * CayleyGraphsSecondEigenvalueChallenge.V61 n I + 2 * if 2 ∈ I then 1 else 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_even_gap",
+      "statement": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible61 n I → CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I < CayleyGraphsSecondEigenvalueChallenge.max61 n I → ∃ (m : ℕ), 1 ≤ m ∧ CayleyGraphsSecondEigenvalueChallenge.max61 n I - CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I = 2 * ↑m",
+      "statement_sha256": "19b19013caa36c7027fc0e5b87fe007c0f64d160c4b83fd89c27c1be8be76d92",
+      "statement_typed": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible61 n I → CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I < CayleyGraphsSecondEigenvalueChallenge.max61 n I → ∃ (m : ℕ), 1 ≤ m ∧ CayleyGraphsSecondEigenvalueChallenge.max61 n I - CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I = 2 * (↑m : ℚ)"
+    },
+    {
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_fails_infinitely_often",
+      "statement": "{n : ℕ | ∃ (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible61 n I ∧ ¬CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I < CayleyGraphsSecondEigenvalueChallenge.max61 n I}.Infinite",
+      "statement_sha256": "8f9df08803ecdbc7cffd02d3bde6217821b6a76ce2d9d14a46875445a4d0df2c"
+    },
+    {
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_false",
+      "statement": "¬∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible61 n I → CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I < CayleyGraphsSecondEigenvalueChallenge.max61 n I",
+      "statement_sha256": "ef77d360acb9043bd1c3e31fba060092ed0f6cf035a0b28ea3fab26ebf7dcad6"
+    },
+    {
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_family",
+      "statement": "∀ (a : ℕ), Even a → 4 ≤ a → Odd (CayleyGraphsSecondEigenvalueChallenge.familyN a) ∧ 23 ≤ CayleyGraphsSecondEigenvalueChallenge.familyN a ∧ CayleyGraphsSecondEigenvalueChallenge.Admissible61 (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} ∧ CayleyGraphsSecondEigenvalueChallenge.tieSum (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a} = 1 ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiSgn (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} = CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiH (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} = CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiTc (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} = CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} ∧ ¬CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} < CayleyGraphsSecondEigenvalueChallenge.max61 (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a}",
+      "statement_sha256": "d8ec496caefedbe6fb7228a7c89e048a50d54d31baa3e75aaa20f5a295eb0283"
+    },
+    {
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_family_full",
+      "statement": "∀ (a : ℕ), Even a → 4 ≤ a → CayleyGraphsSecondEigenvalueChallenge.familyN a - a = a.factorial - 2 * a + 3 ∧ Odd (CayleyGraphsSecondEigenvalueChallenge.familyN a) ∧ 23 ≤ CayleyGraphsSecondEigenvalueChallenge.familyN a ∧ Odd (CayleyGraphsSecondEigenvalueChallenge.familyN a - a) ∧ 3 ≤ CayleyGraphsSecondEigenvalueChallenge.familyN a - a ∧ CayleyGraphsSecondEigenvalueChallenge.familyN a - a ≤ CayleyGraphsSecondEigenvalueChallenge.familyN a - 4 ∧ CayleyGraphsSecondEigenvalueChallenge.Admissible61 (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} ∧ CayleyGraphsSecondEigenvalueChallenge.familyN a - (CayleyGraphsSecondEigenvalueChallenge.familyN a - a) = a ∧ CayleyGraphsSecondEigenvalueChallenge.familyN a + a - 3 = a.factorial ∧ CayleyGraphsSecondEigenvalueChallenge.tieSum (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a} = 1 ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiSgn (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} = CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiH (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} = CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiTc (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} = CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} ∧ ¬CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} < CayleyGraphsSecondEigenvalueChallenge.max61 (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} ∧ CayleyGraphsSecondEigenvalueChallenge.familyN a < CayleyGraphsSecondEigenvalueChallenge.familyN (a + 2)",
+      "statement_sha256": "624304edc11a6ea87fef6c0573c142fd7ad5f0c336a4b8b3b55b97820dd90731"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℚ",
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_integrality",
+      "statement": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible61 n I → (∃ (z : ℤ), CayleyGraphsSecondEigenvalueChallenge.V61 n I = ↑z) ∧ (∃ (m : ℕ), CayleyGraphsSecondEigenvalueChallenge.P61 n I = ↑m) ∧ (CayleyGraphsSecondEigenvalueChallenge.P61 n I = 0 ↔ ∀ k ∈ I, Even k → n - 3 < k)",
+      "statement_sha256": "af01f578e6ab168df02d7f42020d87e40ea8eb6d5fdffc05a85b3b786bbc7a02",
+      "statement_typed": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible61 n I → (∃ (z : ℤ), CayleyGraphsSecondEigenvalueChallenge.V61 n I = (↑z : ℚ)) ∧ (∃ (m : ℕ), CayleyGraphsSecondEigenvalueChallenge.P61 n I = (↑m : ℚ)) ∧ (CayleyGraphsSecondEigenvalueChallenge.P61 n I = 0 ↔ ∀ k ∈ I, Even k → n - 3 < k)"
+    },
+    {
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_strict_le_21",
+      "statement": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible61 n I → n ≤ 21 → CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I < CayleyGraphsSecondEigenvalueChallenge.max61 n I",
+      "statement_sha256": "402d8007b7629117eed7a564d381dca3fb218494a84336e41c083a7f5fd5adc1"
+    },
+    {
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_tie_four_way",
+      "statement": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible61 n I → CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I = CayleyGraphsSecondEigenvalueChallenge.max61 n I → CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiSgn n I = CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiH n I = CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiTc n I = CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I",
+      "statement_sha256": "54026dc2b3c0b2bfeea49afcb3e3df0dbdf0f70beb4a1ca004a511cc41331f48"
+    },
+    {
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_tie_iff",
+      "statement": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible61 n I → (CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I = CayleyGraphsSecondEigenvalueChallenge.max61 n I ↔ I ⊆ insert (n - 1) (insert n ({k ∈ Finset.Icc 3 (n - 2) | Odd k})) ∧ CayleyGraphsSecondEigenvalueChallenge.tieSum n ({k ∈ I | k ≤ n - 2}) = 1)",
+      "statement_sha256": "5809ea4ad7f13419781493a03ce43f6f66aa5953dd06c5719db4101c15147441"
+    },
+    {
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_unique_23",
+      "statement": "∀ (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible61 23 I → (CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc 23 I = CayleyGraphsSecondEigenvalueChallenge.max61 23 I ↔ I = {19, 22, 23})",
+      "statement_sha256": "e98f7ed5fad20a298f9dd6010d0eb2caaae6965ff04ecbad59415844c3bb1fac"
+    },
+    {
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_unique_23_count",
+      "statement": "(∀ (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible61 23 I → (CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc 23 I = CayleyGraphsSecondEigenvalueChallenge.max61 23 I ↔ I = {19, 22, 23})) ∧ ∃ (s : Finset (Finset ℕ)), (∀ (I : Finset ℕ), I ∈ s ↔ CayleyGraphsSecondEigenvalueChallenge.Admissible61 23 I) ∧ s.card = 2 ^ 20 ∧ 2 ^ 20 = 1048576",
+      "statement_sha256": "1fd9dd68f4db951bb9cf12e18f8a2ebbbdf136905348cd633637fac27aa7b286"
+    },
+    {
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_weak",
+      "statement": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible61 n I → CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I ≤ CayleyGraphsSecondEigenvalueChallenge.max61 n I",
+      "statement_sha256": "e846752b40f2bf3ca35ba9e81cb8363d31fdda9a489c153cbed1deb7bb0583c3"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_weighted_average",
+      "statement": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible61 n I → 2 ∉ I → (↑n - 1) * (↑n - 2) * CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I = ↑n * (↑n - 3) * CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiTc n I + 2 * CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiSgn n I",
+      "statement_sha256": "17fff5ec0e377d0a4a51a9d380427ba51892499b246ee940e181d858eb8e9992",
+      "statement_typed": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalueChallenge.Admissible61 n I → 2 ∉ I → ((↑n : ℚ) - 1) * ((↑n : ℚ) - 2) * CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I = (↑n : ℚ) * ((↑n : ℚ) - 3) * CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiTc n I + 2 * CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiSgn n I"
+    },
+    {
+      "name": "CayleyGraphsSecondEigenvalueChallenge.familyN_strictMono",
+      "statement": "∀ (a : ℕ), 4 ≤ a → CayleyGraphsSecondEigenvalueChallenge.familyN a < CayleyGraphsSecondEigenvalueChallenge.familyN (a + 2)",
+      "statement_sha256": "a27c192398dd0aa86c12c9c6a5d2f891107aeb870565b2fa03557adf99daee30"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ",
+        "Nat.cast : ℕ → ℝ",
+        "Rat.cast : ℚ → ℂ"
+      ],
+      "name": "CayleyGraphsSecondEigenvalueChallenge.paper_proposition_9",
+      "statement": "∀ [inst : DecidableRel CayleyGraphsSecondEigenvalueChallenge.cayley23Graph.Adj], CayleyGraphsSecondEigenvalueChallenge.cayley23Graph.IsRegularOfDegree 2355785416891146240000 ∧ (∀ (μ : ℂ), Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℂ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) μ ↔ ∃ (p : List ℕ), CayleyGraphsSecondEigenvalueChallenge.IsPartition 23 p ∧ ↑(CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23}) = μ) ∧ (∀ (μ : ℝ), Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) μ → μ ≤ 2355785416891146240000) ∧ Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) 2355785416891146240000 ∧ Module.finrank ℝ ↥(Module.End.eigenspace (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) 2355785416891146240000) = 1 ∧ (∀ (p : List ℕ), CayleyGraphsSecondEigenvalueChallenge.IsPartition 23 p → (CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} = 2355785416891146240000 ↔ p = [23])) ∧ (∀ (μ : ℝ), Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) μ → μ < 2355785416891146240000 → μ ≤ 875 * ↑(Nat.factorial 18)) ∧ Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) (875 * ↑(Nat.factorial 18)) ∧ Module.finrank ℝ ↥(Module.End.eigenspace (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) (875 * ↑(Nat.factorial 18))) = 159623 ∧ (∀ (p : List ℕ), CayleyGraphsSecondEigenvalueChallenge.IsPartition 23 p → (CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} = 875 * ↑(Nat.factorial 18) ↔ p ∈ CayleyGraphsSecondEigenvalueChallenge.tied23)) ∧ (∀ (μ : ℝ), Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) μ → μ < 875 * ↑(Nat.factorial 18) → μ ≤ 384142422343680000) ∧ Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) 384142422343680000 ∧ Module.finrank ℝ ↥(Module.End.eigenspace (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) 384142422343680000) = CayleyGraphsSecondEigenvalueChallenge.dim [20, 2, 1] ^ 2 ∧ (∀ (p : List ℕ), CayleyGraphsSecondEigenvalueChallenge.IsPartition 23 p → p ≠ [23] → p ∉ CayleyGraphsSecondEigenvalueChallenge.tied23 → (CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} = 384142422343680000 ↔ p = [20, 2, 1])) ∧ 875 * ↑(Nat.factorial 18) / 384142422343680000 = 175 / 12",
+      "statement_sha256": "48fc1d9fc1451942f6bba806a8635d28f7b9a421daccf0b2d87e05bd52c54d06",
+      "statement_typed": "∀ [inst : DecidableRel CayleyGraphsSecondEigenvalueChallenge.cayley23Graph.Adj], CayleyGraphsSecondEigenvalueChallenge.cayley23Graph.IsRegularOfDegree 2355785416891146240000 ∧ (∀ (μ : ℂ), Module.End.HasEigenvalue ((Matrix.toLin' : Matrix (Equiv.Perm (Fin 23)) (Equiv.Perm (Fin 23)) ℂ → (Equiv.Perm (Fin 23) → ℂ) →ₗ[ℂ] Equiv.Perm (Fin 23) → ℂ) (SimpleGraph.adjMatrix ℂ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) μ ↔ ∃ (p : List ℕ), CayleyGraphsSecondEigenvalueChallenge.IsPartition 23 p ∧ (↑(CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23}) : ℂ) = μ) ∧ (∀ (μ : ℝ), Module.End.HasEigenvalue ((Matrix.toLin' : Matrix (Equiv.Perm (Fin 23)) (Equiv.Perm (Fin 23)) ℝ → (Equiv.Perm (Fin 23) → ℝ) →ₗ[ℝ] Equiv.Perm (Fin 23) → ℝ) (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) μ → μ ≤ 2355785416891146240000) ∧ Module.End.HasEigenvalue ((Matrix.toLin' : Matrix (Equiv.Perm (Fin 23)) (Equiv.Perm (Fin 23)) ℝ → (Equiv.Perm (Fin 23) → ℝ) →ₗ[ℝ] Equiv.Perm (Fin 23) → ℝ) (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) 2355785416891146240000 ∧ Module.finrank ℝ ↥(Module.End.eigenspace ((Matrix.toLin' : Matrix (Equiv.Perm (Fin 23)) (Equiv.Perm (Fin 23)) ℝ → (Equiv.Perm (Fin 23) → ℝ) →ₗ[ℝ] Equiv.Perm (Fin 23) → ℝ) (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) 2355785416891146240000) = 1 ∧ (∀ (p : List ℕ), CayleyGraphsSecondEigenvalueChallenge.IsPartition 23 p → (CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} = 2355785416891146240000 ↔ p = [23])) ∧ (∀ (μ : ℝ), Module.End.HasEigenvalue ((Matrix.toLin' : Matrix (Equiv.Perm (Fin 23)) (Equiv.Perm (Fin 23)) ℝ → (Equiv.Perm (Fin 23) → ℝ) →ₗ[ℝ] Equiv.Perm (Fin 23) → ℝ) (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) μ → μ < 2355785416891146240000 → μ ≤ 875 * (↑(Nat.factorial 18) : ℝ)) ∧ Module.End.HasEigenvalue ((Matrix.toLin' : Matrix (Equiv.Perm (Fin 23)) (Equiv.Perm (Fin 23)) ℝ → (Equiv.Perm (Fin 23) → ℝ) →ₗ[ℝ] Equiv.Perm (Fin 23) → ℝ) (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) (875 * (↑(Nat.factorial 18) : ℝ)) ∧ Module.finrank ℝ ↥(Module.End.eigenspace ((Matrix.toLin' : Matrix (Equiv.Perm (Fin 23)) (Equiv.Perm (Fin 23)) ℝ → (Equiv.Perm (Fin 23) → ℝ) →ₗ[ℝ] Equiv.Perm (Fin 23) → ℝ) (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) (875 * (↑(Nat.factorial 18) : ℝ))) = 159623 ∧ (∀ (p : List ℕ), CayleyGraphsSecondEigenvalueChallenge.IsPartition 23 p → (CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} = 875 * (↑(Nat.factorial 18) : ℚ) ↔ p ∈ CayleyGraphsSecondEigenvalueChallenge.tied23)) ∧ (∀ (μ : ℝ), Module.End.HasEigenvalue ((Matrix.toLin' : Matrix (Equiv.Perm (Fin 23)) (Equiv.Perm (Fin 23)) ℝ → (Equiv.Perm (Fin 23) → ℝ) →ₗ[ℝ] Equiv.Perm (Fin 23) → ℝ) (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) μ → μ < 875 * (↑(Nat.factorial 18) : ℝ) → μ ≤ 384142422343680000) ∧ Module.End.HasEigenvalue ((Matrix.toLin' : Matrix (Equiv.Perm (Fin 23)) (Equiv.Perm (Fin 23)) ℝ → (Equiv.Perm (Fin 23) → ℝ) →ₗ[ℝ] Equiv.Perm (Fin 23) → ℝ) (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) 384142422343680000 ∧ Module.finrank ℝ ↥(Module.End.eigenspace ((Matrix.toLin' : Matrix (Equiv.Perm (Fin 23)) (Equiv.Perm (Fin 23)) ℝ → (Equiv.Perm (Fin 23) → ℝ) →ₗ[ℝ] Equiv.Perm (Fin 23) → ℝ) (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) 384142422343680000) = CayleyGraphsSecondEigenvalueChallenge.dim [20, 2, 1] ^ 2 ∧ (∀ (p : List ℕ), CayleyGraphsSecondEigenvalueChallenge.IsPartition 23 p → p ≠ [23] → p ∉ CayleyGraphsSecondEigenvalueChallenge.tied23 → (CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} = 384142422343680000 ↔ p = [20, 2, 1])) ∧ 875 * (↑(Nat.factorial 18) : ℝ) / 384142422343680000 = 175 / 12"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "CayleyGraphsSecondEigenvalueChallenge.spectrum23_certificate",
+      "statement": "(∀ p ∈ CayleyGraphsSecondEigenvalueChallenge.parts 23, p.sum = 23 ∧ (∀ x ∈ p, 0 < x) ∧ List.Pairwise (fun (x1 x2 : ℕ) => x1 ≥ x2) p) ∧ (CayleyGraphsSecondEigenvalueChallenge.parts 23).Nodup ∧ (CayleyGraphsSecondEigenvalueChallenge.parts 23).length = 1255 ∧ (∀ p ∈ CayleyGraphsSecondEigenvalueChallenge.parts 23, CayleyGraphsSecondEigenvalueChallenge.hookProd p * CayleyGraphsSecondEigenvalueChallenge.dim p = Nat.factorial 23) ∧ (List.map (fun (p : List ℕ) => CayleyGraphsSecondEigenvalueChallenge.dim p ^ 2) (CayleyGraphsSecondEigenvalueChallenge.parts 23)).sum = Nat.factorial 23 ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi [23]) 23 {19, 22, 23} = 2355785416891146240000 ∧ (∀ p ∈ CayleyGraphsSecondEigenvalueChallenge.parts 23, p ≠ [23] → CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} < 2355785416891146240000) ∧ (∀ p ∈ CayleyGraphsSecondEigenvalueChallenge.parts 23, p ≠ [23] → CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} ≤ 875 * ↑(Nat.factorial 18)) ∧ (∀ p ∈ CayleyGraphsSecondEigenvalueChallenge.parts 23, CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} = 875 * ↑(Nat.factorial 18) ↔ p ∈ CayleyGraphsSecondEigenvalueChallenge.tied23) ∧ (List.map (fun (p : List ℕ) => CayleyGraphsSecondEigenvalueChallenge.dim p ^ 2) CayleyGraphsSecondEigenvalueChallenge.tied23).sum = 159623 ∧ ∀ p ∈ CayleyGraphsSecondEigenvalueChallenge.parts 23, p ≠ [23] → p ∉ CayleyGraphsSecondEigenvalueChallenge.tied23 → CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} ≤ 384142422343680000 ∧ (CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} = 384142422343680000 ↔ p = [20, 2, 1])",
+      "statement_sha256": "f67f3b7344018ae1ca2bbd1f985565041fb8ea975765033949abdb78e87c9dcf",
+      "statement_typed": "(∀ p ∈ CayleyGraphsSecondEigenvalueChallenge.parts 23, p.sum = 23 ∧ (∀ x ∈ p, 0 < x) ∧ List.Pairwise (fun (x1 x2 : ℕ) => x1 ≥ x2) p) ∧ (CayleyGraphsSecondEigenvalueChallenge.parts 23).Nodup ∧ (CayleyGraphsSecondEigenvalueChallenge.parts 23).length = 1255 ∧ (∀ p ∈ CayleyGraphsSecondEigenvalueChallenge.parts 23, CayleyGraphsSecondEigenvalueChallenge.hookProd p * CayleyGraphsSecondEigenvalueChallenge.dim p = Nat.factorial 23) ∧ (List.map (fun (p : List ℕ) => CayleyGraphsSecondEigenvalueChallenge.dim p ^ 2) (CayleyGraphsSecondEigenvalueChallenge.parts 23)).sum = Nat.factorial 23 ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi [23]) 23 {19, 22, 23} = 2355785416891146240000 ∧ (∀ p ∈ CayleyGraphsSecondEigenvalueChallenge.parts 23, p ≠ [23] → CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} < 2355785416891146240000) ∧ (∀ p ∈ CayleyGraphsSecondEigenvalueChallenge.parts 23, p ≠ [23] → CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} ≤ 875 * (↑(Nat.factorial 18) : ℚ)) ∧ (∀ p ∈ CayleyGraphsSecondEigenvalueChallenge.parts 23, CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} = 875 * (↑(Nat.factorial 18) : ℚ) ↔ p ∈ CayleyGraphsSecondEigenvalueChallenge.tied23) ∧ (List.map (fun (p : List ℕ) => CayleyGraphsSecondEigenvalueChallenge.dim p ^ 2) CayleyGraphsSecondEigenvalueChallenge.tied23).sum = 159623 ∧ ∀ p ∈ CayleyGraphsSecondEigenvalueChallenge.parts 23, p ≠ [23] → p ∉ CayleyGraphsSecondEigenvalueChallenge.tied23 → CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} ≤ 384142422343680000 ∧ (CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} = 384142422343680000 ↔ p = [20, 2, 1])"
+    },
+    {
+      "name": "CayleyGraphsSecondEigenvalueChallenge.table1_window",
+      "statement": "∀ (n : ℕ), 7 ≤ n → n ≤ 25 → Odd n → ∀ (k : ℕ), 2 ≤ k → k ≤ n → CayleyGraphsSecondEigenvalueChallenge.chiB n k = CayleyGraphsSecondEigenvalueChallenge.mnChi [n - 1, 1] n k ∧ CayleyGraphsSecondEigenvalueChallenge.chiA n k = CayleyGraphsSecondEigenvalueChallenge.mnChi [n - 3, 2, 1] n k ∧ CayleyGraphsSecondEigenvalueChallenge.chiT n k = CayleyGraphsSecondEigenvalueChallenge.mnChi [n - 2, 2] n k ∧ CayleyGraphsSecondEigenvalueChallenge.chiH n k = CayleyGraphsSecondEigenvalueChallenge.mnChi [n - 2, 1, 1] n k ∧ CayleyGraphsSecondEigenvalueChallenge.chiSgn n k = CayleyGraphsSecondEigenvalueChallenge.mnChi (List.replicate n 1) n k ∧ CayleyGraphsSecondEigenvalueChallenge.chiTc n k = CayleyGraphsSecondEigenvalueChallenge.mnChi (2 :: 2 :: List.replicate (n - 4) 1) n k ∧ CayleyGraphsSecondEigenvalueChallenge.chiHc n k = CayleyGraphsSecondEigenvalueChallenge.mnChi (3 :: List.replicate (n - 3) 1) n k",
+      "statement_sha256": "35f56c404a444895b6d1f2d3453ca2ba5379c0fee63597e48bcbd468e17e1c32"
+    }
+  ]
+}

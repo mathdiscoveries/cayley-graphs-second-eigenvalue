@@ -1,21 +1,23 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. Released under the Apache 2.0 license.
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Attribution: AI systems built and directed by Tyler B. Hughes.
 -/
 module
 
-public import CayleyGraphsSecondEigenvalue.Basic
+public import CayleyGraphsSecondEigenvalue
+public import CayleyGraphsSecondEigenvalue.MaxLeanProp9
+public import CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters
 import Mathlib.Tactic
 
 /-!
-# Sanity checks for the core general-order theorems of `CayleyGraphsSecondEigenvalue`
+# Sanity receipts for the frozen `Challenge.lean` of `CayleyGraphsSecondEigenvalue`
 
 Named theorems only (no `example`), zero `sorry`, standard axioms only.
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Attribution: AI systems built and directed by Tyler B. Hughes.
 
-* `<thm>_nonvacuous`: for each core theorem with binders, a proof of its
+* `<thm>_nonvacuous`: for every Spec theorem with binders, a proof of its
   non-vacuity proposition `∃ b₁, …, ∃ bₙ, True` over every binder, hypotheses
-  included, so no core theorem is vacuously true.
+  included, so no Spec theorem is vacuously true.
 * `<def>_ground` / `<def>_mutant`: for every custom definition, a ground-truth
   value (checked by hand against the character table of `S_4`, `S_5`, `S_6`,
   `S_7` or a cycle count) and a planted mutant the definition rejects.
@@ -360,5 +362,101 @@ theorem familyN_ground : familyN 4 = 23 := by
 
 theorem familyN_mutant : familyN 4 ≠ 24 := by
   decide
+
+/-! ## Additional Non-Vacuity Witnesses (`Supplement`, `Spectrum`, `PaperMaxLean`) -/
+
+theorem conjecture_6_1_family_full_nonvacuous :
+    ∃ (a : ℕ) (_ : Even a) (_ : 4 ≤ a), True :=
+  ⟨4, ⟨2, rfl⟩, le_rfl, trivial⟩
+
+theorem table1_window_nonvacuous :
+    ∃ (n : ℕ) (_ : 7 ≤ n) (_ : n ≤ 25) (_ : Odd n) (k : ℕ) (_ : 2 ≤ k) (_ : k ≤ n), True :=
+  ⟨7, le_rfl, by decide, ⟨3, rfl⟩, 2, le_rfl, by decide, trivial⟩
+
+theorem paper_proposition_9_nonvacuous :
+    ∃ (_ : DecidableRel MaxLeanProp9.cayley23Graph.Adj), True :=
+  ⟨Classical.decRel _, trivial⟩
+
+/-! ## Affirmative and Negative Definition Tests (`Spectrum`, `SymmetricGroupCharacters`, `MaxLeanProp9`) -/
+
+section ExtraSpecTests
+
+open Spectrum SymmetricGroupCharacters MaxLeanProp9
+
+theorem partsAux_ground : partsAux 4 3 3 = [[1, 1, 1], [2, 1], [3]] := by decide
+theorem partsAux_mutant : partsAux 4 3 3 ≠ [] := by decide
+
+theorem parts_ground : parts 3 = [[1, 1, 1], [2, 1], [3]] := by decide
+theorem parts_mutant : parts 3 ≠ [] := by decide
+
+theorem conjP_ground : conjP [2, 1] = [2, 1] := by decide
+theorem conjP_mutant : conjP [3] ≠ [3] := by decide
+
+theorem hookProd_ground : hookProd [2, 1] = 3 := by decide
+theorem hookProd_mutant : hookProd [2, 1] ≠ 6 := by decide
+
+theorem dim_ground : dim [2, 1] = 2 := by decide
+theorem dim_mutant : dim [2, 1] ≠ 3 := by decide
+
+theorem beta_ground : beta [2, 1] = [3, 1] := by decide
+theorem beta_mutant : beta [2, 1] ≠ [2, 1] := by decide
+
+theorem unbeta_ground : unbeta [3, 1] = [2, 1] := by decide
+theorem unbeta_mutant : unbeta [3, 1] ≠ [3, 1] := by decide
+
+theorem insertDesc_ground : insertDesc 2 [3, 1] = [3, 2, 1] := by decide
+theorem insertDesc_mutant : insertDesc 2 [3, 1] ≠ [2, 3, 1] := by decide
+
+theorem mnCycle_ground : mnCycle [2, 1] 3 = -1 := by decide
+theorem mnCycle_mutant : mnCycle [2, 1] 3 ≠ 0 := by decide
+
+theorem mnChi_ground : mnChi [2, 1] 3 3 = -1 / 2 := by
+  unfold mnChi
+  have h1 : mnCycle [2, 1] 3 = -1 := mnCycle_ground
+  have h2 : dim [2, 1] = 2 := dim_ground
+  rw [h1, h2]
+  norm_num
+
+theorem mnChi_mutant : mnChi [2, 1] 3 3 ≠ 0 := by
+  rw [mnChi_ground]
+  norm_num
+
+theorem tied23_ground : [21, 1, 1] ∈ tied23 := by decide
+theorem tied23_mutant : [23] ∉ tied23 := by decide
+
+theorem isPartition_ground : IsPartition 3 [2, 1] :=
+  ⟨by decide, by decide, by decide⟩
+
+theorem isPartition_mutant : ¬ IsPartition 3 [1, 2] := by
+  rintro ⟨_, _, hp⟩
+  simp at hp
+
+theorem cycleUnionFinset_ground : (cycleUnionFinset 3 {2}).card = 3 := by
+  have h := card_cycleUnionFinset_eq (n := 3) (I := {2}) (by decide)
+  have hq : ((cycleUnionFinset 3 {2}).card : ℚ) = 3 := by
+    rw [h]
+    norm_num [cycleClassCard, Nat.descFactorial_succ]
+  exact_mod_cast hq
+
+theorem cycleUnionFinset_mutant : (cycleUnionFinset 3 {2}).card ≠ 0 := by
+  rw [cycleUnionFinset_ground]
+  decide
+
+theorem cayleyCycleGraph_ground [DecidableRel (cayleyCycleGraph 3 {2}).Adj] :
+    (cayleyCycleGraph 3 {2}).IsRegularOfDegree 3 := by
+  have h := cayleyCycleGraph_isRegularOfDegree (n := 3) (I := {2}) (by decide)
+  rwa [cycleUnionFinset_ground] at h
+
+theorem cayleyCycleGraph_mutant : ¬ (cayleyCycleGraph 3 {2}).Adj 1 1 :=
+  (cayleyCycleGraph 3 {2}).loopless.irrefl 1
+
+theorem cayley23Graph_ground [DecidableRel cayley23Graph.Adj] :
+    cayley23Graph.IsRegularOfDegree 2355785416891146240000 :=
+  (PaperMaxLean.paper_proposition_9).1
+
+theorem cayley23Graph_mutant : ¬ cayley23Graph.Adj 1 1 :=
+  cayley23Graph.loopless.irrefl 1
+
+end ExtraSpecTests
 
 end CayleyGraphsSecondEigenvalue

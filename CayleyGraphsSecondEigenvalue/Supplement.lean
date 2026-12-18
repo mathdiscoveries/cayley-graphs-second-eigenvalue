@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. Released under the Apache 2.0 license.
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Attribution: AI systems built and directed by Tyler B. Hughes.
 -/
 module
 
@@ -8,29 +8,29 @@ public import CayleyGraphsSecondEigenvalue.Basic
 import Mathlib.Tactic
 
 /-!
-# Supplement: further exact consequences of the general-order theorems in `Basic.lean`
+# Supplement: further exact consequences of the statements in `Challenge.lean`
 
 Copyright (c) 2026 Tyler B. Hughes. Released under the Apache 2.0 license.
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Attribution: AI systems built and directed by Tyler B. Hughes.
 
-`Basic.lean` proves the 23 core general-order theorems of this library. The theorems below state,
-exactly, further steps of the written proofs: the four displayed closed forms of `F_k` and their
+`Challenge.lean` states the compared theorems of this library. The theorems below state, exactly,
+further steps of the written proofs: the four displayed closed forms of `F_k` and their
 positivity, the sign of the singleton difference for Conjecture 4.1, the vanishing pattern
 behind the ties for Conjecture 6.1, the smallest counterexample at `n = 23` with its counts
 of admissible sets, and the orders and properties of the refuting family. Each is stated
-over the definitions of `Basic.lean` and proved in the kernel from the theorems proved in
+over the definitions of `Challenge.lean` and proved in the kernel from the theorems proved in
 `Basic.lean`; every theorem depends only on the axioms `propext`, `Classical.choice` and
-`Quot.sound`. None weakens or replaces a statement of `Basic.lean`; each adds a consequence
-so that the written argument cites a named declaration.
+`Quot.sound`. None weakens or replaces a statement of `Challenge.lean`; each adds a consequence
+that `Challenge.lean` does not state, so that the written argument cites a named declaration.
 -/
 
 @[expose] public section
 
 namespace CayleyGraphsSecondEigenvalue.Supplement
 
-/-! ## Lemma 11: the four displayed closed forms of `F_k` -/
+/-! ## Theorem 1, Part 2: the four displayed closed forms of `F_k` -/
 
-/-- `φ(x) = x(2x-5)(x-5)` (companion paper, Lemma 11). -/
+/-- `φ(x) = x(2x-5)(x-5)` (report, Theorem 1, Part 2). -/
 def phi41 (x : ℚ) : ℚ :=
   x * (2 * x - 5) * (x - 5)
 
@@ -111,7 +111,7 @@ theorem F41_three (n : ℕ) (hn : Odd n) (h7 : 7 ≤ n) :
     ring
   exact ⟨key, key ▸ aux_F41_pos n 3 hn h7 (by omega) (by omega)⟩
 
-/-! ## Section 3.1: the sign of `D₂` in the singleton case -/
+/-! ## Theorem 1, Part 3: the sign of `D₂` in the singleton case -/
 
 /-- Claim `T1.3`: `D₁ = 3(n-3)(n-5)!` and `D₂ = -(2n-5)(n-5)(n-5)! < 0` at `I = {n-1}`. -/
 theorem conjecture_4_1_singleton_neg (n : ℕ) (hn : Odd n) (h7 : 7 ≤ n) :
@@ -129,7 +129,7 @@ theorem conjecture_4_1_singleton_neg (n : ℕ) (hn : Odd n) (h7 : 7 ≤ n) :
     mul_pos (mul_pos (by linarith) (by linarith)) hf
   linarith
 
-/-! ## Theorem 3: `V = P = δ = 0` at a tie -/
+/-! ## Theorem 2, Part 4: `V = P = δ = 0` at a tie -/
 
 /-- Claim `T2.4c`: at equality in the weakened Conjecture 6.1, `V = P = δ = 0` and all
 four candidate eigenvalues are equal. -/
@@ -155,7 +155,7 @@ theorem conjecture_6_1_tie_zeros (n : ℕ) (I : Finset ℕ) (h : Admissible61 n 
     · exact hz
   exact ⟨hV, by linarith, by rw [← hVd]; exact hV, e1, e2, e3⟩
 
-/-! ## Theorems 4–5: the counterexample at `n = 23` is the smallest -/
+/-! ## Theorem 3, Part 1: the counterexample at `n = 23` is the smallest -/
 
 /-- Claim `T3.1`: at `n = 23`, `I = {19, 22, 23}` has `O = {19}` and `S({19}) = 1`; all four
 candidate eigenvalues equal `875 · 18! = 5602076992512000000`; the strict inequality of
@@ -181,7 +181,7 @@ theorem conjecture_6_1_smallest_counterexample_23 :
     obtain ⟨r, hr⟩ := h.1
     exact conjecture_6_1_strict_le_21 n I h (by omega)
 
-/-! ## Theorem 6: the number of admissible sets at `n = 23` -/
+/-! ## Theorem 3, Part 2: the number of admissible sets at `n = 23` -/
 
 /-- The admissible sets at `n = 23` are exactly the `2^20 = 1048576` sets `O ∪ {22, 23}` with
 `O ⊆ {2, …, 21}`. -/
@@ -248,7 +248,7 @@ theorem conjecture_6_1_unique_23_count :
         s.card = 2 ^ 20 ∧ (2 : ℕ) ^ 20 = 1048576 :=
   ⟨fun I h => conjecture_6_1_unique_23 I h, admissible61_23_count⟩
 
-/-! ## Theorem 7: the remaining facts of the factorial family -/
+/-! ## Theorem 3, Part 3: the remaining facts of Construction B3 -/
 
 /-- The listed members `n_4 = 23`, `n_6 = 717`, `n_8 = 40315`, `n_10 = 3628793`,
 `n_12 = 479001591`. -/
@@ -303,7 +303,7 @@ theorem conjecture_6_1_family_full (a : ℕ) (ha : Even a) (h4 : 4 ≤ a) :
 
 /-! ## The four closed forms as one statement -/
 
-/-- Lemma 11 ("Closed forms of the terms" of the companion paper): for
+/-- Theorem 1, Part 2 of the written proof (Lemma "Closed forms of the terms" of the paper): for
 odd `n ≥ 7`, with `j = n - k`, `φ = phi41` and `c_n = 3n(n-1)(n-3)`, the four closed forms of
 `F_k` (for `k = 2`, even `k` from `4` to `n-3`, odd `k` from `5` to `n-2`, and `k = 3`) hold
 and each right-hand side is positive. Stated as the conjunction of `F41_two`,

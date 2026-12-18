@@ -1,0 +1,71 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. Released under the Apache 2.0 license.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import CayleyGraphsSecondEigenvalue.CayleySpectrum
+public import CayleyGraphsSecondEigenvalue.CauchyFrobenius
+public import CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters
+public import CayleyGraphsSecondEigenvalue.MaxLeanProp9
+
+/-!
+# Selective Historical Pure-Kernel Axiom Audit for Max-Lean Proposition 9 Formalization
+
+This file is a selective historical axiom audit printing `#print axioms` for 41 key public
+theorems across `CayleySpectrum`, `CauchyFrobenius`, `SymmetricGroupCharacters`, and
+`MaxLeanProp9` (for the complete 228-query audit covering every public theorem and lemma
+across all eight library modules, see `Verify.lean` and `VerifyDraft4.lean`). Every audited
+theorem must depend solely on subsets of the three standard Lean 4 axioms
+`{propext, Classical.choice, Quot.sound}` (zero `sorryAx`, zero `Lean.ofReduceBool`, zero
+custom axioms).
+-/
+
+-- CayleySpectrum
+#print axioms CayleyGraphsSecondEigenvalue.CayleySpectrum.existsGroupAlgebraBlocks
+#print axioms CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.rep_isIrreducible
+#print axioms CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.rep_noniso
+#print axioms CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.block_char_orthonormal
+#print axioms CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.sum_dim_sq
+#print axioms CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.character_eq_sum_nat
+#print axioms CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.virtual_character_is_irrep
+#print axioms CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.cayley_eigenspace_finrank
+#print axioms CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.cayley_hasEigenvalue_iff
+#print axioms CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.cayley_spectrum_of_complete_family
+#print axioms CayleyGraphsSecondEigenvalue.CayleySpectrum.finrank_eigenspace_map
+#print axioms CayleyGraphsSecondEigenvalue.CayleySpectrum.hasEigenvalue_map_iff
+
+-- CauchyFrobenius
+#print axioms CayleyGraphsSecondEigenvalue.CauchyFrobenius.det_cauchyPolyMat
+#print axioms CayleyGraphsSecondEigenvalue.CauchyFrobenius.det_vandermondeRev
+#print axioms CayleyGraphsSecondEigenvalue.CauchyFrobenius.det_descFactorial_rev
+#print axioms CayleyGraphsSecondEigenvalue.CauchyFrobenius.det_geomSeries_eq
+#print axioms CayleyGraphsSecondEigenvalue.CauchyFrobenius.coeff_det_geomSeries
+#print axioms CayleyGraphsSecondEigenvalue.CauchyFrobenius.coeff_prod_geomSeries_eq_cauchyHomog
+
+-- SymmetricGroupCharacters
+#print axioms CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.permRep_character
+#print axioms CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.coeff_permPowerSum
+#print axioms CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.sum_permChar_eq_factorial
+#print axioms CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.sum_permPowerSum_mul
+#print axioms CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.frobChar_isVirtualCharacter
+#print axioms CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.frobChar_orthonormal
+#print axioms CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.frobChar_one_mul_fact
+#print axioms CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.row_hook_prod_mul_diff
+#print axioms CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.frobChar_one_eq_dim
+#print axioms CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.frobChar_cycle_eq_mnCycle
+
+-- MaxLeanProp9
+#print axioms CayleyGraphsSecondEigenvalue.MaxLeanProp9.cycleUnionFinset_isNormalGenSet
+#print axioms CayleyGraphsSecondEigenvalue.MaxLeanProp9.card_cycleClassFinset_eq
+#print axioms CayleyGraphsSecondEigenvalue.MaxLeanProp9.card_cycleUnionFinset_eq
+#print axioms CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph_isRegularOfDegree
+#print axioms CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph_degree
+#print axioms CayleyGraphsSecondEigenvalue.MaxLeanProp9.sum_frobChar_cycleUnion
+#print axioms CayleyGraphsSecondEigenvalue.MaxLeanProp9.mem_parts23_of_isPartition
+#print axioms CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23_spectrum_complex
+#print axioms CayleyGraphsSecondEigenvalue.MaxLeanProp9.proposition_9_complex
+#print axioms CayleyGraphsSecondEigenvalue.MaxLeanProp9.proposition_9_real
+#print axioms CayleyGraphsSecondEigenvalue.MaxLeanProp9.proposition_9_rat
+#print axioms CayleyGraphsSecondEigenvalue.MaxLeanProp9.exists_unique_irrep_of_partition
+#print axioms CayleyGraphsSecondEigenvalue.MaxLeanProp9.table1_irreducible_characters_window

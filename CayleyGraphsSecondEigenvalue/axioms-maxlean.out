@@ -1,0 +1,121 @@
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.existsGroupAlgebraBlocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.rep_isIrreducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.rep_noniso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.block_char_orthonormal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.sum_dim_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.character_eq_sum_nat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.virtual_character_is_irrep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.cayley_eigenspace_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.cayley_hasEigenvalue_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks.cayley_spectrum_of_complete_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.finrank_eigenspace_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CayleySpectrum.hasEigenvalue_map_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.det_cauchyPolyMat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.det_vandermondeRev' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.det_descFactorial_rev' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.det_geomSeries_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.coeff_det_geomSeries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.CauchyFrobenius.coeff_prod_geomSeries_eq_cauchyHomog' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.permRep_character' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.coeff_permPowerSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.sum_permChar_eq_factorial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.sum_permPowerSum_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.frobChar_isVirtualCharacter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.frobChar_orthonormal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.frobChar_one_mul_fact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.row_hook_prod_mul_diff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.frobChar_one_eq_dim' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.frobChar_cycle_eq_mnCycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.cycleUnionFinset_isNormalGenSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.card_cycleClassFinset_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.card_cycleUnionFinset_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph_isRegularOfDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.sum_frobChar_cycleUnion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.mem_parts23_of_isPartition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23_spectrum_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.proposition_9_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.proposition_9_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.proposition_9_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.exists_unique_irrep_of_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.table1_irreducible_characters_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

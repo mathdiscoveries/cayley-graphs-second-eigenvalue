@@ -44,6 +44,11 @@
       "identifier": "10.4153/CJM-1954-030-1",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.jcta.2025.106097",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
