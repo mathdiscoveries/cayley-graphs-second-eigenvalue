@@ -19,9 +19,12 @@ import Mathlib.Data.Nat.Choose.Basic
 /-!
 # Proved library: `CayleyGraphsSecondEigenvalue`
 
-Every definition and theorem statement below is copied verbatim from the
-frozen `Challenge.lean` (the kernel comparator checks the copy); every open proof obligation of
-the Spec is replaced here by a pure-kernel proof.
+This module proves 23 of the 28 theorems selected in `comparator.json` (exported via
+`Solution.lean` against `Challenge.lean`), and defines 19 of the 34 compared definitions.
+The other theorems and lemmas below are supporting results that `Challenge.lean` does not
+state. The remaining five selected theorems are proved in `Supplement`
+(`conjecture_6_1_unique_23_count`, `conjecture_6_1_family_full`), `Spectrum` (`table1_window`,
+`spectrum23_certificate`) and `PaperMaxLean` (`paper_proposition_9`).
 
 Li, Xia and Zhou (J. Combin. Theory Ser. A 206 (2024) 105885, arXiv:2302.04022v1),
 Conjectures 4.1 and 6.1 on the second largest eigenvalue of the normal Cayley graph
@@ -39,8 +42,11 @@ Attribution: AI systems built and directed by Tyler B. Hughes.
   `cayleyEig χ n I` is exactly that sum for a normalized-character function `χ n k`.
 * The normalized characters `chiSgn … chiA` are the closed forms of Li–Xia–Zhou Table 2
   (citing Parzanchevski–Puder 2020) together with Lemma 2.3 (`χ_{ζ'} = sgn · χ_ζ`), with
-  `j = n - k` fixed points, evaluated in `ℚ`. Representation theory of `S_n` is NOT
-  formalized here; these closed forms are the stated input of the specification.
+  `j = n - k` fixed points, evaluated in `ℚ`. This module takes them as definitions and
+  proves nothing about representations of `S_n`. For odd `7 ≤ n ≤ 25`,
+  `MaxLeanProp9.table1_irreducible_characters_window` proves that all seven are normalized
+  irreducible characters of `S_n` at every `k`-cycle (`2 ≤ k ≤ n`), using the character theory
+  of `SymmetricGroupCharacters`. For `n > 25`, Table 2 and Lemma 2.3 remain external input.
 * The reduction of the second largest eigenvalue to the four candidate
   partitions (Li–Xia–Zhou Theorem 4.6(c), Theorem 6.3(b)) is NOT formalized; the
   conjectures as printed compare only the candidate eigenvalues, and that comparison is

@@ -27,7 +27,11 @@ trusted.
   value only at `(23)`, their second largest value `875 · 18!` exactly at the four tied
   partitions, and their third value only at `(20, 2, 1)`.
 
-## What is defined here, and what stays outside Lean
+This is the finite computation module. It proves no representation theory itself; the modules
+named in the last section below connect its computations to the characters of `S_n` and to the
+adjacency spectrum of the graph.
+
+## What is defined here
 
 * `parts n` lists the partitions of `n` as weakly decreasing lists of positive parts.
   `parts_valid`, `parts_nodup` and `parts_length` check the list at `n = 23`.
@@ -39,14 +43,23 @@ trusted.
   `(-1)^height · f^(p minus the hook)`. `mnChi p _ k = mnCycle p k / dim p` is the
   normalized value.
 
-That `dim p` is the degree of the irreducible character indexed by `p` (hook length
-formula), that `mnCycle p k` is its value at a `k`-cycle (Murnaghan–Nakayama rule), that
-the irreducible characters of `S_n` are indexed by the partitions of `n`, and that the
-eigenvalues of the normal Cayley graph are the sums `cayleyEig` (Frobenius formula) are
-standard theorems that this library does NOT formalize (Mathlib has no Specht modules,
-hook length formula or Murnaghan–Nakayama rule). `dim_sq_sum` checks the consequence
-`∑ (f^p)^2 = 23!`, which shows that the list misses no partition once those theorems are
-granted.
+## Where the computations are connected to the spectrum
+
+* `SymmetricGroupCharacters.lean` builds the Frobenius characters of `S_n` and proves that
+  `dim p` is the degree of the character attached to `p` (hook length formula,
+  `frobChar_one_eq_dim`) and that `mnCycle p k` is its value at a `k`-cycle
+  (Murnaghan–Nakayama rule at `k`-cycles, `frobChar_cycle_eq_mnCycle`).
+* `CayleySpectrum.lean` proves that a complete family of irreducible characters determines
+  every eigenvalue and eigenspace dimension of a normal Cayley graph
+  (`GroupAlgebraBlocks.cayley_spectrum_of_complete_family`).
+* `MaxLeanProp9.lean` joins these to the present module. `dim_sq_sum` below checks
+  `∑ (f^p)^2 = 23!`, from which, with the orthogonality of the characters,
+  `mem_parts23_of_isPartition` proves that `parts 23` misses no partition of `23`.
+  `cayley23_spectrum_complex` proves that the sums `cayleyEig (mnChi p) 23 {19, 22, 23}`, for
+  `p` in `parts 23`, are exactly the eigenvalues of the complex adjacency matrix of
+  `Cay(S_23, C(23, {19, 22, 23}))`, and gives the dimension of every eigenspace.
+  `table1_irreducible_characters_window` proves that the closed forms in `table1_window` are
+  normalized irreducible characters of `S_n`.
 -/
 
 @[expose] public section

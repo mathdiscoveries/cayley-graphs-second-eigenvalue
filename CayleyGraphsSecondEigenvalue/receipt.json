@@ -193,17 +193,6 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 65,
-      "kind": "nat_truncating_sub",
-      "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiSgn",
-      "snippet": "if Even k then -1 else 1",
-      "details": [],
-      "sources": [
-        "static"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
       "line": 74,
       "kind": "division_operator",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiT",
@@ -632,17 +621,17 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "CayleyGraphsSecondEigenvalue/Sanity.lean",
   "source_files": 13,
-  "sources_sha256": "c942f888620eb99c06a14b19cf7c37be0db6a1b76b9dcfd1cfb8aa8c7e9f45c5",
+  "sources_sha256": "3e507b16b4672cf6d6283e5afb615f6fdaf1b81eff9ffbed4dcb6dee9d02f703",
   "per_file_sha256": {
     "CayleyGraphsSecondEigenvalue.lean": "f6e4f7c8f2dd67f54ce6c416a542bdc7e636b7b9f60b72cfea103aae2bff5c10",
-    "CayleyGraphsSecondEigenvalue/Basic.lean": "c58a59ad906a836d593e24613652dd70811b4e7cd9653b8867ac50a3b7203f5e",
+    "CayleyGraphsSecondEigenvalue/Basic.lean": "9572134656b24e1f1b3128d06cbbe8170fbea07bb30036474bf6aa9e03ae2c5d",
     "CayleyGraphsSecondEigenvalue/CauchyFrobenius.lean": "6b60603ff71937efff6df7ab26c98dddbde12edb6556938eac9703710d74ac31",
     "CayleyGraphsSecondEigenvalue/CayleySpectrum.lean": "8742a4e30271d11145b3bf202e86ff682804af4176c7ff53e5f90cbdfcba04d0",
     "CayleyGraphsSecondEigenvalue/MaxLeanProp9.lean": "84cb477c989ba6d1dd26ac3e299a4880c2de6b17515aa278c0892f8f815bcdc6",
     "CayleyGraphsSecondEigenvalue/PaperMaxLean.lean": "5f43b7b21a5a446ffab55f74866ce729d0145e02eff456a861472feb344959a0",
-    "CayleyGraphsSecondEigenvalue/Sanity.lean": "e7a33d4b3c29ab978131f021c7fd3143f2b6a02f718ede255e07b867773d3654",
-    "CayleyGraphsSecondEigenvalue/Spectrum.lean": "cc9b22cf156ea73d7ddfa0def451bd1eb6298cce90e1940c5e45c7814e1a8239",
-    "CayleyGraphsSecondEigenvalue/Supplement.lean": "01f75acdeb0be63b1c8ef81fc2b0c48cfd952ff5af88081f159aab5ff6512693",
+    "CayleyGraphsSecondEigenvalue/Sanity.lean": "ae80442b9622d4bafc2a764eb25c3131b3c77e00d32088e971786f9da9cf0734",
+    "CayleyGraphsSecondEigenvalue/Spectrum.lean": "81babddd153beb9f96a0b5bd689fc97fc67789cdd34e6154a0d68bd822b9951c",
+    "CayleyGraphsSecondEigenvalue/Supplement.lean": "0e4a82f83036302516b17e5343dda2ddaf4a0a3de1a8d30c28f7c7f457f875fb",
     "CayleyGraphsSecondEigenvalue/SymmetricGroupCharacters.lean": "b40e5d2a2a7ac14739e025b3cfdeb04069d4461fcb5fe6e33fddd28d376fa8fe",
     "CayleyGraphsSecondEigenvalue/Verify.lean": "3bffb6d0fd63ed23b7add7dd6b8c6b09f0ac5d87eddf371da4d138396eff242c",
     "CayleyGraphsSecondEigenvalue/VerifyDraft4.lean": "3bffb6d0fd63ed23b7add7dd6b8c6b09f0ac5d87eddf371da4d138396eff242c",
@@ -651,13 +640,13 @@
   "inputs_sha256": {
     "CayleyGraphsSecondEigenvalue/Verify.lean": "3bffb6d0fd63ed23b7add7dd6b8c6b09f0ac5d87eddf371da4d138396eff242c",
     "CayleyGraphsSecondEigenvalue.lean": "f6e4f7c8f2dd67f54ce6c416a542bdc7e636b7b9f60b72cfea103aae2bff5c10",
-    "CayleyGraphsSecondEigenvalue/Basic.lean": "c58a59ad906a836d593e24613652dd70811b4e7cd9653b8867ac50a3b7203f5e",
+    "CayleyGraphsSecondEigenvalue/Basic.lean": "9572134656b24e1f1b3128d06cbbe8170fbea07bb30036474bf6aa9e03ae2c5d",
     "CayleyGraphsSecondEigenvalue/CauchyFrobenius.lean": "6b60603ff71937efff6df7ab26c98dddbde12edb6556938eac9703710d74ac31",
     "CayleyGraphsSecondEigenvalue/CayleySpectrum.lean": "8742a4e30271d11145b3bf202e86ff682804af4176c7ff53e5f90cbdfcba04d0",
     "CayleyGraphsSecondEigenvalue/MaxLeanProp9.lean": "84cb477c989ba6d1dd26ac3e299a4880c2de6b17515aa278c0892f8f815bcdc6",
     "CayleyGraphsSecondEigenvalue/PaperMaxLean.lean": "5f43b7b21a5a446ffab55f74866ce729d0145e02eff456a861472feb344959a0",
-    "CayleyGraphsSecondEigenvalue/Spectrum.lean": "cc9b22cf156ea73d7ddfa0def451bd1eb6298cce90e1940c5e45c7814e1a8239",
-    "CayleyGraphsSecondEigenvalue/Supplement.lean": "01f75acdeb0be63b1c8ef81fc2b0c48cfd952ff5af88081f159aab5ff6512693",
+    "CayleyGraphsSecondEigenvalue/Spectrum.lean": "81babddd153beb9f96a0b5bd689fc97fc67789cdd34e6154a0d68bd822b9951c",
+    "CayleyGraphsSecondEigenvalue/Supplement.lean": "0e4a82f83036302516b17e5343dda2ddaf4a0a3de1a8d30c28f7c7f457f875fb",
     "CayleyGraphsSecondEigenvalue/SymmetricGroupCharacters.lean": "b40e5d2a2a7ac14739e025b3cfdeb04069d4461fcb5fe6e33fddd28d376fa8fe",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "05c35022c12decd0be7adfe77308be4c13598033c551a7e62c9724225db7ea38"

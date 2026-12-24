@@ -8,20 +8,29 @@ public import CayleyGraphsSecondEigenvalue.Basic
 import Mathlib.Tactic
 
 /-!
-# Supplement: further exact consequences of the statements in `Challenge.lean`
+# Supplement: two compared theorems and eleven supporting results
 
 Copyright (c) 2026 Tyler B. Hughes. Released under the Apache 2.0 license.
 Attribution: AI systems built and directed by Tyler B. Hughes.
 
-`Challenge.lean` states the compared theorems of this library. The theorems below state, exactly,
-further steps of the written proofs: the four displayed closed forms of `F_k` and their
-positivity, the sign of the singleton difference for Conjecture 4.1, the vanishing pattern
-behind the ties for Conjecture 6.1, the smallest counterexample at `n = 23` with its counts
-of admissible sets, and the orders and properties of the refuting family. Each is stated
-over the definitions of `Challenge.lean` and proved in the kernel from the theorems proved in
-`Basic.lean`; every theorem depends only on the axioms `propext`, `Classical.choice` and
-`Quot.sound`. None weakens or replaces a statement of `Challenge.lean`; each adds a consequence
-that `Challenge.lean` does not state, so that the written argument cites a named declaration.
+Two of the thirteen theorems below are selected in `comparator.json` and stated in
+`Challenge.lean`:
+
+* `conjecture_6_1_unique_23_count`: at `n = 23`, the set `{19, 22, 23}` is the only equality
+  case among exactly `2^20 = 1048576` admissible sets;
+* `conjecture_6_1_family_full`: every listed property of the factorial family
+  `n_a = a! - a + 3` for even `a ≥ 4`.
+
+The other eleven are supporting results that `Challenge.lean` does not state: the four displayed
+closed forms of `F_k` and their positivity (`F41_two`, `F41_even`, `F41_odd`, `F41_three`, and
+`F41_closed_forms`, which joins them), the sign of the singleton difference for Conjecture 4.1
+(`conjecture_4_1_singleton_neg`), the vanishing pattern behind the ties for Conjecture 6.1
+(`conjecture_6_1_tie_zeros`), the smallest counterexample at `n = 23`
+(`conjecture_6_1_smallest_counterexample_23`) and its count of admissible sets
+(`admissible61_23_count`), and the listed values and growth of the family orders
+(`familyN_values`, `familyN_strictMono_even`). They let the written argument cite a named
+declaration for each step. All thirteen theorems depend only on the axioms `propext`,
+`Classical.choice` and `Quot.sound`.
 -/
 
 @[expose] public section

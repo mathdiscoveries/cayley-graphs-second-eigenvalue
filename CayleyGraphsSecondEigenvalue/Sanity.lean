@@ -16,8 +16,8 @@ Named theorems only (no `example`), zero `sorry`, standard axioms only.
 Attribution: AI systems built and directed by Tyler B. Hughes.
 
 * `<thm>_nonvacuous`: for every Spec theorem with binders, a proof of its
-  non-vacuity proposition `∃ b₁, …, ∃ bₙ, True` over every binder, hypotheses
-  included, so no Spec theorem is vacuously true.
+  hypothesis-satisfiability proposition `∃ b₁, …, ∃ bₙ, True` over every binder,
+  hypotheses included, witnessing that the stated hypotheses are jointly satisfiable.
 * `<def>_ground` / `<def>_mutant`: for every custom definition, a ground-truth
   value (checked by hand against the character table of `S_4`, `S_5`, `S_6`,
   `S_7` or a cycle count) and a planted mutant the definition rejects.
@@ -93,7 +93,7 @@ theorem tie_23 : cayleyEig chiHc 23 {19, 22, 23} = max61 23 {19, 22, 23} := by
 theorem strict_7 : cayleyEig chiHc 7 {6, 7} < max61 7 {6, 7} := by
   rw [max61_7_eq, eig_7_Hc]; norm_num
 
-/-! ## Non-vacuity of every Spec theorem with binders -/
+/-! ## Hypothesis-satisfiability witnesses for every Spec theorem with binders -/
 
 theorem conjecture_4_1_nonvacuous :
     ∃ (n : ℕ) (I : Finset ℕ) (_ : Admissible41 n I), True :=
@@ -363,7 +363,7 @@ theorem familyN_ground : familyN 4 = 23 := by
 theorem familyN_mutant : familyN 4 ≠ 24 := by
   decide
 
-/-! ## Additional Non-Vacuity Witnesses (`Supplement`, `Spectrum`, `PaperMaxLean`) -/
+/-! ## Additional Hypothesis-Satisfiability Witnesses (`Supplement`, `Spectrum`, `PaperMaxLean`) -/
 
 theorem conjecture_6_1_family_full_nonvacuous :
     ∃ (a : ℕ) (_ : Even a) (_ : 4 ≤ a), True :=
