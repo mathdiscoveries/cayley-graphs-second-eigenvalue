@@ -34,6 +34,9 @@ The records of these checks are `CayleyGraphsSecondEigenvalue/receipt.json` (for
 - **Y. Li, B. Xia and S. Zhou**, *"The second largest eigenvalue of some nonnormal Cayley graphs on symmetric groups"* (`https://arxiv.org/abs/2402.02427`, doi:10.1016/j.jcta.2025.106097, 2024) — a neighbouring result: the Aldous property for nonnormal sets C(n, k; r), not C(n, I).
 - **G. Greaves and H. Zhu**, *"Aldous property for full-flag Johnson graphs"* (`https://arxiv.org/abs/2603.10406`, 2026) — a neighbouring result: the Aldous property for full-flag Johnson graphs, not the cycle classes C(n, I); seen as a search snippet only.
 - **C. Lv and S. Zhou**, *"The Aldous property for normal Cayley graphs on symmetric groups"* (`https://arxiv.org/abs/2607.29018`, 2026) — a neighbouring result: it decides the Aldous property of normal Cayley graphs on symmetric groups, but not which of the four candidate representations attains the second eigenvalue of Cay(S_n, C(n, I)).
+- **C. Lv and S. Zhou**, *"The Aldous property for normal Cayley graphs on symmetric groups defined by support sizes"* (`https://arxiv.org/abs/2612.27624`, 2026) — a neighbouring result: the second eigenvalue, for large n, when the generating set is all permutations of given support sizes, not the cycles of given lengths C(n, I); abstract, introduction and closing section read.
+- **R. Maleki and A. S. Razafimahatratra**, *"On the Second Eigenvalue of Certain Cayley Graphs on the Symmetric Group"* (`doi:10.1007/s40840-023-01553-8`, 2023) — by its title and authors the journal version of the preprint above; not read.
+- **X. Huang, Q. Huang and S. M. Cioabă**, *"The Second Eigenvalue of some Normal Cayley Graphs of Highly Transitive Groups"* (`doi:10.37236/8054`, 2019) — a neighbouring result: a recursive method for the second eigenvalues of certain Cayley graphs of S_n, not the cycle classes C(n, I); abstract read.
 
 ## Provenance and Review Status
 

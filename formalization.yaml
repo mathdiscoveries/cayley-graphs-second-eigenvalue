@@ -104,6 +104,37 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Neighbouring background result deciding the Aldous property of normal Cayley graphs on symmetric groups, distinct from identifying which of the four candidate representations attains the second eigenvalue of Cay(S_n, C(n, I)) (not formalized here)."
+  - title: "The Aldous property for normal Cayley graphs on symmetric groups defined by support sizes"
+    authors:
+      - "Chenhui Lv"
+      - "Sanming Zhou"
+    id: "arXiv:2612.27624"
+    type: paper
+    location: "arXiv:2612.27624 (2026). https://arxiv.org/abs/2612.27624"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Neighbouring background result, for large n, on generating sets of all permutations of given support sizes, not the cycles of given lengths C(n, I); abstract, introduction and closing section read (not formalized here)."
+  - title: "On the Second Eigenvalue of Certain Cayley Graphs on the Symmetric Group"
+    authors:
+      - "Roghayeh Maleki"
+      - "Andriaherimanana Sarobidy Razafimahatratra"
+    id: "doi:10.1007/s40840-023-01553-8"
+    type: paper
+    location: "Bull. Malays. Math. Sci. Soc. (2023). https://doi.org/10.1007/s40840-023-01553-8"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "By its title and authors the journal version of arXiv:2108.13585; not read (not formalized here)."
+  - title: "The Second Eigenvalue of some Normal Cayley Graphs of Highly Transitive Groups"
+    authors:
+      - "Xueyi Huang"
+      - "Qiongxiang Huang"
+      - "Sebastian M. Cioabă"
+    id: "doi:10.37236/8054"
+    type: paper
+    location: "Electron. J. Combin. (2019). https://doi.org/10.37236/8054"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Neighbouring background result giving a recursive method for the second eigenvalues of certain Cayley graphs of S_n, not the cycle classes C(n, I); abstract read (not formalized here)."
 
 related_formalizations: []
 
