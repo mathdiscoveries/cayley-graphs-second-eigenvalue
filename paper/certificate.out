@@ -1,0 +1,6 @@
+certificate.py: PASS (CayleyGraphsSecondEigenvalue)
+  Spectrum.table1_window: 150 (n, k) character tuples matched across odd n in [7, 25]
+  Spectrum.spectrum23_certificate: 1255 partitions of 23 at I = [19, 22, 23] verified (4-way tie, multiplicity 159623)
+  Spectrum ground/mutant checks: 4 theorems verified
+  Supplement.familyN_values: 5 orders + admissible count verified
+  Sanity.lean closed relations: 42 ground/mutant assertions verified
