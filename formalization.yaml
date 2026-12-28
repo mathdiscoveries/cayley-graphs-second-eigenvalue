@@ -135,6 +135,66 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Neighbouring background result giving a recursive method for the second eigenvalues of certain Cayley graphs of S_n, not the cycle classes C(n, I); abstract read (not formalized here)."
+  - title: "Proof of Aldous' spectral gap conjecture"
+    authors:
+      - "Pietro Caputo"
+      - "Thomas M. Liggett"
+      - "Thomas Richthammer"
+    id: "doi:10.1090/S0894-0347-10-00659-4"
+    type: paper
+    location: "https://doi.org/10.1090/S0894-0347-10-00659-4 (arXiv:0906.1238)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background: the spectral gap conjecture for sets of transpositions (not formalized here)."
+  - title: "Aldous' spectral gap property for normal Cayley graphs on symmetric groups"
+    authors:
+      - "Yuxuan Li"
+      - "Binzhou Xia"
+      - "Sanming Zhou"
+    id: "doi:10.1016/j.ejc.2022.103657"
+    type: paper
+    location: "https://doi.org/10.1016/j.ejc.2022.103657 (arXiv:2203.06789)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background: the Aldous property for normal Cayley graphs on symmetric groups (not formalized here)."
+  - title: "The Symmetric Group: Representations, Combinatorial Algorithms, and Symmetric Functions"
+    authors:
+      - "Bruce E. Sagan"
+    id: "doi:10.1007/978-1-4757-6804-6"
+    type: paper
+    location: "https://doi.org/10.1007/978-1-4757-6804-6"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background reference for the Murnaghan-Nakayama rule; not read."
+  - title: "Generating a random permutation with random transpositions"
+    authors:
+      - "Persi Diaconis"
+      - "Mehrdad Shahshahani"
+    id: "doi:10.1007/BF00535487"
+    type: paper
+    location: "https://doi.org/10.1007/BF00535487"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background: Lemma 5, the eigenvalues of a normal Cayley graph as normalized characters."
+  - title: "On the second largest eigenvalue of some Cayley graphs of the Symmetric Group"
+    authors:
+      - "Johannes Siemons"
+      - "Alexandre Zalesski"
+    id: "arXiv:2012.12460"
+    type: paper
+    location: "J. Algebraic Combin. 55 (2022) 989-1005 (https://doi.org/10.1007/s10801-021-01080-4; arXiv:2012.12460)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Neighbouring background result on the second largest eigenvalue for single classes of n-cycles and (n-1)-cycles, not unions C(n, I) (not formalized here)."
+  - title: "Cayley graphs of finite groups"
+    authors:
+      - "Paul-Hermann Zieschang"
+    id: "doi:10.1016/0021-8693(88)90033-6"
+    type: paper
+    location: "https://doi.org/10.1016/0021-8693(88)90033-6"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background for the eigenvalues of normal Cayley graphs, cited by Li, Xia and Zhou; not read."
 
 related_formalizations: []
 
