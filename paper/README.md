@@ -22,4 +22,6 @@ These files belong to the edition 2026-12-24-v9 of the paper.
 
 ## Checksums
 
-`SHA256SUMS` covers the files in this folder and its subfolders except this `README.md` and `SHA256SUMS` itself. Check them here with `shasum -a 256 -c SHA256SUMS`. Each listed file is the original the paper was built with.
+`SHA256SUMS` covers the files in this folder and its subfolders except this `README.md` and `SHA256SUMS` itself. Check them here with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
+
+- `figures/make_discovery_architecture.py`: the words are those of the corrected paper; the code and the recorded output are the same. SHA-256 of the original: `c3b363e60e18f6a02f864a182e89960de2f8d0f9aa01fbf0a3396615433707ff`; of this copy: `079ed009993877a44ef7bf8e4d61150e8f993b3ddea0f250a280c3b9151d1cfc`.

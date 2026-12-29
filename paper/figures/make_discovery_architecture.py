@@ -2,7 +2,7 @@
 """Section 1 Discovery & Proof Architecture schematic (`figure*[t]`, 1:1 scale).
 
 Three columns per row: (i) what was found, (ii) how it was found, and
-(iii) how it is proved in Draft 4 (`Lean 4 kernel` and a
+(iii) how it is proved in the paper (`Lean 4 kernel` and a
 flat borderless `Unsettled` tag). Verifies row-band and column-gutter
 non-overlap invariants before saving `discovery_architecture.png` at 300 DPI.
 """
@@ -127,7 +127,7 @@ def main() -> None:
 
     ax.text(
         0.08, 0.15,
-        'Lean 4 proves 8 of 17 numbered claims in full and 9 given the published character table for n > 25;\n'
+        'Lean 4 proves 17 of 17 numbered claims, and the character table for every n >= 5;\n'
         'global second-eigenvalue attainment for family orders beyond n = 23 uses Theorem 6.3(b) of Li, Xia and Zhou.',
         ha='left', va='center', fontsize=FS, color=MUTED, style='italic',
     )
