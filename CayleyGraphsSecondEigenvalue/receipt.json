@@ -1,12 +1,13 @@
 {
   "status": "PASS",
   "verify_file": "CayleyGraphsSecondEigenvalue/Verify.lean",
-  "print_axioms_statements": 228,
+  "declarations_verified": 251,
+  "axioms_stdout_sha256": "359f6d178cbb0e5574f8c428812323f4a73a33e9741ff71d4bf21e67fc9a1389",
   "kernel_bound": true,
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 106,
+      "line": 109,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.Admissible41",
       "snippet": "Odd n ∧ 7 ≤ n ∧ n - 1 ∈ I ∧ I ⊆ Finset.Icc 2 (n - 1)",
@@ -20,7 +21,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 154,
+      "line": 157,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.Admissible61",
       "snippet": "Odd n ∧ 7 ≤ n ∧ n - 1 ∈ I ∧ n ∈ I ∧ I ⊆ Finset.Icc 2 n",
@@ -34,7 +35,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 114,
+      "line": 117,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.F41",
       "snippet": "tau41 n * chiB n k - (tau41 n + 1) * chiA n k + chiTc n k",
@@ -45,7 +46,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 133,
+      "line": 136,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.F41_boundary",
       "snippet": "theorem F41_boundary (n : ℕ) (hn : Odd n) (h7 : 7 ≤ n) : F41 n (n - 1) = 0",
@@ -59,7 +60,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 137,
+      "line": 140,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.F41_pos",
       "snippet": "theorem F41_pos (n k : ℕ) (hn : Odd n) (h7 : 7 ≤ n) (hk2 : 2 ≤ k) (hk : k ≤ n - 2) :",
@@ -73,7 +74,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 177,
+      "line": 180,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.P61",
       "snippet": "∑ k ∈ I.filter (fun k => Even k ∧ 2 ≤ k ∧ k ≤ n - 3), cycleClassCard n k * chiH n k",
@@ -87,7 +88,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 171,
+      "line": 174,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.V61",
       "snippet": "((n - 4).factorial : ℚ) *",
@@ -101,7 +102,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 395,
+      "line": 398,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.beta",
       "snippet": "(List.range l.length).map fun i => l.getD i 0 + (l.length - 1 - i)",
@@ -115,7 +116,21 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 94,
+      "line": 544,
+      "kind": "nat_truncating_sub",
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph_table1_eigenvalues",
+      "snippet": "(cayleyEig chiB n I = cayleyEig (mnChi [n - 1, 1]) n I ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 97,
       "kind": "division_operator",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiA",
       "snippet": "(((n : ℚ) - k) * (((n : ℚ) - k) - 2) * (((n : ℚ) - k) - 4) - (if k = 3 then 3 else 0)) /",
@@ -130,7 +145,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 94,
+      "line": 97,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiA",
       "snippet": "(((n : ℚ) - k) * (((n : ℚ) - k) - 2) * (((n : ℚ) - k) - 4) - (if k = 3 then 3 else 0)) /",
@@ -141,7 +156,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 69,
+      "line": 72,
       "kind": "division_operator",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiB",
       "snippet": "(((n : ℚ) - k) - 1) / ((n : ℚ) - 1)",
@@ -156,7 +171,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 69,
+      "line": 72,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiB",
       "snippet": "(((n : ℚ) - k) - 1) / ((n : ℚ) - 1)",
@@ -167,7 +182,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 84,
+      "line": 87,
       "kind": "division_operator",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiH",
       "snippet": "((((n : ℚ) - k) - 1) * (((n : ℚ) - k) - 2) - (if k = 2 then 2 else 0)) /",
@@ -182,7 +197,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 84,
+      "line": 87,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiH",
       "snippet": "((((n : ℚ) - k) - 1) * (((n : ℚ) - k) - 2) - (if k = 2 then 2 else 0)) /",
@@ -193,7 +208,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 74,
+      "line": 77,
       "kind": "division_operator",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiT",
       "snippet": "(((n : ℚ) - k) * (((n : ℚ) - k) - 3) + (if k = 2 then 2 else 0)) /",
@@ -208,7 +223,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 74,
+      "line": 77,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiT",
       "snippet": "(((n : ℚ) - k) * (((n : ℚ) - k) - 3) + (if k = 2 then 2 else 0)) /",
@@ -219,7 +234,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 126,
+      "line": 129,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1_identity",
       "snippet": "(2 * (n : ℚ) - 5) * ((n : ℚ) - 5) * (cayleyEig chiA n I - cayleyEig chiB n I) +",
@@ -233,7 +248,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 144,
+      "line": 147,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1_singleton",
       "snippet": "cayleyEig chiA n {n - 1} - cayleyEig chiB n {n - 1} =",
@@ -247,7 +262,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 265,
+      "line": 268,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_eq",
       "snippet": "(hno : ∀ k ∈ I, Even k → n - 3 < k)",
@@ -261,7 +276,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 241,
+      "line": 244,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_even",
       "snippet": "(he : ∃ k ∈ I, Even k ∧ k ≤ n - 3) :",
@@ -275,7 +290,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 257,
+      "line": 260,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_gt",
       "snippet": "(hno : ∀ k ∈ I, Even k → n - 3 < k)",
@@ -289,7 +304,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 248,
+      "line": 251,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_lt",
       "snippet": "(hno : ∀ k ∈ I, Even k → n - 3 < k)",
@@ -303,7 +318,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 196,
+      "line": 199,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_differences",
       "snippet": "cayleyEig chiHc n I - cayleyEig chiSgn n I =",
@@ -314,7 +329,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 235,
+      "line": 238,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_even_gap",
       "snippet": "∃ m : ℕ, 1 ≤ m ∧ max61 n I - cayleyEig chiHc n I = 2 * (m : ℚ)",
@@ -325,7 +340,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 306,
+      "line": 309,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_family",
       "snippet": "Admissible61 (familyN a) {familyN a - a, familyN a - 1, familyN a} ∧",
@@ -339,7 +354,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 346,
+      "line": 349,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_family_full",
       "snippet": "familyN a - a = a.factorial - 2 * a + 3 ∧",
@@ -353,7 +368,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 190,
+      "line": 193,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_integrality",
       "snippet": "(P61 n I = 0 ↔ ∀ k ∈ I, Even k → n - 3 < k)",
@@ -367,7 +382,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 220,
+      "line": 223,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_tie_iff",
       "snippet": "(I ⊆ insert (n - 1) (insert n ((Finset.Icc 3 (n - 2)).filter (fun k => Odd k))) ∧",
@@ -381,7 +396,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 207,
+      "line": 210,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_weighted_average",
       "snippet": "((n : ℚ) - 1) * ((n : ℚ) - 2) * cayleyEig chiHc n I =",
@@ -392,7 +407,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 60,
+      "line": 63,
       "kind": "division_operator",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.cycleClassCard",
       "snippet": "(Nat.descFactorial n k : ℚ) / (k : ℚ)",
@@ -407,7 +422,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 391,
+      "line": 394,
       "kind": "division_operator",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.dim",
       "snippet": "(l.sum).factorial / hookProd l",
@@ -422,7 +437,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 299,
+      "line": 302,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.familyN",
       "snippet": "a.factorial - a + 3",
@@ -436,7 +451,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 387,
+      "line": 390,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.hookProd",
       "snippet": "(l.getD i 0 - j) + ((conjP l).getD j 0 - i) - 1).prod).prod",
@@ -450,7 +465,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 417,
+      "line": 420,
       "kind": "division_operator",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.mnChi",
       "snippet": "fun _ k => (mnCycle l k : ℚ) / (dim l : ℚ)",
@@ -479,7 +494,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 410,
+      "line": 413,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.mnCycle",
       "snippet": "if k ≤ x ∧ x - k ∉ b then",
@@ -493,7 +508,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 511,
+      "line": 514,
       "kind": "division_operator",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.paper_proposition_9",
       "snippet": "(875 * (Nat.factorial 18 : ℝ)) / 384142422343680000 = 175 / 12",
@@ -508,13 +523,27 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 372,
+      "line": 375,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.partsAux",
       "snippet": "(partsAux fuel (n - (i + 1)) (i + 1)).map fun l => (i + 1) :: l",
       "details": [],
       "sources": [
         "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 526,
+      "kind": "nat_truncating_sub",
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.table1_all",
+      "snippet": "chiB n k = mnChi [n - 1, 1] n k ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
       ]
     },
     {
@@ -532,7 +561,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 110,
+      "line": 113,
       "kind": "division_operator",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.tau41",
       "snippet": "(2 * (n : ℚ) - 5) * ((n : ℚ) - 5) / (3 * ((n : ℚ) - 3))",
@@ -547,7 +576,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 110,
+      "line": 113,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.tau41",
       "snippet": "(2 * (n : ℚ) - 5) * ((n : ℚ) - 5) / (3 * ((n : ℚ) - 3))",
@@ -558,7 +587,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 163,
+      "line": 166,
       "kind": "division_operator",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.tieTerm",
       "snippet": "(2 * (n : ℚ) - k - 3) / ((n - k).factorial : ℚ)",
@@ -573,7 +602,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 163,
+      "line": 166,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.tieTerm",
       "snippet": "(2 * (n : ℚ) - k - 3) / ((n - k).factorial : ℚ)",
@@ -587,7 +616,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 399,
+      "line": 402,
       "kind": "nat_truncating_sub",
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.unbeta",
       "snippet": "((List.range b.length).map fun i => b.getD i 0 - (b.length - 1 - i)).filter (· ≠ 0)",
@@ -606,1771 +635,25 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 28,
-    "exact_lean_claims": 28,
-    "lean_coverage_pct": 100.0,
+    "total_claims": 31,
+    "exact_lean_claims": 30,
+    "lean_coverage_pct": 96.8,
     "counts_by_fidelity": {
-      "exact": 28,
+      "exact": 30,
       "weaker": 0,
       "different": 0,
-      "unformalized": 0
+      "unformalized": 1
     },
-    "errors": []
+    "errors": [],
+    "unformalized_claims": [
+      {
+        "claim_id": "E1",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_literature_not_in_mathlib",
+        "outside_lean_barrier": "Li, Xia and Zhou, arXiv:2302.04022v1, Theorems 4.6(c) and 6.3(b), supply the general exclusion of competing partitions in the respective conjecture domains. The staged proofs realize the candidates but give no such uniform exclusion. The full ranking is for the single graph at 23. No compared proof assumes this external reduction."
+      }
+    ]
   },
-  "target": "CayleyGraphsSecondEigenvalue",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "CayleyGraphsSecondEigenvalue/Sanity.lean",
-  "source_files": 13,
-  "sources_sha256": "3e507b16b4672cf6d6283e5afb615f6fdaf1b81eff9ffbed4dcb6dee9d02f703",
-  "per_file_sha256": {
-    "CayleyGraphsSecondEigenvalue.lean": "f6e4f7c8f2dd67f54ce6c416a542bdc7e636b7b9f60b72cfea103aae2bff5c10",
-    "CayleyGraphsSecondEigenvalue/Basic.lean": "9572134656b24e1f1b3128d06cbbe8170fbea07bb30036474bf6aa9e03ae2c5d",
-    "CayleyGraphsSecondEigenvalue/CauchyFrobenius.lean": "6b60603ff71937efff6df7ab26c98dddbde12edb6556938eac9703710d74ac31",
-    "CayleyGraphsSecondEigenvalue/CayleySpectrum.lean": "8742a4e30271d11145b3bf202e86ff682804af4176c7ff53e5f90cbdfcba04d0",
-    "CayleyGraphsSecondEigenvalue/MaxLeanProp9.lean": "84cb477c989ba6d1dd26ac3e299a4880c2de6b17515aa278c0892f8f815bcdc6",
-    "CayleyGraphsSecondEigenvalue/PaperMaxLean.lean": "5f43b7b21a5a446ffab55f74866ce729d0145e02eff456a861472feb344959a0",
-    "CayleyGraphsSecondEigenvalue/Sanity.lean": "ae80442b9622d4bafc2a764eb25c3131b3c77e00d32088e971786f9da9cf0734",
-    "CayleyGraphsSecondEigenvalue/Spectrum.lean": "81babddd153beb9f96a0b5bd689fc97fc67789cdd34e6154a0d68bd822b9951c",
-    "CayleyGraphsSecondEigenvalue/Supplement.lean": "0e4a82f83036302516b17e5343dda2ddaf4a0a3de1a8d30c28f7c7f457f875fb",
-    "CayleyGraphsSecondEigenvalue/SymmetricGroupCharacters.lean": "b40e5d2a2a7ac14739e025b3cfdeb04069d4461fcb5fe6e33fddd28d376fa8fe",
-    "CayleyGraphsSecondEigenvalue/Verify.lean": "3bffb6d0fd63ed23b7add7dd6b8c6b09f0ac5d87eddf371da4d138396eff242c",
-    "CayleyGraphsSecondEigenvalue/VerifyDraft4.lean": "3bffb6d0fd63ed23b7add7dd6b8c6b09f0ac5d87eddf371da4d138396eff242c",
-    "CayleyGraphsSecondEigenvalue/VerifyMaxLean.lean": "1796095769b85a8bc235adb3b58053a0eb04d58fd82891b4738bd97ac73d33b2"
-  },
-  "inputs_sha256": {
-    "CayleyGraphsSecondEigenvalue/Verify.lean": "3bffb6d0fd63ed23b7add7dd6b8c6b09f0ac5d87eddf371da4d138396eff242c",
-    "CayleyGraphsSecondEigenvalue.lean": "f6e4f7c8f2dd67f54ce6c416a542bdc7e636b7b9f60b72cfea103aae2bff5c10",
-    "CayleyGraphsSecondEigenvalue/Basic.lean": "9572134656b24e1f1b3128d06cbbe8170fbea07bb30036474bf6aa9e03ae2c5d",
-    "CayleyGraphsSecondEigenvalue/CauchyFrobenius.lean": "6b60603ff71937efff6df7ab26c98dddbde12edb6556938eac9703710d74ac31",
-    "CayleyGraphsSecondEigenvalue/CayleySpectrum.lean": "8742a4e30271d11145b3bf202e86ff682804af4176c7ff53e5f90cbdfcba04d0",
-    "CayleyGraphsSecondEigenvalue/MaxLeanProp9.lean": "84cb477c989ba6d1dd26ac3e299a4880c2de6b17515aa278c0892f8f815bcdc6",
-    "CayleyGraphsSecondEigenvalue/PaperMaxLean.lean": "5f43b7b21a5a446ffab55f74866ce729d0145e02eff456a861472feb344959a0",
-    "CayleyGraphsSecondEigenvalue/Spectrum.lean": "81babddd153beb9f96a0b5bd689fc97fc67789cdd34e6154a0d68bd822b9951c",
-    "CayleyGraphsSecondEigenvalue/Supplement.lean": "0e4a82f83036302516b17e5343dda2ddaf4a0a3de1a8d30c28f7c7f457f875fb",
-    "CayleyGraphsSecondEigenvalue/SymmetricGroupCharacters.lean": "b40e5d2a2a7ac14739e025b3cfdeb04069d4461fcb5fe6e33fddd28d376fa8fe",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "05c35022c12decd0be7adfe77308be4c13598033c551a7e62c9724225db7ea38"
-  },
-  "per_file_code_signatures": {
-    "CayleyGraphsSecondEigenvalue.lean": {
-      "code_sha256": "733e4cdf963c3c23a24f202cb418e22ec16d9b4021090287d7903aa585863938",
-      "code_lines": 5,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CayleyGraphsSecondEigenvalue/Basic.lean": {
-      "code_sha256": "faa6018f728988efda8ba425dcf60d17be27ed3f2b1855899c7203f2851ce42a",
-      "code_lines": 1075,
-      "doc_slots": [
-        [
-          12,
-          false,
-          "mod_doc"
-        ],
-        [
-          14,
-          false,
-          "mod_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          30,
-          false,
-          "decl_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "mod_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          37,
-          false,
-          "decl_doc"
-        ],
-        [
-          39,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "mod_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          76,
-          false,
-          "decl_doc"
-        ],
-        [
-          80,
-          false,
-          "decl_doc"
-        ],
-        [
-          82,
-          false,
-          "mod_doc"
-        ],
-        [
-          89,
-          false,
-          "decl_doc"
-        ],
-        [
-          172,
-          false,
-          "decl_doc"
-        ],
-        [
-          209,
-          false,
-          "decl_doc"
-        ],
-        [
-          215,
-          false,
-          "decl_doc"
-        ],
-        [
-          217,
-          false,
-          "decl_doc"
-        ],
-        [
-          220,
-          false,
-          "decl_doc"
-        ],
-        [
-          226,
-          false,
-          "mod_doc"
-        ],
-        [
-          226,
-          false,
-          "decl_doc"
-        ],
-        [
-          228,
-          false,
-          "decl_doc"
-        ],
-        [
-          230,
-          false,
-          "decl_doc"
-        ],
-        [
-          232,
-          false,
-          "decl_doc"
-        ],
-        [
-          234,
-          false,
-          "decl_doc"
-        ],
-        [
-          238,
-          false,
-          "decl_doc"
-        ],
-        [
-          240,
-          false,
-          "mod_doc"
-        ],
-        [
-          240,
-          false,
-          "decl_doc"
-        ],
-        [
-          249,
-          false,
-          "decl_doc"
-        ],
-        [
-          260,
-          false,
-          "decl_doc"
-        ],
-        [
-          287,
-          false,
-          "decl_doc"
-        ],
-        [
-          333,
-          false,
-          "decl_doc"
-        ],
-        [
-          348,
-          false,
-          "mod_doc"
-        ],
-        [
-          418,
-          false,
-          "mod_doc"
-        ],
-        [
-          439,
-          false,
-          "decl_doc"
-        ],
-        [
-          474,
-          false,
-          "decl_doc"
-        ],
-        [
-          535,
-          false,
-          "mod_doc"
-        ],
-        [
-          626,
-          false,
-          "decl_doc"
-        ],
-        [
-          751,
-          false,
-          "mod_doc"
-        ],
-        [
-          778,
-          false,
-          "mod_doc"
-        ],
-        [
-          782,
-          false,
-          "decl_doc"
-        ],
-        [
-          787,
-          false,
-          "decl_doc"
-        ],
-        [
-          898,
-          false,
-          "decl_doc"
-        ],
-        [
-          902,
-          false,
-          "decl_doc"
-        ],
-        [
-          906,
-          false,
-          "decl_doc"
-        ],
-        [
-          913,
-          false,
-          "decl_doc"
-        ],
-        [
-          918,
-          false,
-          "decl_doc"
-        ],
-        [
-          921,
-          false,
-          "decl_doc"
-        ],
-        [
-          926,
-          false,
-          "decl_doc"
-        ],
-        [
-          932,
-          false,
-          "decl_doc"
-        ],
-        [
-          936,
-          false,
-          "decl_doc"
-        ],
-        [
-          940,
-          false,
-          "decl_doc"
-        ],
-        [
-          946,
-          false,
-          "decl_doc"
-        ],
-        [
-          952,
-          false,
-          "decl_doc"
-        ],
-        [
-          958,
-          false,
-          "decl_doc"
-        ],
-        [
-          967,
-          false,
-          "decl_doc"
-        ],
-        [
-          971,
-          false,
-          "decl_doc"
-        ],
-        [
-          974,
-          false,
-          "decl_doc"
-        ],
-        [
-          976,
-          false,
-          "mod_doc"
-        ],
-        [
-          1036,
-          false,
-          "decl_doc"
-        ],
-        [
-          1049,
-          false,
-          "decl_doc"
-        ],
-        [
-          1060,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CayleyGraphsSecondEigenvalue/CauchyFrobenius.lean": {
-      "code_sha256": "4fc62f94c19bb3ac2ab65c8e375820490647db89036d4ada0519db0a4cbe1140",
-      "code_lines": 682,
-      "doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          118,
-          false,
-          "decl_doc"
-        ],
-        [
-          130,
-          false,
-          "decl_doc"
-        ],
-        [
-          143,
-          false,
-          "decl_doc"
-        ],
-        [
-          170,
-          false,
-          "decl_doc"
-        ],
-        [
-          190,
-          false,
-          "decl_doc"
-        ],
-        [
-          215,
-          false,
-          "decl_doc"
-        ],
-        [
-          225,
-          false,
-          "decl_doc"
-        ],
-        [
-          227,
-          false,
-          "decl_doc"
-        ],
-        [
-          239,
-          false,
-          "decl_doc"
-        ],
-        [
-          271,
-          false,
-          "decl_doc"
-        ],
-        [
-          282,
-          false,
-          "decl_doc"
-        ],
-        [
-          290,
-          false,
-          "decl_doc"
-        ],
-        [
-          341,
-          false,
-          "decl_doc"
-        ],
-        [
-          375,
-          false,
-          "decl_doc"
-        ],
-        [
-          487,
-          false,
-          "decl_doc"
-        ],
-        [
-          526,
-          false,
-          "decl_doc"
-        ],
-        [
-          553,
-          false,
-          "decl_doc"
-        ],
-        [
-          558,
-          false,
-          "decl_doc"
-        ],
-        [
-          623,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CayleyGraphsSecondEigenvalue/CayleySpectrum.lean": {
-      "code_sha256": "3c00204d34e3304ef5b4b2d64c2f63992ae25401292abeb00fb6ccc322e9b5f1",
-      "code_lines": 1049,
-      "doc_slots": [
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          59,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
-          false,
-          "decl_doc"
-        ],
-        [
-          83,
-          false,
-          "decl_doc"
-        ],
-        [
-          86,
-          false,
-          "decl_doc"
-        ],
-        [
-          108,
-          false,
-          "decl_doc"
-        ],
-        [
-          149,
-          false,
-          "decl_doc"
-        ],
-        [
-          154,
-          false,
-          "decl_doc"
-        ],
-        [
-          168,
-          false,
-          "decl_doc"
-        ],
-        [
-          170,
-          false,
-          "decl_doc"
-        ],
-        [
-          186,
-          false,
-          "decl_doc"
-        ],
-        [
-          189,
-          false,
-          "decl_doc"
-        ],
-        [
-          192,
-          false,
-          "decl_doc"
-        ],
-        [
-          201,
-          false,
-          "decl_doc"
-        ],
-        [
-          258,
-          false,
-          "decl_doc"
-        ],
-        [
-          283,
-          false,
-          "decl_doc"
-        ],
-        [
-          300,
-          false,
-          "decl_doc"
-        ],
-        [
-          323,
-          false,
-          "decl_doc"
-        ],
-        [
-          543,
-          false,
-          "decl_doc"
-        ],
-        [
-          545,
-          false,
-          "decl_doc"
-        ],
-        [
-          549,
-          false,
-          "decl_doc"
-        ],
-        [
-          561,
-          false,
-          "decl_doc"
-        ],
-        [
-          606,
-          false,
-          "decl_doc"
-        ],
-        [
-          667,
-          false,
-          "decl_doc"
-        ],
-        [
-          669,
-          false,
-          "decl_doc"
-        ],
-        [
-          691,
-          false,
-          "decl_doc"
-        ],
-        [
-          778,
-          false,
-          "decl_doc"
-        ],
-        [
-          809,
-          false,
-          "decl_doc"
-        ],
-        [
-          919,
-          false,
-          "decl_doc"
-        ],
-        [
-          982,
-          false,
-          "decl_doc"
-        ],
-        [
-          1043,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CayleyGraphsSecondEigenvalue/MaxLeanProp9.lean": {
-      "code_sha256": "1856704e4c2ff49d1ad6a523e19d80c750388060565fa30f82c64461ca242cd6",
-      "code_lines": 676,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
-          false,
-          "decl_doc"
-        ],
-        [
-          77,
-          false,
-          "decl_doc"
-        ],
-        [
-          95,
-          false,
-          "decl_doc"
-        ],
-        [
-          105,
-          false,
-          "decl_doc"
-        ],
-        [
-          127,
-          false,
-          "decl_doc"
-        ],
-        [
-          135,
-          false,
-          "decl_doc"
-        ],
-        [
-          218,
-          false,
-          "decl_doc"
-        ],
-        [
-          380,
-          false,
-          "decl_doc"
-        ],
-        [
-          424,
-          false,
-          "decl_doc"
-        ],
-        [
-          516,
-          false,
-          "decl_doc"
-        ],
-        [
-          572,
-          false,
-          "decl_doc"
-        ],
-        [
-          636,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CayleyGraphsSecondEigenvalue/PaperMaxLean.lean": {
-      "code_sha256": "de27231154d0c0667f65f7f11216f488143586adf7a61fab5fc989fd546cb812",
-      "code_lines": 60,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CayleyGraphsSecondEigenvalue/Sanity.lean": {
-      "code_sha256": "2413341dc6d2108a1b70a95b72aae80825a7c823f6d537ea8a92014f62423a1c",
-      "code_lines": 288,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          19,
-          false,
-          "mod_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "mod_doc"
-        ],
-        [
-          131,
-          false,
-          "mod_doc"
-        ],
-        [
-          131,
-          false,
-          "decl_doc"
-        ],
-        [
-          133,
-          false,
-          "decl_doc"
-        ],
-        [
-          135,
-          false,
-          "decl_doc"
-        ],
-        [
-          137,
-          false,
-          "decl_doc"
-        ],
-        [
-          139,
-          false,
-          "decl_doc"
-        ],
-        [
-          141,
-          false,
-          "decl_doc"
-        ],
-        [
-          143,
-          false,
-          "decl_doc"
-        ],
-        [
-          145,
-          false,
-          "decl_doc"
-        ],
-        [
-          147,
-          false,
-          "decl_doc"
-        ],
-        [
-          149,
-          false,
-          "decl_doc"
-        ],
-        [
-          151,
-          false,
-          "decl_doc"
-        ],
-        [
-          153,
-          false,
-          "decl_doc"
-        ],
-        [
-          155,
-          false,
-          "decl_doc"
-        ],
-        [
-          157,
-          false,
-          "decl_doc"
-        ],
-        [
-          159,
-          false,
-          "decl_doc"
-        ],
-        [
-          161,
-          false,
-          "decl_doc"
-        ],
-        [
-          163,
-          false,
-          "decl_doc"
-        ],
-        [
-          165,
-          false,
-          "decl_doc"
-        ],
-        [
-          167,
-          false,
-          "decl_doc"
-        ],
-        [
-          169,
-          false,
-          "decl_doc"
-        ],
-        [
-          173,
-          false,
-          "decl_doc"
-        ],
-        [
-          175,
-          false,
-          "decl_doc"
-        ],
-        [
-          177,
-          false,
-          "decl_doc"
-        ],
-        [
-          183,
-          false,
-          "decl_doc"
-        ],
-        [
-          190,
-          false,
-          "decl_doc"
-        ],
-        [
-          192,
-          false,
-          "decl_doc"
-        ],
-        [
-          197,
-          false,
-          "decl_doc"
-        ],
-        [
-          199,
-          false,
-          "decl_doc"
-        ],
-        [
-          203,
-          false,
-          "decl_doc"
-        ],
-        [
-          205,
-          false,
-          "decl_doc"
-        ],
-        [
-          211,
-          false,
-          "decl_doc"
-        ],
-        [
-          221,
-          false,
-          "mod_doc"
-        ],
-        [
-          230,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CayleyGraphsSecondEigenvalue/Spectrum.lean": {
-      "code_sha256": "7bd0727d0db7b4368cd07060ce0b4dab71827e1e2b3ecba765a0fe9a3ccc1078",
-      "code_lines": 757,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          37,
-          false,
-          "decl_doc"
-        ],
-        [
-          39,
-          false,
-          "mod_doc"
-        ],
-        [
-          437,
-          false,
-          "mod_doc"
-        ],
-        [
-          564,
-          false,
-          "decl_doc"
-        ],
-        [
-          591,
-          false,
-          "decl_doc"
-        ],
-        [
-          594,
-          false,
-          "mod_doc"
-        ],
-        [
-          594,
-          false,
-          "decl_doc"
-        ],
-        [
-          599,
-          false,
-          "decl_doc"
-        ],
-        [
-          601,
-          false,
-          "decl_doc"
-        ],
-        [
-          605,
-          false,
-          "decl_doc"
-        ],
-        [
-          609,
-          false,
-          "decl_doc"
-        ],
-        [
-          614,
-          false,
-          "decl_doc"
-        ],
-        [
-          618,
-          false,
-          "mod_doc"
-        ],
-        [
-          618,
-          false,
-          "decl_doc"
-        ],
-        [
-          623,
-          false,
-          "decl_doc"
-        ],
-        [
-          637,
-          false,
-          "decl_doc"
-        ],
-        [
-          650,
-          false,
-          "decl_doc"
-        ],
-        [
-          675,
-          false,
-          "decl_doc"
-        ],
-        [
-          683,
-          false,
-          "decl_doc"
-        ],
-        [
-          719,
-          false,
-          "decl_doc"
-        ],
-        [
-          727,
-          false,
-          "decl_doc"
-        ],
-        [
-          745,
-          false,
-          "mod_doc"
-        ],
-        [
-          745,
-          false,
-          "decl_doc"
-        ],
-        [
-          748,
-          false,
-          "decl_doc"
-        ],
-        [
-          750,
-          false,
-          "decl_doc"
-        ],
-        [
-          754,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CayleyGraphsSecondEigenvalue/Supplement.lean": {
-      "code_sha256": "986d6e35123f8f35294eb49e590341384665e3892a90a24a581efe6ca6ead71a",
-      "code_lines": 254,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          39,
-          false,
-          "decl_doc"
-        ],
-        [
-          54,
-          false,
-          "decl_doc"
-        ],
-        [
-          73,
-          false,
-          "mod_doc"
-        ],
-        [
-          73,
-          false,
-          "decl_doc"
-        ],
-        [
-          87,
-          false,
-          "mod_doc"
-        ],
-        [
-          87,
-          false,
-          "decl_doc"
-        ],
-        [
-          108,
-          false,
-          "mod_doc"
-        ],
-        [
-          108,
-          false,
-          "decl_doc"
-        ],
-        [
-          128,
-          false,
-          "mod_doc"
-        ],
-        [
-          128,
-          false,
-          "decl_doc"
-        ],
-        [
-          181,
-          false,
-          "decl_doc"
-        ],
-        [
-          187,
-          false,
-          "mod_doc"
-        ],
-        [
-          187,
-          false,
-          "decl_doc"
-        ],
-        [
-          192,
-          false,
-          "decl_doc"
-        ],
-        [
-          201,
-          false,
-          "decl_doc"
-        ],
-        [
-          226,
-          false,
-          "mod_doc"
-        ],
-        [
-          226,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CayleyGraphsSecondEigenvalue/SymmetricGroupCharacters.lean": {
-      "code_sha256": "7bb4dab16fb2592a7511b6eec03ba8278d5e910ecd0b1d0d530d67d033dfe310",
-      "code_lines": 2021,
-      "doc_slots": [
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          14,
-          false,
-          "mod_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          49,
-          false,
-          "decl_doc"
-        ],
-        [
-          74,
-          false,
-          "mod_doc"
-        ],
-        [
-          75,
-          false,
-          "decl_doc"
-        ],
-        [
-          78,
-          false,
-          "decl_doc"
-        ],
-        [
-          84,
-          false,
-          "decl_doc"
-        ],
-        [
-          88,
-          false,
-          "decl_doc"
-        ],
-        [
-          96,
-          false,
-          "decl_doc"
-        ],
-        [
-          125,
-          false,
-          "decl_doc"
-        ],
-        [
-          276,
-          false,
-          "decl_doc"
-        ],
-        [
-          386,
-          false,
-          "mod_doc"
-        ],
-        [
-          387,
-          false,
-          "decl_doc"
-        ],
-        [
-          462,
-          false,
-          "decl_doc"
-        ],
-        [
-          518,
-          false,
-          "decl_doc"
-        ],
-        [
-          563,
-          false,
-          "mod_doc"
-        ],
-        [
-          564,
-          false,
-          "decl_doc"
-        ],
-        [
-          566,
-          false,
-          "decl_doc"
-        ],
-        [
-          570,
-          false,
-          "decl_doc"
-        ],
-        [
-          595,
-          false,
-          "decl_doc"
-        ],
-        [
-          612,
-          false,
-          "decl_doc"
-        ],
-        [
-          654,
-          false,
-          "decl_doc"
-        ],
-        [
-          761,
-          false,
-          "mod_doc"
-        ],
-        [
-          762,
-          false,
-          "decl_doc"
-        ],
-        [
-          764,
-          false,
-          "decl_doc"
-        ],
-        [
-          841,
-          false,
-          "decl_doc"
-        ],
-        [
-          931,
-          false,
-          "decl_doc"
-        ],
-        [
-          985,
-          false,
-          "decl_doc"
-        ],
-        [
-          1105,
-          false,
-          "decl_doc"
-        ],
-        [
-          1135,
-          false,
-          "decl_doc"
-        ],
-        [
-          1193,
-          false,
-          "mod_doc"
-        ],
-        [
-          1193,
-          false,
-          "decl_doc"
-        ],
-        [
-          1213,
-          false,
-          "decl_doc"
-        ],
-        [
-          1229,
-          false,
-          "decl_doc"
-        ],
-        [
-          1235,
-          false,
-          "decl_doc"
-        ],
-        [
-          1302,
-          false,
-          "decl_doc"
-        ],
-        [
-          1444,
-          false,
-          "decl_doc"
-        ],
-        [
-          1481,
-          false,
-          "decl_doc"
-        ],
-        [
-          1496,
-          false,
-          "decl_doc"
-        ],
-        [
-          1558,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CayleyGraphsSecondEigenvalue/Verify.lean": {
-      "code_sha256": "f7a1b7794c865c6e7903cb65a492b1ac8e33a062584e1a3ae8cdbb23443662ef",
-      "code_lines": 230,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CayleyGraphsSecondEigenvalue/VerifyDraft4.lean": {
-      "code_sha256": "f7a1b7794c865c6e7903cb65a492b1ac8e33a062584e1a3ae8cdbb23443662ef",
-      "code_lines": 230,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CayleyGraphsSecondEigenvalue/VerifyMaxLean.lean": {
-      "code_sha256": "f1ace93594b17c6ed8d6053438e42f82e0d8d22c1d6416233616a9afdd7b5fc0",
-      "code_lines": 46,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "05c35022c12decd0be7adfe77308be4c13598033c551a7e62c9724225db7ea38",
-    "lakefile.toml": "f1efa2eb71b05d2f9bff2ea86f56d9df6b3bd581fa0b9d797d9ca85dc21b0e8c"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "CayleyGraphsSecondEigenvalue.admissible41_7",
-      "CayleyGraphsSecondEigenvalue.admissible61_7",
-      "CayleyGraphsSecondEigenvalue.admissible61_7_two",
-      "CayleyGraphsSecondEigenvalue.admissible61_7_five",
-      "CayleyGraphsSecondEigenvalue.admissible61_23",
-      "CayleyGraphsSecondEigenvalue.admissible61_23_base",
-      "CayleyGraphsSecondEigenvalue.eig_7_sgn",
-      "CayleyGraphsSecondEigenvalue.eig_7_H",
-      "CayleyGraphsSecondEigenvalue.eig_7_Hc",
-      "CayleyGraphsSecondEigenvalue.eig_7_Tc",
-      "CayleyGraphsSecondEigenvalue.eig_23_sgn",
-      "CayleyGraphsSecondEigenvalue.eig_23_H",
-      "CayleyGraphsSecondEigenvalue.eig_23_Hc",
-      "CayleyGraphsSecondEigenvalue.eig_23_Tc",
-      "CayleyGraphsSecondEigenvalue.max61_7_eq",
-      "CayleyGraphsSecondEigenvalue.tie_23",
-      "CayleyGraphsSecondEigenvalue.strict_7",
-      "CayleyGraphsSecondEigenvalue.conjecture_4_1_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.conjecture_4_1_identity_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.F41_boundary_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.F41_pos_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.conjecture_4_1_singleton_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.conjecture_6_1_integrality_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.conjecture_6_1_differences_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.conjecture_6_1_weighted_average_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.conjecture_6_1_weak_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.conjecture_6_1_tie_iff_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.conjecture_6_1_tie_four_way_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.conjecture_6_1_even_gap_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.conjecture_6_1_classify_even_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.conjecture_6_1_classify_lt_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.conjecture_6_1_classify_gt_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.conjecture_6_1_classify_eq_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.conjecture_6_1_strict_le_21_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.conjecture_6_1_unique_23_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.conjecture_6_1_family_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.familyN_strictMono_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.cycleClassCard_ground",
-      "CayleyGraphsSecondEigenvalue.cycleClassCard_mutant",
-      "CayleyGraphsSecondEigenvalue.cycleClassCard_ground_full",
-      "CayleyGraphsSecondEigenvalue.chiSgn_ground",
-      "CayleyGraphsSecondEigenvalue.chiSgn_mutant",
-      "CayleyGraphsSecondEigenvalue.chiB_ground",
-      "CayleyGraphsSecondEigenvalue.chiB_mutant",
-      "CayleyGraphsSecondEigenvalue.chiT_ground",
-      "CayleyGraphsSecondEigenvalue.chiT_mutant",
-      "CayleyGraphsSecondEigenvalue.chiTc_ground",
-      "CayleyGraphsSecondEigenvalue.chiTc_mutant",
-      "CayleyGraphsSecondEigenvalue.chiH_ground",
-      "CayleyGraphsSecondEigenvalue.chiH_mutant",
-      "CayleyGraphsSecondEigenvalue.chiHc_ground",
-      "CayleyGraphsSecondEigenvalue.chiHc_mutant",
-      "CayleyGraphsSecondEigenvalue.chiA_ground",
-      "CayleyGraphsSecondEigenvalue.chiA_ground_transposition",
-      "CayleyGraphsSecondEigenvalue.chiA_mutant",
-      "CayleyGraphsSecondEigenvalue.cayleyEig_ground",
-      "CayleyGraphsSecondEigenvalue.cayleyEig_mutant",
-      "CayleyGraphsSecondEigenvalue.Admissible41_ground",
-      "CayleyGraphsSecondEigenvalue.Admissible41_mutant",
-      "CayleyGraphsSecondEigenvalue.Admissible41_mutant_missing",
-      "CayleyGraphsSecondEigenvalue.Admissible41_mutant_even",
-      "CayleyGraphsSecondEigenvalue.tau41_ground",
-      "CayleyGraphsSecondEigenvalue.tau41_mutant",
-      "CayleyGraphsSecondEigenvalue.F41_ground",
-      "CayleyGraphsSecondEigenvalue.F41_ground_boundary",
-      "CayleyGraphsSecondEigenvalue.F41_mutant",
-      "CayleyGraphsSecondEigenvalue.Admissible61_ground",
-      "CayleyGraphsSecondEigenvalue.Admissible61_mutant",
-      "CayleyGraphsSecondEigenvalue.Admissible61_mutant_one",
-      "CayleyGraphsSecondEigenvalue.max61_ground",
-      "CayleyGraphsSecondEigenvalue.max61_mutant",
-      "CayleyGraphsSecondEigenvalue.tieTerm_ground",
-      "CayleyGraphsSecondEigenvalue.tieTerm_mutant",
-      "CayleyGraphsSecondEigenvalue.tieSum_ground",
-      "CayleyGraphsSecondEigenvalue.tieSum_mutant",
-      "CayleyGraphsSecondEigenvalue.V61_ground",
-      "CayleyGraphsSecondEigenvalue.V61_mutant",
-      "CayleyGraphsSecondEigenvalue.P61_ground",
-      "CayleyGraphsSecondEigenvalue.P61_mutant",
-      "CayleyGraphsSecondEigenvalue.familyN_ground",
-      "CayleyGraphsSecondEigenvalue.familyN_mutant",
-      "CayleyGraphsSecondEigenvalue.conjecture_6_1_family_full_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.table1_window_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.paper_proposition_9_nonvacuous",
-      "CayleyGraphsSecondEigenvalue.partsAux_ground",
-      "CayleyGraphsSecondEigenvalue.partsAux_mutant",
-      "CayleyGraphsSecondEigenvalue.parts_ground",
-      "CayleyGraphsSecondEigenvalue.parts_mutant",
-      "CayleyGraphsSecondEigenvalue.conjP_ground",
-      "CayleyGraphsSecondEigenvalue.conjP_mutant",
-      "CayleyGraphsSecondEigenvalue.hookProd_ground",
-      "CayleyGraphsSecondEigenvalue.hookProd_mutant",
-      "CayleyGraphsSecondEigenvalue.dim_ground",
-      "CayleyGraphsSecondEigenvalue.dim_mutant",
-      "CayleyGraphsSecondEigenvalue.beta_ground",
-      "CayleyGraphsSecondEigenvalue.beta_mutant",
-      "CayleyGraphsSecondEigenvalue.unbeta_ground",
-      "CayleyGraphsSecondEigenvalue.unbeta_mutant",
-      "CayleyGraphsSecondEigenvalue.insertDesc_ground",
-      "CayleyGraphsSecondEigenvalue.insertDesc_mutant",
-      "CayleyGraphsSecondEigenvalue.mnCycle_ground",
-      "CayleyGraphsSecondEigenvalue.mnCycle_mutant",
-      "CayleyGraphsSecondEigenvalue.mnChi_ground",
-      "CayleyGraphsSecondEigenvalue.mnChi_mutant",
-      "CayleyGraphsSecondEigenvalue.tied23_ground",
-      "CayleyGraphsSecondEigenvalue.tied23_mutant",
-      "CayleyGraphsSecondEigenvalue.isPartition_ground",
-      "CayleyGraphsSecondEigenvalue.isPartition_mutant",
-      "CayleyGraphsSecondEigenvalue.cycleUnionFinset_ground",
-      "CayleyGraphsSecondEigenvalue.cycleUnionFinset_mutant",
-      "CayleyGraphsSecondEigenvalue.cayleyCycleGraph_ground",
-      "CayleyGraphsSecondEigenvalue.cayleyCycleGraph_mutant",
-      "CayleyGraphsSecondEigenvalue.cayley23Graph_ground",
-      "CayleyGraphsSecondEigenvalue.cayley23Graph_mutant"
-    ],
-    "nonvacuous_witnesses": 23,
-    "positive_tests": 55,
-    "negative_tests": 36,
-    "errors": []
-  },
-  "declarations_verified": 228,
-  "axioms_stdout_sha256": "50d245c47790555818f362af746b007b7492a820f154aec4692008d284edcc8f",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -2600,9 +883,33 @@
       "CayleyGraphsSecondEigenvalue.MaxLeanProp9.proposition_9_real": "∀ [inst : DecidableRel CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph.Adj],   And (CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph.IsRegularOfDegree 2355785416891146240000)     (And       (∀ (μ : Real),         Module.End.HasEigenvalue             (EquivLike.toFunLike.coe Matrix.toLin'               (SimpleGraph.adjMatrix Real CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))             μ →           Real.instLE.le μ 2355785416891146240000)       (And         (Module.End.HasEigenvalue           (EquivLike.toFunLike.coe Matrix.toLin'             (SimpleGraph.adjMatrix Real CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))           2355785416891146240000)         (And           (Eq             (Module.finrank Real               (Subtype fun x =>                 SetLike.instMembership.mem                   (Module.End.eigenspace                     (EquivLike.toFunLike.coe Matrix.toLin'                       (SimpleGraph.adjMatrix Real CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))                     2355785416891146240000)                   x))             1)           (And             (∀ (μ : Real),               Module.End.HasEigenvalue                   (EquivLike.toFunLike.coe Matrix.toLin'                     (SimpleGraph.adjMatrix Real CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))                   μ →                 Real.instLT.lt μ 2355785416891146240000 → Real.instLE.le μ (instHMul.hMul 875 (Nat.factorial 18).cast))             (And               (Module.End.HasEigenvalue                 (EquivLike.toFunLike.coe Matrix.toLin'                   (SimpleGraph.adjMatrix Real CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))                 (instHMul.hMul 875 (Nat.factorial 18).cast))               (And                 (Eq                   (Module.finrank Real                     (Subtype fun x =>                       SetLike.instMembership.mem                         (Module.End.eigenspace                           (EquivLike.toFunLike.coe Matrix.toLin'                             (SimpleGraph.adjMatrix Real CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))                           (instHMul.hMul 875 (Nat.factorial 18).cast))                         x))                   159623)                 (And                   (∀ (μ : Real),                     Module.End.HasEigenvalue                         (EquivLike.toFunLike.coe Matrix.toLin'                           (SimpleGraph.adjMatrix Real CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))                         μ →                       Real.instLT.lt μ (instHMul.hMul 875 (Nat.factorial 18).cast) →                         Real.instLE.le μ 384142422343680000)                   (And                     (Module.End.HasEigenvalue                       (EquivLike.toFunLike.coe Matrix.toLin'                         (SimpleGraph.adjMatrix Real CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))                       384142422343680000)                     (And                       (Eq                         (Module.finrank Real                           (Subtype fun x =>                             SetLike.instMembership.mem                               (Module.End.eigenspace                                 (EquivLike.toFunLike.coe Matrix.toLin'                                   (SimpleGraph.adjMatrix Real CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))                                 384142422343680000)                               x))                         (instHPow.hPow                           (CayleyGraphsSecondEigenvalue.Spectrum.dim                             (List.cons 20 (List.cons 2 (List.cons 1 List.nil))))                           2))                       (Eq (instHDiv.hDiv (instHMul.hMul 875 (Nat.factorial 18).cast) 384142422343680000)                         (175 / 12)))))))))))",
       "CayleyGraphsSecondEigenvalue.MaxLeanProp9.proposition_9_rat": "∀ [inst : DecidableRel CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph.Adj],   And     (∀ (μ : Rat),       Module.End.HasEigenvalue           (EquivLike.toFunLike.coe Matrix.toLin'             (SimpleGraph.adjMatrix Rat CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))           μ →         Rat.instLE.le μ 2355785416891146240000)     (And       (Module.End.HasEigenvalue         (EquivLike.toFunLike.coe Matrix.toLin'           (SimpleGraph.adjMatrix Rat CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))         2355785416891146240000)       (And         (Eq           (Module.finrank Rat             (Subtype fun x =>               SetLike.instMembership.mem                 (Module.End.eigenspace                   (EquivLike.toFunLike.coe Matrix.toLin'                     (SimpleGraph.adjMatrix Rat CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))                   2355785416891146240000)                 x))           1)         (And           (∀ (μ : Rat),             Module.End.HasEigenvalue                 (EquivLike.toFunLike.coe Matrix.toLin'                   (SimpleGraph.adjMatrix Rat CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))                 μ →               Rat.instLT.lt μ 2355785416891146240000 → Rat.instLE.le μ (instHMul.hMul 875 (Nat.factorial 18).cast))           (And             (Module.End.HasEigenvalue               (EquivLike.toFunLike.coe Matrix.toLin'                 (SimpleGraph.adjMatrix Rat CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))               (instHMul.hMul 875 (Nat.factorial 18).cast))             (And               (Eq                 (Module.finrank Rat                   (Subtype fun x =>                     SetLike.instMembership.mem                       (Module.End.eigenspace                         (EquivLike.toFunLike.coe Matrix.toLin'                           (SimpleGraph.adjMatrix Rat CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))                         (instHMul.hMul 875 (Nat.factorial 18).cast))                       x))                 159623)               (And                 (∀ (μ : Rat),                   Module.End.HasEigenvalue                       (EquivLike.toFunLike.coe Matrix.toLin'                         (SimpleGraph.adjMatrix Rat CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))                       μ →                     Rat.instLT.lt μ (instHMul.hMul 875 (Nat.factorial 18).cast) → Rat.instLE.le μ 384142422343680000)                 (And                   (Module.End.HasEigenvalue                     (EquivLike.toFunLike.coe Matrix.toLin'                       (SimpleGraph.adjMatrix Rat CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))                     384142422343680000)                   (Eq                     (Module.finrank Rat                       (Subtype fun x =>                         SetLike.instMembership.mem                           (Module.End.eigenspace                             (EquivLike.toFunLike.coe Matrix.toLin'                               (SimpleGraph.adjMatrix Rat CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))                             384142422343680000)                           x))                     (instHPow.hPow                       (CayleyGraphsSecondEigenvalue.Spectrum.dim (List.cons 20 (List.cons 2 (List.cons 1 List.nil))))                       2)))))))))",
       "CayleyGraphsSecondEigenvalue.MaxLeanProp9.exists_unique_irrep_of_partition": "∀ {n : Nat} (B : CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks Complex (Equiv.Perm (Fin n)))   {l : List Nat},   CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.IsPartition n l →     ExistsUnique fun i =>       And         (∀ (g : Equiv.Perm (Fin n)),           Eq ((B.rep i).character g)             (CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.frobChar n n                 (CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.betaVec n l) g).cast)         (And (Eq (B.d i) (CayleyGraphsSecondEigenvalue.Spectrum.dim l))           (∀ (k : Nat),             instLENat.le 2 k →               instLENat.le k n →                 ∀ (g : Equiv.Perm (Fin n)),                   Eq g.cycleType (Multiset.instSingleton.singleton k) →                     Eq (instHMul.hMul (Complex.instInv.inv (B.d i).cast) ((B.rep i).character g))                       (CayleyGraphsSecondEigenvalue.Spectrum.mnChi l n k).cast))",
+      "CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph_hasEigenvalue_of_partition": "∀ {n : Nat} {l : List Nat},   CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.IsPartition n l →     ∀ {I : Finset Nat},       Finset.instPartialOrder.le I (Finset.Icc 2 n) →         ∀ [inst : DecidableRel (CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph n I).Adj],           And             (Module.End.HasEigenvalue               (EquivLike.toFunLike.coe Matrix.toLin'                 (SimpleGraph.adjMatrix Complex (CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph n I)))               (CayleyGraphsSecondEigenvalue.cayleyEig (CayleyGraphsSecondEigenvalue.Spectrum.mnChi l) n I).cast)             (And               (Module.End.HasEigenvalue                 (EquivLike.toFunLike.coe Matrix.toLin'                   (SimpleGraph.adjMatrix Real (CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph n I)))                 (CayleyGraphsSecondEigenvalue.cayleyEig (CayleyGraphsSecondEigenvalue.Spectrum.mnChi l) n I).cast)               (And                 (Module.End.HasEigenvalue                   (EquivLike.toFunLike.coe Matrix.toLin'                     (SimpleGraph.adjMatrix Rat (CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph n I)))                   (CayleyGraphsSecondEigenvalue.cayleyEig (CayleyGraphsSecondEigenvalue.Spectrum.mnChi l) n I))                 (instLENat.le (instHPow.hPow (CayleyGraphsSecondEigenvalue.Spectrum.dim l) 2)                   (Module.finrank Real                     (Subtype fun x =>                       SetLike.instMembership.mem                         (Module.End.eigenspace                           (EquivLike.toFunLike.coe Matrix.toLin'                             (SimpleGraph.adjMatrix Real                               (CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph n I)))                           (CayleyGraphsSecondEigenvalue.cayleyEig (CayleyGraphsSecondEigenvalue.Spectrum.mnChi l) n                               I).cast)                         x)))))",
+      "CayleyGraphsSecondEigenvalue.MaxLeanProp9.table1_irreducible_characters": "∀ {n : Nat},   instLENat.le 5 n →     ∀ (B : CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks Complex (Equiv.Perm (Fin n))),       And         (Exists fun i =>           ∀ (k : Nat),             instLENat.le 2 k →               instLENat.le k n →                 ∀ (g : Equiv.Perm (Fin n)),                   Eq g.cycleType (Multiset.instSingleton.singleton k) →                     Eq (instHMul.hMul (Complex.instInv.inv (B.d i).cast) ((B.rep i).character g))                       (CayleyGraphsSecondEigenvalue.chiB n k).cast)         (And           (Exists fun i =>             ∀ (k : Nat),               instLENat.le 2 k →                 instLENat.le k n →                   ∀ (g : Equiv.Perm (Fin n)),                     Eq g.cycleType (Multiset.instSingleton.singleton k) →                       Eq (instHMul.hMul (Complex.instInv.inv (B.d i).cast) ((B.rep i).character g))                         (CayleyGraphsSecondEigenvalue.chiA n k).cast)           (And             (Exists fun i =>               ∀ (k : Nat),                 instLENat.le 2 k →                   instLENat.le k n →                     ∀ (g : Equiv.Perm (Fin n)),                       Eq g.cycleType (Multiset.instSingleton.singleton k) →                         Eq (instHMul.hMul (Complex.instInv.inv (B.d i).cast) ((B.rep i).character g))                           (CayleyGraphsSecondEigenvalue.chiT n k).cast)             (And               (Exists fun i =>                 ∀ (k : Nat),                   instLENat.le 2 k →                     instLENat.le k n →                       ∀ (g : Equiv.Perm (Fin n)),                         Eq g.cycleType (Multiset.instSingleton.singleton k) →                           Eq (instHMul.hMul (Complex.instInv.inv (B.d i).cast) ((B.rep i).character g))                             (CayleyGraphsSecondEigenvalue.chiH n k).cast)               (And                 (Exists fun i =>                   ∀ (k : Nat),                     instLENat.le 2 k →                       instLENat.le k n →                         ∀ (g : Equiv.Perm (Fin n)),                           Eq g.cycleType (Multiset.instSingleton.singleton k) →                             Eq (instHMul.hMul (Complex.instInv.inv (B.d i).cast) ((B.rep i).character g))                               (CayleyGraphsSecondEigenvalue.chiSgn n k).cast)                 (And                   (Exists fun i =>                     ∀ (k : Nat),                       instLENat.le 2 k →                         instLENat.le k n →                           ∀ (g : Equiv.Perm (Fin n)),                             Eq g.cycleType (Multiset.instSingleton.singleton k) →                               Eq (instHMul.hMul (Complex.instInv.inv (B.d i).cast) ((B.rep i).character g))                                 (CayleyGraphsSecondEigenvalue.chiTc n k).cast)                   (Exists fun i =>                     ∀ (k : Nat),                       instLENat.le 2 k →                         instLENat.le k n →                           ∀ (g : Equiv.Perm (Fin n)),                             Eq g.cycleType (Multiset.instSingleton.singleton k) →                               Eq (instHMul.hMul (Complex.instInv.inv (B.d i).cast) ((B.rep i).character g))                                 (CayleyGraphsSecondEigenvalue.chiHc n k).cast))))))",
       "CayleyGraphsSecondEigenvalue.MaxLeanProp9.table1_irreducible_characters_window": "∀ {n : Nat},   instLENat.le 7 n →     instLENat.le n 25 →       Odd n →         ∀ (B : CayleyGraphsSecondEigenvalue.CayleySpectrum.GroupAlgebraBlocks Complex (Equiv.Perm (Fin n))),           And             (Exists fun i =>               ∀ (k : Nat),                 instLENat.le 2 k →                   instLENat.le k n →                     ∀ (g : Equiv.Perm (Fin n)),                       Eq g.cycleType (Multiset.instSingleton.singleton k) →                         Eq (instHMul.hMul (Complex.instInv.inv (B.d i).cast) ((B.rep i).character g))                           (CayleyGraphsSecondEigenvalue.chiB n k).cast)             (And               (Exists fun i =>                 ∀ (k : Nat),                   instLENat.le 2 k →                     instLENat.le k n →                       ∀ (g : Equiv.Perm (Fin n)),                         Eq g.cycleType (Multiset.instSingleton.singleton k) →                           Eq (instHMul.hMul (Complex.instInv.inv (B.d i).cast) ((B.rep i).character g))                             (CayleyGraphsSecondEigenvalue.chiA n k).cast)               (And                 (Exists fun i =>                   ∀ (k : Nat),                     instLENat.le 2 k →                       instLENat.le k n →                         ∀ (g : Equiv.Perm (Fin n)),                           Eq g.cycleType (Multiset.instSingleton.singleton k) →                             Eq (instHMul.hMul (Complex.instInv.inv (B.d i).cast) ((B.rep i).character g))                               (CayleyGraphsSecondEigenvalue.chiT n k).cast)                 (And                   (Exists fun i =>                     ∀ (k : Nat),                       instLENat.le 2 k →                         instLENat.le k n →                           ∀ (g : Equiv.Perm (Fin n)),                             Eq g.cycleType (Multiset.instSingleton.singleton k) →                               Eq (instHMul.hMul (Complex.instInv.inv (B.d i).cast) ((B.rep i).character g))                                 (CayleyGraphsSecondEigenvalue.chiH n k).cast)                   (And                     (Exists fun i =>                       ∀ (k : Nat),                         instLENat.le 2 k →                           instLENat.le k n →                             ∀ (g : Equiv.Perm (Fin n)),                               Eq g.cycleType (Multiset.instSingleton.singleton k) →                                 Eq (instHMul.hMul (Complex.instInv.inv (B.d i).cast) ((B.rep i).character g))                                   (CayleyGraphsSecondEigenvalue.chiSgn n k).cast)                     (And                       (Exists fun i =>                         ∀ (k : Nat),                           instLENat.le 2 k →                             instLENat.le k n →                               ∀ (g : Equiv.Perm (Fin n)),                                 Eq g.cycleType (Multiset.instSingleton.singleton k) →                                   Eq (instHMul.hMul (Complex.instInv.inv (B.d i).cast) ((B.rep i).character g))                                     (CayleyGraphsSecondEigenvalue.chiTc n k).cast)                       (Exists fun i =>                         ∀ (k : Nat),                           instLENat.le 2 k →                             instLENat.le k n →                               ∀ (g : Equiv.Perm (Fin n)),                                 Eq g.cycleType (Multiset.instSingleton.singleton k) →                                   Eq (instHMul.hMul (Complex.instInv.inv (B.d i).cast) ((B.rep i).character g))                                     (CayleyGraphsSecondEigenvalue.chiHc n k).cast))))))",
+      "CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph_table1_eigenvalues": "∀ (n : Nat),   instLENat.le 5 n →     ∀ (I : Finset Nat),       Finset.instPartialOrder.le I (Finset.Icc 2 n) →         ∀ [inst : DecidableRel (CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph n I).Adj],           And             ((CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph n I).IsRegularOfDegree               (CayleyGraphsSecondEigenvalue.MaxLeanProp9.cycleUnionFinset n I).card)             (And               (And                 (Eq (CayleyGraphsSecondEigenvalue.cayleyEig CayleyGraphsSecondEigenvalue.chiB n I)                   (CayleyGraphsSecondEigenvalue.cayleyEig                     (CayleyGraphsSecondEigenvalue.Spectrum.mnChi (List.cons (instHSub.hSub n 1) (List.cons 1 List.nil)))                     n I))                 (Module.End.HasEigenvalue                   (EquivLike.toFunLike.coe Matrix.toLin'                     (SimpleGraph.adjMatrix Real (CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph n I)))                   (CayleyGraphsSecondEigenvalue.cayleyEig CayleyGraphsSecondEigenvalue.chiB n I).cast))               (And                 (And                   (Eq (CayleyGraphsSecondEigenvalue.cayleyEig CayleyGraphsSecondEigenvalue.chiA n I)                     (CayleyGraphsSecondEigenvalue.cayleyEig                       (CayleyGraphsSecondEigenvalue.Spectrum.mnChi                         (List.cons (instHSub.hSub n 3) (List.cons 2 (List.cons 1 List.nil))))                       n I))                   (Module.End.HasEigenvalue                     (EquivLike.toFunLike.coe Matrix.toLin'                       (SimpleGraph.adjMatrix Real (CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph n I)))                     (CayleyGraphsSecondEigenvalue.cayleyEig CayleyGraphsSecondEigenvalue.chiA n I).cast))                 (And                   (And                     (Eq (CayleyGraphsSecondEigenvalue.cayleyEig CayleyGraphsSecondEigenvalue.chiT n I)                       (CayleyGraphsSecondEigenvalue.cayleyEig                         (CayleyGraphsSecondEigenvalue.Spectrum.mnChi                           (List.cons (instHSub.hSub n 2) (List.cons 2 List.nil)))                         n I))                     (Module.End.HasEigenvalue                       (EquivLike.toFunLike.coe Matrix.toLin'                         (SimpleGraph.adjMatrix Real (CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph n I)))                       (CayleyGraphsSecondEigenvalue.cayleyEig CayleyGraphsSecondEigenvalue.chiT n I).cast))                   (And                     (And                       (Eq (CayleyGraphsSecondEigenvalue.cayleyEig CayleyGraphsSecondEigenvalue.chiH n I)                         (CayleyGraphsSecondEigenvalue.cayleyEig                           (CayleyGraphsSecondEigenvalue.Spectrum.mnChi                             (List.cons (instHSub.hSub n 2) (List.cons 1 (List.cons 1 List.nil))))                           n I))                       (Module.End.HasEigenvalue                         (EquivLike.toFunLike.coe Matrix.toLin'                           (SimpleGraph.adjMatrix Real (CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph n I)))                         (CayleyGraphsSecondEigenvalue.cayleyEig CayleyGraphsSecondEigenvalue.chiH n I).cast))                     (And                       (And                         (Eq (CayleyGraphsSecondEigenvalue.cayleyEig CayleyGraphsSecondEigenvalue.chiSgn n I)                           (CayleyGraphsSecondEigenvalue.cayleyEig                             (CayleyGraphsSecondEigenvalue.Spectrum.mnChi (List.replicate n 1)) n I))                         (Module.End.HasEigenvalue                           (EquivLike.toFunLike.coe Matrix.toLin'                             (SimpleGraph.adjMatrix Real                               (CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph n I)))                           (CayleyGraphsSecondEigenvalue.cayleyEig CayleyGraphsSecondEigenvalue.chiSgn n I).cast))                       (And                         (And                           (Eq (CayleyGraphsSecondEigenvalue.cayleyEig CayleyGraphsSecondEigenvalue.chiTc n I)                             (CayleyGraphsSecondEigenvalue.cayleyEig                               (CayleyGraphsSecondEigenvalue.Spectrum.mnChi                                 (List.cons 2 (List.cons 2 (List.replicate (instHSub.hSub n 4) 1))))                               n I))                           (Module.End.HasEigenvalue                             (EquivLike.toFunLike.coe Matrix.toLin'                               (SimpleGraph.adjMatrix Real                                 (CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph n I)))                             (CayleyGraphsSecondEigenvalue.cayleyEig CayleyGraphsSecondEigenvalue.chiTc n I).cast))                         (And                           (Eq (CayleyGraphsSecondEigenvalue.cayleyEig CayleyGraphsSecondEigenvalue.chiHc n I)                             (CayleyGraphsSecondEigenvalue.cayleyEig                               (CayleyGraphsSecondEigenvalue.Spectrum.mnChi                                 (List.cons 3 (List.replicate (instHSub.hSub n 3) 1)))                               n I))                           (Module.End.HasEigenvalue                             (EquivLike.toFunLike.coe Matrix.toLin'                               (SimpleGraph.adjMatrix Real                                 (CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph n I)))                             (CayleyGraphsSecondEigenvalue.cayleyEig CayleyGraphsSecondEigenvalue.chiHc n I).cast))))))))",
+      "CayleyGraphsSecondEigenvalue.Table1Uniform.exists_perm_cycleType_singleton": "∀ {n k : Nat}, instLENat.le 2 k → instLENat.le k n → Exists fun g => Eq g.cycleType (Multiset.instSingleton.singleton k)",
+      "CayleyGraphsSecondEigenvalue.Table1Uniform.coeff_psum_one_pow": "∀ {m j : Nat} (γ : Fin m → Nat),   Eq     (Finsupp.instFunLike.coe (instHPow.hPow (MvPolynomial.psum (Fin m) Rat 1) j).coeff       (EquivLike.toFunLike.coe Finsupp.equivFunOnFinite.symm γ))     (ite (Eq (Finset.univ.sum fun i => γ i) j) (Nat.multinomial Finset.univ γ).cast 0)",
+      "CayleyGraphsSecondEigenvalue.Table1Uniform.permChar_one_eq_multinomial": "∀ {m n : Nat} (α : Fin m → Nat),   Eq (Finset.univ.sum fun i => α i) n →     Eq (CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.permChar (Fin m) n α 1).cast       (Nat.multinomial Finset.univ α).cast",
+      "CayleyGraphsSecondEigenvalue.Table1Uniform.permChar_cycle_eq_sum_multinomial": "∀ {m n k : Nat},   instLENat.le k n →     ∀ (α : Fin m → Nat),       Eq (Finset.univ.sum fun i => α i) n →         ∀ {g : Equiv.Perm (Fin n)},           Eq g.cycleType (Multiset.instSingleton.singleton k) →             Eq (CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.permChar (Fin m) n α g).cast               (Finset.univ.sum fun a =>                 ite (instLENat.le k (α a))                   (Nat.multinomial Finset.univ (Function.update α a (instHSub.hSub (α a) k))).cast 0)",
+      "CayleyGraphsSecondEigenvalue.Table1Uniform.mnChi_triv": "∀ {n k : Nat},   instLENat.le 2 k → instLENat.le k n → Eq (CayleyGraphsSecondEigenvalue.Spectrum.mnChi (List.cons n List.nil) n k) 1",
+      "CayleyGraphsSecondEigenvalue.Table1Uniform.mnChi_B": "∀ {n k : Nat},   instLENat.le 2 n →     instLENat.le 2 k →       instLENat.le k n →         Eq (CayleyGraphsSecondEigenvalue.chiB n k)           (CayleyGraphsSecondEigenvalue.Spectrum.mnChi (List.cons (instHSub.hSub n 1) (List.cons 1 List.nil)) n k)",
+      "CayleyGraphsSecondEigenvalue.Table1Uniform.mnChi_T": "∀ {n k : Nat},   instLENat.le 4 n →     instLENat.le 2 k →       instLENat.le k n →         Eq (CayleyGraphsSecondEigenvalue.chiT n k)           (CayleyGraphsSecondEigenvalue.Spectrum.mnChi (List.cons (instHSub.hSub n 2) (List.cons 2 List.nil)) n k)",
+      "CayleyGraphsSecondEigenvalue.Table1Uniform.mnChi_H": "∀ {n k : Nat},   instLENat.le 4 n →     instLENat.le 2 k →       instLENat.le k n →         Eq (CayleyGraphsSecondEigenvalue.chiH n k)           (CayleyGraphsSecondEigenvalue.Spectrum.mnChi             (List.cons (instHSub.hSub n 2) (List.cons 1 (List.cons 1 List.nil))) n k)",
+      "CayleyGraphsSecondEigenvalue.Table1Uniform.mnChi_A": "∀ {n k : Nat},   instLENat.le 5 n →     instLENat.le 2 k →       instLENat.le k n →         Eq (CayleyGraphsSecondEigenvalue.chiA n k)           (CayleyGraphsSecondEigenvalue.Spectrum.mnChi             (List.cons (instHSub.hSub n 3) (List.cons 2 (List.cons 1 List.nil))) n k)",
+      "CayleyGraphsSecondEigenvalue.Table1Uniform.conjP_isPartition": "∀ {n : Nat} {l : List Nat},   CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.IsPartition n l →     CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.IsPartition n (CayleyGraphsSecondEigenvalue.Spectrum.conjP l)",
+      "CayleyGraphsSecondEigenvalue.Table1Uniform.conjP_conjP": "∀ {n : Nat} {l : List Nat},   CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.IsPartition n l →     Eq (CayleyGraphsSecondEigenvalue.Spectrum.conjP (CayleyGraphsSecondEigenvalue.Spectrum.conjP l)) l",
+      "CayleyGraphsSecondEigenvalue.Table1Uniform.hookProd_conjP": "∀ {n : Nat} {l : List Nat},   CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.IsPartition n l →     Eq (CayleyGraphsSecondEigenvalue.Spectrum.hookProd (CayleyGraphsSecondEigenvalue.Spectrum.conjP l))       (CayleyGraphsSecondEigenvalue.Spectrum.hookProd l)",
+      "CayleyGraphsSecondEigenvalue.Table1Uniform.dim_conjP": "∀ {n : Nat} {l : List Nat},   CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.IsPartition n l →     Eq (CayleyGraphsSecondEigenvalue.Spectrum.dim (CayleyGraphsSecondEigenvalue.Spectrum.conjP l))       (CayleyGraphsSecondEigenvalue.Spectrum.dim l)",
+      "CayleyGraphsSecondEigenvalue.Table1Uniform.betaVec_conjP_reflected_complement": "∀ {n r s : Nat} {l : List Nat},   CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.IsPartition n l →     instLENat.le l.length r →       instLENat.le (l.headD 0) s →         ∀ (z : Nat),           instLTNat.lt z (instHAdd.hAdd r s) →             Iff               (Set.instMembership.mem                 (Set.range                   (CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.betaVec s                     (CayleyGraphsSecondEigenvalue.Spectrum.conjP l)))                 z)               (Not                 (Set.instMembership.mem (Set.range (CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.betaVec r l))                   (instHSub.hSub (instHSub.hSub (instHAdd.hAdd r s) 1) z)))",
+      "CayleyGraphsSecondEigenvalue.Table1Uniform.mnCycle_conjP": "∀ {n k : Nat} {l : List Nat},   CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.IsPartition n l →     instLENat.le 1 k →       instLENat.le k n →         Eq (CayleyGraphsSecondEigenvalue.Spectrum.mnCycle (CayleyGraphsSecondEigenvalue.Spectrum.conjP l) k)           (instHMul.hMul (ite (Even k) (-1) 1) (CayleyGraphsSecondEigenvalue.Spectrum.mnCycle l k))",
+      "CayleyGraphsSecondEigenvalue.Table1Uniform.mnChi_conjP": "∀ {n k : Nat} {l : List Nat},   CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.IsPartition n l →     instLENat.le 1 k →       instLENat.le k n →         Eq (CayleyGraphsSecondEigenvalue.Spectrum.mnChi (CayleyGraphsSecondEigenvalue.Spectrum.conjP l) n k)           (instHMul.hMul (CayleyGraphsSecondEigenvalue.chiSgn n k) (CayleyGraphsSecondEigenvalue.Spectrum.mnChi l n k))",
+      "CayleyGraphsSecondEigenvalue.Table1Uniform.conjP_triv": "∀ {n : Nat},   instLENat.le 1 n → Eq (CayleyGraphsSecondEigenvalue.Spectrum.conjP (List.cons n List.nil)) (List.replicate n 1)",
+      "CayleyGraphsSecondEigenvalue.Table1Uniform.conjP_T": "∀ {n : Nat},   instLENat.le 4 n →     Eq (CayleyGraphsSecondEigenvalue.Spectrum.conjP (List.cons (instHSub.hSub n 2) (List.cons 2 List.nil)))       (List.cons 2 (List.cons 2 (List.replicate (instHSub.hSub n 4) 1)))",
+      "CayleyGraphsSecondEigenvalue.Table1Uniform.conjP_H": "∀ {n : Nat},   instLENat.le 3 n →     Eq       (CayleyGraphsSecondEigenvalue.Spectrum.conjP (List.cons (instHSub.hSub n 2) (List.cons 1 (List.cons 1 List.nil))))       (List.cons 3 (List.replicate (instHSub.hSub n 3) 1))",
+      "CayleyGraphsSecondEigenvalue.Table1Uniform.table1_all": "∀ (n : Nat),   instLENat.le 5 n →     ∀ (k : Nat),       instLENat.le 2 k →         instLENat.le k n →           And             (Eq (CayleyGraphsSecondEigenvalue.chiB n k)               (CayleyGraphsSecondEigenvalue.Spectrum.mnChi (List.cons (instHSub.hSub n 1) (List.cons 1 List.nil)) n k))             (And               (Eq (CayleyGraphsSecondEigenvalue.chiA n k)                 (CayleyGraphsSecondEigenvalue.Spectrum.mnChi                   (List.cons (instHSub.hSub n 3) (List.cons 2 (List.cons 1 List.nil))) n k))               (And                 (Eq (CayleyGraphsSecondEigenvalue.chiT n k)                   (CayleyGraphsSecondEigenvalue.Spectrum.mnChi (List.cons (instHSub.hSub n 2) (List.cons 2 List.nil)) n                     k))                 (And                   (Eq (CayleyGraphsSecondEigenvalue.chiH n k)                     (CayleyGraphsSecondEigenvalue.Spectrum.mnChi                       (List.cons (instHSub.hSub n 2) (List.cons 1 (List.cons 1 List.nil))) n k))                   (And                     (Eq (CayleyGraphsSecondEigenvalue.chiSgn n k)                       (CayleyGraphsSecondEigenvalue.Spectrum.mnChi (List.replicate n 1) n k))                     (And                       (Eq (CayleyGraphsSecondEigenvalue.chiTc n k)                         (CayleyGraphsSecondEigenvalue.Spectrum.mnChi                           (List.cons 2 (List.cons 2 (List.replicate (instHSub.hSub n 4) 1))) n k))                       (Eq (CayleyGraphsSecondEigenvalue.chiHc n k)                         (CayleyGraphsSecondEigenvalue.Spectrum.mnChi                           (List.cons 3 (List.replicate (instHSub.hSub n 3) 1)) n k)))))))",
       "CayleyGraphsSecondEigenvalue.PaperMaxLean.paper_proposition_9": "∀ [inst : DecidableRel CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph.Adj],   And (CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph.IsRegularOfDegree 2355785416891146240000)     (And       (∀ (μ : Complex),         Iff           (Module.End.HasEigenvalue             (EquivLike.toFunLike.coe Matrix.toLin'               (SimpleGraph.adjMatrix Complex CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))             μ)           (Exists fun p =>             And (CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.IsPartition 23 p)               (Eq                 (CayleyGraphsSecondEigenvalue.cayleyEig (CayleyGraphsSecondEigenvalue.Spectrum.mnChi p) 23                     (Finset.instInsert.insert 19                       (Finset.instInsert.insert 22 (Finset.instSingleton.singleton 23)))).cast                 μ)))       (And         (∀ (μ : Real),           Module.End.HasEigenvalue               (EquivLike.toFunLike.coe Matrix.toLin'                 (SimpleGraph.adjMatrix Real CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))               μ →             Real.instLE.le μ 2355785416891146240000)         (And           (Module.End.HasEigenvalue             (EquivLike.toFunLike.coe Matrix.toLin'               (SimpleGraph.adjMatrix Real CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))             2355785416891146240000)           (And             (Eq               (Module.finrank Real                 (Subtype fun x =>                   SetLike.instMembership.mem                     (Module.End.eigenspace                       (EquivLike.toFunLike.coe Matrix.toLin'                         (SimpleGraph.adjMatrix Real CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))                       2355785416891146240000)                     x))               1)             (And               (∀ (p : List Nat),                 CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.IsPartition 23 p →                   Iff                     (Eq                       (CayleyGraphsSecondEigenvalue.cayleyEig (CayleyGraphsSecondEigenvalue.Spectrum.mnChi p) 23                         (Finset.instInsert.insert 19 (Finset.instInsert.insert 22 (Finset.instSingleton.singleton 23))))                       2355785416891146240000)                     (Eq p (List.cons 23 List.nil)))               (And                 (∀ (μ : Real),                   Module.End.HasEigenvalue                       (EquivLike.toFunLike.coe Matrix.toLin'                         (SimpleGraph.adjMatrix Real CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))                       μ →                     Real.instLT.lt μ 2355785416891146240000 →                       Real.instLE.le μ (instHMul.hMul 875 (Nat.factorial 18).cast))                 (And                   (Module.End.HasEigenvalue                     (EquivLike.toFunLike.coe Matrix.toLin'                       (SimpleGraph.adjMatrix Real CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))                     (instHMul.hMul 875 (Nat.factorial 18).cast))                   (And                     (Eq                       (Module.finrank Real                         (Subtype fun x =>                           SetLike.instMembership.mem                             (Module.End.eigenspace                               (EquivLike.toFunLike.coe Matrix.toLin'                                 (SimpleGraph.adjMatrix Real CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))                               (instHMul.hMul 875 (Nat.factorial 18).cast))                             x))                       159623)                     (And                       (∀ (p : List Nat),                         CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.IsPartition 23 p →                           Iff                             (Eq                               (CayleyGraphsSecondEigenvalue.cayleyEig (CayleyGraphsSecondEigenvalue.Spectrum.mnChi p) 23                                 (Finset.instInsert.insert 19                                   (Finset.instInsert.insert 22 (Finset.instSingleton.singleton 23))))                               (instHMul.hMul 875 (Nat.factorial 18).cast))                             (List.instMembership.mem CayleyGraphsSecondEigenvalue.Spectrum.tied23 p))                       (And                         (∀ (μ : Real),                           Module.End.HasEigenvalue                               (EquivLike.toFunLike.coe Matrix.toLin'                                 (SimpleGraph.adjMatrix Real CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))                               μ →                             Real.instLT.lt μ (instHMul.hMul 875 (Nat.factorial 18).cast) →                               Real.instLE.le μ 384142422343680000)                         (And                           (Module.End.HasEigenvalue                             (EquivLike.toFunLike.coe Matrix.toLin'                               (SimpleGraph.adjMatrix Real CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))                             384142422343680000)                           (And                             (Eq                               (Module.finrank Real                                 (Subtype fun x =>                                   SetLike.instMembership.mem                                     (Module.End.eigenspace                                       (EquivLike.toFunLike.coe Matrix.toLin'                                         (SimpleGraph.adjMatrix Real                                           CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayley23Graph))                                       384142422343680000)                                     x))                               (instHPow.hPow                                 (CayleyGraphsSecondEigenvalue.Spectrum.dim                                   (List.cons 20 (List.cons 2 (List.cons 1 List.nil))))                                 2))                             (And                               (∀ (p : List Nat),                                 CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters.IsPartition 23 p →                                   Ne p (List.cons 23 List.nil) →                                     Not (List.instMembership.mem CayleyGraphsSecondEigenvalue.Spectrum.tied23 p) →                                       Iff                                         (Eq                                           (CayleyGraphsSecondEigenvalue.cayleyEig                                             (CayleyGraphsSecondEigenvalue.Spectrum.mnChi p) 23                                             (Finset.instInsert.insert 19                                               (Finset.instInsert.insert 22 (Finset.instSingleton.singleton 23))))                                           384142422343680000)                                         (Eq p (List.cons 20 (List.cons 2 (List.cons 1 List.nil)))))                               (Eq (instHDiv.hDiv (instHMul.hMul 875 (Nat.factorial 18).cast) 384142422343680000)                                 (175 / 12)))))))))))))))"
     },
+    "verify_axiom_queries_count": 251,
     "trusted_definition_surface": [
       "CayleyGraphsSecondEigenvalue.Admissible41 (CayleyGraphsSecondEigenvalue.Basic)",
       "CayleyGraphsSecondEigenvalue.Admissible61 (CayleyGraphsSecondEigenvalue.Basic)",
@@ -2697,7 +1004,10 @@
       "CayleyGraphsSecondEigenvalue.tieTerm (CayleyGraphsSecondEigenvalue.Basic)"
     ],
     "custom_definition_count": 91,
-    "spec_comparator_checked": 66,
+    "spec_comparator_checked": 68,
+    "spec_comparator_theorems_checked": 30,
+    "spec_comparator_definitions_checked": 38,
+    "spec_helpers_compared": [],
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -2732,7 +1042,9 @@
       "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_family_full": "∀ (a : ℕ), Even a → 4 ≤ a → CayleyGraphsSecondEigenvalueChallenge.familyN a - a = a.factorial - 2 * a + 3 ∧ Odd (CayleyGraphsSecondEigenvalueChallenge.familyN a) ∧ 23 ≤ CayleyGraphsSecondEigenvalueChallenge.familyN a ∧ Odd (CayleyGraphsSecondEigenvalueChallenge.familyN a - a) ∧ 3 ≤ CayleyGraphsSecondEigenvalueChallenge.familyN a - a ∧ CayleyGraphsSecondEigenvalueChallenge.familyN a - a ≤ CayleyGraphsSecondEigenvalueChallenge.familyN a - 4 ∧ CayleyGraphsSecondEigenvalueChallenge.Admissible61 (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} ∧ CayleyGraphsSecondEigenvalueChallenge.familyN a - (CayleyGraphsSecondEigenvalueChallenge.familyN a - a) = a ∧ CayleyGraphsSecondEigenvalueChallenge.familyN a + a - 3 = a.factorial ∧ CayleyGraphsSecondEigenvalueChallenge.tieSum (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a} = 1 ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiSgn (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} = CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiH (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} = CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiTc (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} = CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} ∧ ¬CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} < CayleyGraphsSecondEigenvalueChallenge.max61 (CayleyGraphsSecondEigenvalueChallenge.familyN a) {CayleyGraphsSecondEigenvalueChallenge.familyN a - a, CayleyGraphsSecondEigenvalueChallenge.familyN a - 1, CayleyGraphsSecondEigenvalueChallenge.familyN a} ∧ CayleyGraphsSecondEigenvalueChallenge.familyN a < CayleyGraphsSecondEigenvalueChallenge.familyN (a + 2)",
       "CayleyGraphsSecondEigenvalueChallenge.table1_window": "∀ (n : ℕ), 7 ≤ n → n ≤ 25 → Odd n → ∀ (k : ℕ), 2 ≤ k → k ≤ n → CayleyGraphsSecondEigenvalueChallenge.chiB n k = CayleyGraphsSecondEigenvalueChallenge.mnChi [n - 1, 1] n k ∧ CayleyGraphsSecondEigenvalueChallenge.chiA n k = CayleyGraphsSecondEigenvalueChallenge.mnChi [n - 3, 2, 1] n k ∧ CayleyGraphsSecondEigenvalueChallenge.chiT n k = CayleyGraphsSecondEigenvalueChallenge.mnChi [n - 2, 2] n k ∧ CayleyGraphsSecondEigenvalueChallenge.chiH n k = CayleyGraphsSecondEigenvalueChallenge.mnChi [n - 2, 1, 1] n k ∧ CayleyGraphsSecondEigenvalueChallenge.chiSgn n k = CayleyGraphsSecondEigenvalueChallenge.mnChi (List.replicate n 1) n k ∧ CayleyGraphsSecondEigenvalueChallenge.chiTc n k = CayleyGraphsSecondEigenvalueChallenge.mnChi (2 :: 2 :: List.replicate (n - 4) 1) n k ∧ CayleyGraphsSecondEigenvalueChallenge.chiHc n k = CayleyGraphsSecondEigenvalueChallenge.mnChi (3 :: List.replicate (n - 3) 1) n k",
       "CayleyGraphsSecondEigenvalueChallenge.spectrum23_certificate": "(∀ p ∈ CayleyGraphsSecondEigenvalueChallenge.parts 23, p.sum = 23 ∧ (∀ x ∈ p, 0 < x) ∧ List.Pairwise (fun (x1 x2 : ℕ) => x1 ≥ x2) p) ∧ (CayleyGraphsSecondEigenvalueChallenge.parts 23).Nodup ∧ (CayleyGraphsSecondEigenvalueChallenge.parts 23).length = 1255 ∧ (∀ p ∈ CayleyGraphsSecondEigenvalueChallenge.parts 23, CayleyGraphsSecondEigenvalueChallenge.hookProd p * CayleyGraphsSecondEigenvalueChallenge.dim p = Nat.factorial 23) ∧ (List.map (fun (p : List ℕ) => CayleyGraphsSecondEigenvalueChallenge.dim p ^ 2) (CayleyGraphsSecondEigenvalueChallenge.parts 23)).sum = Nat.factorial 23 ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi [23]) 23 {19, 22, 23} = 2355785416891146240000 ∧ (∀ p ∈ CayleyGraphsSecondEigenvalueChallenge.parts 23, p ≠ [23] → CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} < 2355785416891146240000) ∧ (∀ p ∈ CayleyGraphsSecondEigenvalueChallenge.parts 23, p ≠ [23] → CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} ≤ 875 * ↑(Nat.factorial 18)) ∧ (∀ p ∈ CayleyGraphsSecondEigenvalueChallenge.parts 23, CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} = 875 * ↑(Nat.factorial 18) ↔ p ∈ CayleyGraphsSecondEigenvalueChallenge.tied23) ∧ (List.map (fun (p : List ℕ) => CayleyGraphsSecondEigenvalueChallenge.dim p ^ 2) CayleyGraphsSecondEigenvalueChallenge.tied23).sum = 159623 ∧ ∀ p ∈ CayleyGraphsSecondEigenvalueChallenge.parts 23, p ≠ [23] → p ∉ CayleyGraphsSecondEigenvalueChallenge.tied23 → CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} ≤ 384142422343680000 ∧ (CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} = 384142422343680000 ↔ p = [20, 2, 1])",
-      "CayleyGraphsSecondEigenvalueChallenge.paper_proposition_9": "∀ [inst : DecidableRel CayleyGraphsSecondEigenvalueChallenge.cayley23Graph.Adj], CayleyGraphsSecondEigenvalueChallenge.cayley23Graph.IsRegularOfDegree 2355785416891146240000 ∧ (∀ (μ : ℂ), Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℂ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) μ ↔ ∃ (p : List ℕ), CayleyGraphsSecondEigenvalueChallenge.IsPartition 23 p ∧ ↑(CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23}) = μ) ∧ (∀ (μ : ℝ), Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) μ → μ ≤ 2355785416891146240000) ∧ Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) 2355785416891146240000 ∧ Module.finrank ℝ ↥(Module.End.eigenspace (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) 2355785416891146240000) = 1 ∧ (∀ (p : List ℕ), CayleyGraphsSecondEigenvalueChallenge.IsPartition 23 p → (CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} = 2355785416891146240000 ↔ p = [23])) ∧ (∀ (μ : ℝ), Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) μ → μ < 2355785416891146240000 → μ ≤ 875 * ↑(Nat.factorial 18)) ∧ Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) (875 * ↑(Nat.factorial 18)) ∧ Module.finrank ℝ ↥(Module.End.eigenspace (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) (875 * ↑(Nat.factorial 18))) = 159623 ∧ (∀ (p : List ℕ), CayleyGraphsSecondEigenvalueChallenge.IsPartition 23 p → (CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} = 875 * ↑(Nat.factorial 18) ↔ p ∈ CayleyGraphsSecondEigenvalueChallenge.tied23)) ∧ (∀ (μ : ℝ), Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) μ → μ < 875 * ↑(Nat.factorial 18) → μ ≤ 384142422343680000) ∧ Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) 384142422343680000 ∧ Module.finrank ℝ ↥(Module.End.eigenspace (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) 384142422343680000) = CayleyGraphsSecondEigenvalueChallenge.dim [20, 2, 1] ^ 2 ∧ (∀ (p : List ℕ), CayleyGraphsSecondEigenvalueChallenge.IsPartition 23 p → p ≠ [23] → p ∉ CayleyGraphsSecondEigenvalueChallenge.tied23 → (CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} = 384142422343680000 ↔ p = [20, 2, 1])) ∧ 875 * ↑(Nat.factorial 18) / 384142422343680000 = 175 / 12"
+      "CayleyGraphsSecondEigenvalueChallenge.paper_proposition_9": "∀ [inst : DecidableRel CayleyGraphsSecondEigenvalueChallenge.cayley23Graph.Adj], CayleyGraphsSecondEigenvalueChallenge.cayley23Graph.IsRegularOfDegree 2355785416891146240000 ∧ (∀ (μ : ℂ), Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℂ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) μ ↔ ∃ (p : List ℕ), CayleyGraphsSecondEigenvalueChallenge.IsPartition 23 p ∧ ↑(CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23}) = μ) ∧ (∀ (μ : ℝ), Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) μ → μ ≤ 2355785416891146240000) ∧ Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) 2355785416891146240000 ∧ Module.finrank ℝ ↥(Module.End.eigenspace (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) 2355785416891146240000) = 1 ∧ (∀ (p : List ℕ), CayleyGraphsSecondEigenvalueChallenge.IsPartition 23 p → (CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} = 2355785416891146240000 ↔ p = [23])) ∧ (∀ (μ : ℝ), Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) μ → μ < 2355785416891146240000 → μ ≤ 875 * ↑(Nat.factorial 18)) ∧ Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) (875 * ↑(Nat.factorial 18)) ∧ Module.finrank ℝ ↥(Module.End.eigenspace (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) (875 * ↑(Nat.factorial 18))) = 159623 ∧ (∀ (p : List ℕ), CayleyGraphsSecondEigenvalueChallenge.IsPartition 23 p → (CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} = 875 * ↑(Nat.factorial 18) ↔ p ∈ CayleyGraphsSecondEigenvalueChallenge.tied23)) ∧ (∀ (μ : ℝ), Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) μ → μ < 875 * ↑(Nat.factorial 18) → μ ≤ 384142422343680000) ∧ Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) 384142422343680000 ∧ Module.finrank ℝ ↥(Module.End.eigenspace (Matrix.toLin' (SimpleGraph.adjMatrix ℝ CayleyGraphsSecondEigenvalueChallenge.cayley23Graph)) 384142422343680000) = CayleyGraphsSecondEigenvalueChallenge.dim [20, 2, 1] ^ 2 ∧ (∀ (p : List ℕ), CayleyGraphsSecondEigenvalueChallenge.IsPartition 23 p → p ≠ [23] → p ∉ CayleyGraphsSecondEigenvalueChallenge.tied23 → (CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi p) 23 {19, 22, 23} = 384142422343680000 ↔ p = [20, 2, 1])) ∧ 875 * ↑(Nat.factorial 18) / 384142422343680000 = 175 / 12",
+      "CayleyGraphsSecondEigenvalueChallenge.table1_all": "∀ (n : ℕ), 5 ≤ n → ∀ (k : ℕ), 2 ≤ k → k ≤ n → CayleyGraphsSecondEigenvalueChallenge.chiB n k = CayleyGraphsSecondEigenvalueChallenge.mnChi [n - 1, 1] n k ∧ CayleyGraphsSecondEigenvalueChallenge.chiA n k = CayleyGraphsSecondEigenvalueChallenge.mnChi [n - 3, 2, 1] n k ∧ CayleyGraphsSecondEigenvalueChallenge.chiT n k = CayleyGraphsSecondEigenvalueChallenge.mnChi [n - 2, 2] n k ∧ CayleyGraphsSecondEigenvalueChallenge.chiH n k = CayleyGraphsSecondEigenvalueChallenge.mnChi [n - 2, 1, 1] n k ∧ CayleyGraphsSecondEigenvalueChallenge.chiSgn n k = CayleyGraphsSecondEigenvalueChallenge.mnChi (List.replicate n 1) n k ∧ CayleyGraphsSecondEigenvalueChallenge.chiTc n k = CayleyGraphsSecondEigenvalueChallenge.mnChi (2 :: 2 :: List.replicate (n - 4) 1) n k ∧ CayleyGraphsSecondEigenvalueChallenge.chiHc n k = CayleyGraphsSecondEigenvalueChallenge.mnChi (3 :: List.replicate (n - 3) 1) n k",
+      "CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph_table1_eigenvalues": "∀ (n : ℕ), 5 ≤ n → ∀ I ⊆ Finset.Icc 2 n, ∀ [inst : DecidableRel (CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph n I).Adj], (CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph n I).IsRegularOfDegree (CayleyGraphsSecondEigenvalueChallenge.cycleUnionFinset n I).card ∧ (CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiB n I = CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi [n - 1, 1]) n I ∧ Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ (CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph n I))) ↑(CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiB n I)) ∧ (CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiA n I = CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi [n - 3, 2, 1]) n I ∧ Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ (CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph n I))) ↑(CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiA n I)) ∧ (CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiT n I = CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi [n - 2, 2]) n I ∧ Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ (CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph n I))) ↑(CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiT n I)) ∧ (CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiH n I = CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi [n - 2, 1, 1]) n I ∧ Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ (CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph n I))) ↑(CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiH n I)) ∧ (CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiSgn n I = CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi (List.replicate n 1)) n I ∧ Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ (CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph n I))) ↑(CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiSgn n I)) ∧ (CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiTc n I = CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi (2 :: 2 :: List.replicate (n - 4) 1)) n I ∧ Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ (CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph n I))) ↑(CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiTc n I)) ∧ CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I = CayleyGraphsSecondEigenvalueChallenge.cayleyEig (CayleyGraphsSecondEigenvalueChallenge.mnChi (3 :: List.replicate (n - 3) 1)) n I ∧ Module.End.HasEigenvalue (Matrix.toLin' (SimpleGraph.adjMatrix ℝ (CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph n I))) ↑(CayleyGraphsSecondEigenvalueChallenge.cayleyEig CayleyGraphsSecondEigenvalueChallenge.chiHc n I)"
     },
     "statement_sha256": {
       "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1": "67a2d2c566a6e36d6105262d317c65084e1f38830bb069314fbe305ba8c4ed07",
@@ -2762,7 +1074,9 @@
       "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_family_full": "624304edc11a6ea87fef6c0573c142fd7ad5f0c336a4b8b3b55b97820dd90731",
       "CayleyGraphsSecondEigenvalueChallenge.table1_window": "35f56c404a444895b6d1f2d3453ca2ba5379c0fee63597e48bcbd468e17e1c32",
       "CayleyGraphsSecondEigenvalueChallenge.spectrum23_certificate": "f67f3b7344018ae1ca2bbd1f985565041fb8ea975765033949abdb78e87c9dcf",
-      "CayleyGraphsSecondEigenvalueChallenge.paper_proposition_9": "48fc1d9fc1451942f6bba806a8635d28f7b9a421daccf0b2d87e05bd52c54d06"
+      "CayleyGraphsSecondEigenvalueChallenge.paper_proposition_9": "48fc1d9fc1451942f6bba806a8635d28f7b9a421daccf0b2d87e05bd52c54d06",
+      "CayleyGraphsSecondEigenvalueChallenge.table1_all": "fd1a838da77cf81529703b5990dd7213251786bb35bb156c2d9c54f1a5b038bd",
+      "CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph_table1_eigenvalues": "b53fcd42de220512d513f34ff84b0159d7e8a8156c4dd2878130f709e81c4080"
     },
     "binders": {
       "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1": 3,
@@ -2792,7 +1106,41 @@
       "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_family_full": 3,
       "CayleyGraphsSecondEigenvalueChallenge.table1_window": 7,
       "CayleyGraphsSecondEigenvalueChallenge.spectrum23_certificate": 0,
-      "CayleyGraphsSecondEigenvalueChallenge.paper_proposition_9": 1
+      "CayleyGraphsSecondEigenvalueChallenge.paper_proposition_9": 1,
+      "CayleyGraphsSecondEigenvalueChallenge.table1_all": 5,
+      "CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph_table1_eigenvalues": 5
+    },
+    "witness_coverage": {
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1_identity": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.F41_boundary": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.F41_pos": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1_singleton": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_false": "inapplicable",
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_integrality": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_differences": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_weighted_average": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_weak": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_tie_iff": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_tie_four_way": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_even_gap": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_even": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_lt": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_gt": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_eq": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_counterexample_23": "inapplicable",
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_strict_le_21": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_unique_23": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_family": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.familyN_strictMono": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_fails_infinitely_often": "inapplicable",
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_unique_23_count": "inapplicable",
+      "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_family_full": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.table1_window": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.spectrum23_certificate": "inapplicable",
+      "CayleyGraphsSecondEigenvalueChallenge.paper_proposition_9": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.table1_all": "required",
+      "CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph_table1_eigenvalues": "required"
     },
     "nonvacuity": {
       "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1": "∃ (n : ℕ) (I : Finset ℕ) (_ : CayleyGraphsSecondEigenvalueChallenge.Admissible41 n I), True",
@@ -2822,7 +1170,9 @@
       "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_family_full": "∃ (a : ℕ) (_ : Even a) (_ : 4 ≤ a), True",
       "CayleyGraphsSecondEigenvalueChallenge.table1_window": "∃ (n : ℕ) (_ : 7 ≤ n) (_ : n ≤ 25) (_ : Odd n) (k : ℕ) (_ : 2 ≤ k) (_ : k ≤ n), True",
       "CayleyGraphsSecondEigenvalueChallenge.spectrum23_certificate": "True",
-      "CayleyGraphsSecondEigenvalueChallenge.paper_proposition_9": "∃ (inst : DecidableRel CayleyGraphsSecondEigenvalueChallenge.cayley23Graph.Adj), True"
+      "CayleyGraphsSecondEigenvalueChallenge.paper_proposition_9": "∃ (inst : DecidableRel CayleyGraphsSecondEigenvalueChallenge.cayley23Graph.Adj), True",
+      "CayleyGraphsSecondEigenvalueChallenge.table1_all": "∃ (n : ℕ) (_ : 5 ≤ n) (k : ℕ) (_ : 2 ≤ k) (_ : k ≤ n), True",
+      "CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph_table1_eigenvalues": "∃ (n : ℕ) (_ : 5 ≤ n) (I : Finset ℕ) (_ : I ⊆ Finset.Icc 2 n) (inst : DecidableRel (CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph n I).Adj), True"
     },
     "witnesses": {
       "CayleyGraphsSecondEigenvalueChallenge.F41_boundary": [
@@ -2831,6 +1181,9 @@
       ],
       "CayleyGraphsSecondEigenvalueChallenge.F41_pos": [
         "CayleyGraphsSecondEigenvalue.F41_pos_nonvacuous"
+      ],
+      "CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph_table1_eigenvalues": [
+        "CayleyGraphsSecondEigenvalue.cayleyCycleGraph_table1_eigenvalues_nonvacuous"
       ],
       "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1": [
         "CayleyGraphsSecondEigenvalue.conjecture_4_1_identity_nonvacuous",
@@ -2914,11 +1267,50 @@
         "CayleyGraphsSecondEigenvalue.paper_proposition_9_nonvacuous"
       ],
       "CayleyGraphsSecondEigenvalueChallenge.spectrum23_certificate": [],
+      "CayleyGraphsSecondEigenvalueChallenge.table1_all": [
+        "CayleyGraphsSecondEigenvalue.table1_all_nonvacuous"
+      ],
       "CayleyGraphsSecondEigenvalueChallenge.table1_window": [
         "CayleyGraphsSecondEigenvalue.table1_window_nonvacuous"
       ]
     },
     "surface": [
+      "CayleyGraphsSecondEigenvalueChallenge.chiTc",
+      "CayleyGraphsSecondEigenvalueChallenge.chiT",
+      "CayleyGraphsSecondEigenvalueChallenge.chiSgn",
+      "CayleyGraphsSecondEigenvalueChallenge.chiB",
+      "CayleyGraphsSecondEigenvalueChallenge.chiA",
+      "CayleyGraphsSecondEigenvalueChallenge.cayleyEig",
+      "CayleyGraphsSecondEigenvalueChallenge.cycleClassCard",
+      "CayleyGraphsSecondEigenvalueChallenge.Admissible41",
+      "CayleyGraphsSecondEigenvalueChallenge.F41",
+      "CayleyGraphsSecondEigenvalueChallenge.tau41",
+      "CayleyGraphsSecondEigenvalueChallenge.max61",
+      "CayleyGraphsSecondEigenvalueChallenge.chiH",
+      "CayleyGraphsSecondEigenvalueChallenge.chiHc",
+      "CayleyGraphsSecondEigenvalueChallenge.Admissible61",
+      "CayleyGraphsSecondEigenvalueChallenge.P61",
+      "CayleyGraphsSecondEigenvalueChallenge.V61",
+      "CayleyGraphsSecondEigenvalueChallenge.tieTerm",
+      "CayleyGraphsSecondEigenvalueChallenge.tieSum",
+      "CayleyGraphsSecondEigenvalueChallenge.familyN",
+      "CayleyGraphsSecondEigenvalueChallenge.mnChi",
+      "CayleyGraphsSecondEigenvalueChallenge.dim",
+      "CayleyGraphsSecondEigenvalueChallenge.hookProd",
+      "CayleyGraphsSecondEigenvalueChallenge.conjP",
+      "CayleyGraphsSecondEigenvalueChallenge.mnCycle",
+      "CayleyGraphsSecondEigenvalueChallenge.insertDesc",
+      "CayleyGraphsSecondEigenvalueChallenge.unbeta",
+      "CayleyGraphsSecondEigenvalueChallenge.beta",
+      "CayleyGraphsSecondEigenvalueChallenge.tied23",
+      "CayleyGraphsSecondEigenvalueChallenge.parts",
+      "CayleyGraphsSecondEigenvalueChallenge.partsAux",
+      "CayleyGraphsSecondEigenvalueChallenge.IsPartition",
+      "CayleyGraphsSecondEigenvalueChallenge.cayley23Graph",
+      "CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph",
+      "CayleyGraphsSecondEigenvalueChallenge.cycleUnionFinset"
+    ],
+    "domain_model_surface": [
       "CayleyGraphsSecondEigenvalueChallenge.chiTc",
       "CayleyGraphsSecondEigenvalueChallenge.chiT",
       "CayleyGraphsSecondEigenvalueChallenge.chiSgn",
@@ -3020,6 +1412,16 @@
         "line": null,
         "kind": "nat_truncating_sub",
         "declaration": "CayleyGraphsSecondEigenvalueChallenge.beta",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph_table1_eigenvalues",
         "details": [
           "HSub.hSub at Nat"
         ],
@@ -3251,6 +1653,16 @@
         "details": [
           "HDiv.hDiv",
           "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "CayleyGraphsSecondEigenvalueChallenge.table1_all",
+        "details": [
+          "HSub.hSub at Nat"
         ],
         "source": "kernel"
       },
@@ -3514,24 +1926,6 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
-          "CayleyGraphsSecondEigenvalue.F41",
-          "CayleyGraphsSecondEigenvalue.tau41",
-          "CayleyGraphsSecondEigenvalue.chiB",
-          "CayleyGraphsSecondEigenvalue.chiA",
-          "CayleyGraphsSecondEigenvalue.chiTc"
-        ],
-        "name": "CayleyGraphsSecondEigenvalue.F41.eq_1",
-        "statement": "∀ (n k : ℕ), CayleyGraphsSecondEigenvalue.F41 n k = CayleyGraphsSecondEigenvalue.tau41 n * CayleyGraphsSecondEigenvalue.chiB n k - (CayleyGraphsSecondEigenvalue.tau41 n + 1) * CayleyGraphsSecondEigenvalue.chiA n k + CayleyGraphsSecondEigenvalue.chiTc n k"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
           "CayleyGraphsSecondEigenvalue.V61"
         ],
         "name": "CayleyGraphsSecondEigenvalue.V61_ground",
@@ -3592,20 +1986,6 @@
         ],
         "name": "CayleyGraphsSecondEigenvalue.admissible41_7",
         "statement": "CayleyGraphsSecondEigenvalue.Admissible41 7 {6}"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "CayleyGraphsSecondEigenvalue.chiA"
-        ],
-        "name": "CayleyGraphsSecondEigenvalue.chiA.eq_1",
-        "statement": "∀ (n k : ℕ), CayleyGraphsSecondEigenvalue.chiA n k = ((↑n - ↑k) * (↑n - ↑k - 2) * (↑n - ↑k - 4) - if k = 3 then 3 else 0) / (↑n * (↑n - 2) * (↑n - 4))"
       },
       {
         "axioms": [
@@ -3697,20 +2077,6 @@
         ],
         "name": "CayleyGraphsSecondEigenvalue.hookProd_ground",
         "statement": "CayleyGraphsSecondEigenvalue.Spectrum.hookProd [2, 1] = 3"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "CayleyGraphsSecondEigenvalue.tau41"
-        ],
-        "name": "CayleyGraphsSecondEigenvalue.tau41.eq_1",
-        "statement": "∀ (n : ℕ), CayleyGraphsSecondEigenvalue.tau41 n = (2 * ↑n - 5) * (↑n - 5) / (3 * (↑n - 3))"
       },
       {
         "axioms": [
@@ -3850,21 +2216,6 @@
         ],
         "bad_axioms": [],
         "class": "affirmative",
-        "constants": [
-          "CayleyGraphsSecondEigenvalue.V61",
-          "CayleyGraphsSecondEigenvalue.tieTerm"
-        ],
-        "name": "CayleyGraphsSecondEigenvalue.V61.eq_1",
-        "statement": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalue.V61 n I = ↑(n - 4).factorial * (1 - ∑ k ∈ I with Odd k ∧ 3 ≤ k ∧ k ≤ n - 2, CayleyGraphsSecondEigenvalue.tieTerm n k + ∑ k ∈ I with Even k ∧ 4 ≤ k ∧ k ≤ n - 3, CayleyGraphsSecondEigenvalue.tieTerm n k)"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
         "constants": [],
         "name": "CayleyGraphsSecondEigenvalue.conjecture_6_1_family_nonvacuous",
         "statement": "∃ (a : ℕ) (_ : Even a) (_ : 4 ≤ a), True"
@@ -3911,18 +2262,25 @@
         "statement": "¬(CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph 3 {2}).Adj 1 1"
       },
       {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CayleyGraphsSecondEigenvalue.table1_all_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 5 ≤ n) (k : ℕ) (_ : 2 ≤ k) (_ : k ≤ n), True"
+      },
+      {
         "axioms": [
           "propext",
-          "Classical.choice",
           "Quot.sound"
         ],
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
-          "CayleyGraphsSecondEigenvalue.Admissible61"
+          "CayleyGraphsSecondEigenvalue.Spectrum.tied23"
         ],
-        "name": "CayleyGraphsSecondEigenvalue.admissible61_23",
-        "statement": "CayleyGraphsSecondEigenvalue.Admissible61 23 {19, 22, 23}"
+        "name": "CayleyGraphsSecondEigenvalue.tied23_ground",
+        "statement": "[21, 1, 1] ∈ CayleyGraphsSecondEigenvalue.Spectrum.tied23"
       },
       {
         "axioms": [
@@ -3941,15 +2299,16 @@
       {
         "axioms": [
           "propext",
+          "Classical.choice",
           "Quot.sound"
         ],
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
-          "CayleyGraphsSecondEigenvalue.Spectrum.tied23"
+          "CayleyGraphsSecondEigenvalue.Admissible61"
         ],
-        "name": "CayleyGraphsSecondEigenvalue.tied23_ground",
-        "statement": "[21, 1, 1] ∈ CayleyGraphsSecondEigenvalue.Spectrum.tied23"
+        "name": "CayleyGraphsSecondEigenvalue.admissible61_23",
+        "statement": "CayleyGraphsSecondEigenvalue.Admissible61 23 {19, 22, 23}"
       },
       {
         "axioms": [
@@ -4074,20 +2433,6 @@
         ],
         "name": "CayleyGraphsSecondEigenvalue.chiTc_ground",
         "statement": "CayleyGraphsSecondEigenvalue.chiTc 5 2 = -1 / 5"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "CayleyGraphsSecondEigenvalue.chiB"
-        ],
-        "name": "CayleyGraphsSecondEigenvalue.chiB.eq_1",
-        "statement": "∀ (n k : ℕ), CayleyGraphsSecondEigenvalue.chiB n k = (↑n - ↑k - 1) / (↑n - 1)"
       },
       {
         "axioms": [
@@ -4400,24 +2745,6 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
-          "CayleyGraphsSecondEigenvalue.max61",
-          "CayleyGraphsSecondEigenvalue.cayleyEig",
-          "CayleyGraphsSecondEigenvalue.chiSgn",
-          "CayleyGraphsSecondEigenvalue.chiH",
-          "CayleyGraphsSecondEigenvalue.chiTc"
-        ],
-        "name": "CayleyGraphsSecondEigenvalue.max61.eq_1",
-        "statement": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalue.max61 n I = max (max (CayleyGraphsSecondEigenvalue.cayleyEig CayleyGraphsSecondEigenvalue.chiSgn n I) (CayleyGraphsSecondEigenvalue.cayleyEig CayleyGraphsSecondEigenvalue.chiH n I)) (CayleyGraphsSecondEigenvalue.cayleyEig CayleyGraphsSecondEigenvalue.chiTc n I)"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
           "CayleyGraphsSecondEigenvalue.Spectrum.mnChi"
         ],
         "name": "CayleyGraphsSecondEigenvalue.mnChi_ground",
@@ -4609,6 +2936,20 @@
         "statement": "CayleyGraphsSecondEigenvalue.cayleyEig (fun (x x_1 : ℕ) => 1) 4 {2, 3, 4} ≠ 23"
       },
       {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph"
+        ],
+        "name": "CayleyGraphsSecondEigenvalue.cayleyCycleGraph_table1_eigenvalues_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 5 ≤ n) (I : Finset ℕ) (_ : I ⊆ Finset.Icc 2 n) (x : DecidableRel (CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph n I).Adj), True"
+      },
+      {
         "axioms": [],
         "bad_axioms": [],
         "class": "negative",
@@ -4643,22 +2984,6 @@
         ],
         "name": "CayleyGraphsSecondEigenvalue.beta_mutant",
         "statement": "CayleyGraphsSecondEigenvalue.Spectrum.beta [2, 1] ≠ [2, 1]"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "CayleyGraphsSecondEigenvalue.P61",
-          "CayleyGraphsSecondEigenvalue.cycleClassCard",
-          "CayleyGraphsSecondEigenvalue.chiH"
-        ],
-        "name": "CayleyGraphsSecondEigenvalue.P61.eq_1",
-        "statement": "∀ (n : ℕ) (I : Finset ℕ), CayleyGraphsSecondEigenvalue.P61 n I = ∑ k ∈ I with Even k ∧ 2 ≤ k ∧ k ≤ n - 3, CayleyGraphsSecondEigenvalue.cycleClassCard n k * CayleyGraphsSecondEigenvalue.chiH n k"
       },
       {
         "axioms": [
@@ -4949,6 +3274,2028 @@
         "name": "CayleyGraphsSecondEigenvalue.F41_pos_nonvacuous",
         "statement": "∃ (n : ℕ) (k : ℕ) (_ : Odd n) (_ : 7 ≤ n) (_ : 2 ≤ k) (_ : k ≤ n - 2), True"
       }
-    ]
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "CayleyGraphsSecondEigenvalue.Admissible41_ground",
+        "CayleyGraphsSecondEigenvalue.Admissible61_ground",
+        "CayleyGraphsSecondEigenvalue.F41_ground",
+        "CayleyGraphsSecondEigenvalue.F41_ground_boundary",
+        "CayleyGraphsSecondEigenvalue.P61_ground",
+        "CayleyGraphsSecondEigenvalue.V61_ground",
+        "CayleyGraphsSecondEigenvalue.admissible41_7",
+        "CayleyGraphsSecondEigenvalue.admissible61_23",
+        "CayleyGraphsSecondEigenvalue.admissible61_23_base",
+        "CayleyGraphsSecondEigenvalue.admissible61_7",
+        "CayleyGraphsSecondEigenvalue.admissible61_7_five",
+        "CayleyGraphsSecondEigenvalue.admissible61_7_two",
+        "CayleyGraphsSecondEigenvalue.beta_ground",
+        "CayleyGraphsSecondEigenvalue.cayley23Graph_ground",
+        "CayleyGraphsSecondEigenvalue.cayleyCycleGraph_ground",
+        "CayleyGraphsSecondEigenvalue.cayleyEig_ground",
+        "CayleyGraphsSecondEigenvalue.chiA_ground",
+        "CayleyGraphsSecondEigenvalue.chiA_ground_transposition",
+        "CayleyGraphsSecondEigenvalue.chiB_ground",
+        "CayleyGraphsSecondEigenvalue.chiH_ground",
+        "CayleyGraphsSecondEigenvalue.chiHc_ground",
+        "CayleyGraphsSecondEigenvalue.chiSgn_ground",
+        "CayleyGraphsSecondEigenvalue.chiT_ground",
+        "CayleyGraphsSecondEigenvalue.chiTc_ground",
+        "CayleyGraphsSecondEigenvalue.conjP_ground",
+        "CayleyGraphsSecondEigenvalue.cycleClassCard_ground",
+        "CayleyGraphsSecondEigenvalue.cycleClassCard_ground_full",
+        "CayleyGraphsSecondEigenvalue.cycleUnionFinset_ground",
+        "CayleyGraphsSecondEigenvalue.dim_ground",
+        "CayleyGraphsSecondEigenvalue.eig_23_H",
+        "CayleyGraphsSecondEigenvalue.eig_23_Hc",
+        "CayleyGraphsSecondEigenvalue.eig_23_Tc",
+        "CayleyGraphsSecondEigenvalue.eig_23_sgn",
+        "CayleyGraphsSecondEigenvalue.eig_7_H",
+        "CayleyGraphsSecondEigenvalue.eig_7_Hc",
+        "CayleyGraphsSecondEigenvalue.eig_7_Tc",
+        "CayleyGraphsSecondEigenvalue.eig_7_sgn",
+        "CayleyGraphsSecondEigenvalue.familyN_ground",
+        "CayleyGraphsSecondEigenvalue.hookProd_ground",
+        "CayleyGraphsSecondEigenvalue.insertDesc_ground",
+        "CayleyGraphsSecondEigenvalue.isPartition_ground",
+        "CayleyGraphsSecondEigenvalue.max61_7_eq",
+        "CayleyGraphsSecondEigenvalue.max61_ground",
+        "CayleyGraphsSecondEigenvalue.mnChi_ground",
+        "CayleyGraphsSecondEigenvalue.mnCycle_ground",
+        "CayleyGraphsSecondEigenvalue.partsAux_ground",
+        "CayleyGraphsSecondEigenvalue.parts_ground",
+        "CayleyGraphsSecondEigenvalue.strict_7",
+        "CayleyGraphsSecondEigenvalue.tau41_ground",
+        "CayleyGraphsSecondEigenvalue.tieSum_ground",
+        "CayleyGraphsSecondEigenvalue.tieTerm_ground",
+        "CayleyGraphsSecondEigenvalue.tie_23",
+        "CayleyGraphsSecondEigenvalue.tied23_ground",
+        "CayleyGraphsSecondEigenvalue.unbeta_ground"
+      ],
+      "negative": [
+        "CayleyGraphsSecondEigenvalue.Admissible41_mutant",
+        "CayleyGraphsSecondEigenvalue.Admissible41_mutant_even",
+        "CayleyGraphsSecondEigenvalue.Admissible41_mutant_missing",
+        "CayleyGraphsSecondEigenvalue.Admissible61_mutant",
+        "CayleyGraphsSecondEigenvalue.Admissible61_mutant_one",
+        "CayleyGraphsSecondEigenvalue.F41_mutant",
+        "CayleyGraphsSecondEigenvalue.P61_mutant",
+        "CayleyGraphsSecondEigenvalue.V61_mutant",
+        "CayleyGraphsSecondEigenvalue.beta_mutant",
+        "CayleyGraphsSecondEigenvalue.cayley23Graph_mutant",
+        "CayleyGraphsSecondEigenvalue.cayleyCycleGraph_mutant",
+        "CayleyGraphsSecondEigenvalue.cayleyEig_mutant",
+        "CayleyGraphsSecondEigenvalue.chiA_mutant",
+        "CayleyGraphsSecondEigenvalue.chiB_mutant",
+        "CayleyGraphsSecondEigenvalue.chiH_mutant",
+        "CayleyGraphsSecondEigenvalue.chiHc_mutant",
+        "CayleyGraphsSecondEigenvalue.chiSgn_mutant",
+        "CayleyGraphsSecondEigenvalue.chiT_mutant",
+        "CayleyGraphsSecondEigenvalue.chiTc_mutant",
+        "CayleyGraphsSecondEigenvalue.conjP_mutant",
+        "CayleyGraphsSecondEigenvalue.cycleClassCard_mutant",
+        "CayleyGraphsSecondEigenvalue.cycleUnionFinset_mutant",
+        "CayleyGraphsSecondEigenvalue.dim_mutant",
+        "CayleyGraphsSecondEigenvalue.familyN_mutant",
+        "CayleyGraphsSecondEigenvalue.hookProd_mutant",
+        "CayleyGraphsSecondEigenvalue.insertDesc_mutant",
+        "CayleyGraphsSecondEigenvalue.isPartition_mutant",
+        "CayleyGraphsSecondEigenvalue.max61_mutant",
+        "CayleyGraphsSecondEigenvalue.mnChi_mutant",
+        "CayleyGraphsSecondEigenvalue.mnCycle_mutant",
+        "CayleyGraphsSecondEigenvalue.partsAux_mutant",
+        "CayleyGraphsSecondEigenvalue.parts_mutant",
+        "CayleyGraphsSecondEigenvalue.tau41_mutant",
+        "CayleyGraphsSecondEigenvalue.tieSum_mutant",
+        "CayleyGraphsSecondEigenvalue.tieTerm_mutant",
+        "CayleyGraphsSecondEigenvalue.tied23_mutant",
+        "CayleyGraphsSecondEigenvalue.unbeta_mutant"
+      ]
+    }
+  },
+  "target": "CayleyGraphsSecondEigenvalue",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "CayleyGraphsSecondEigenvalue/Sanity.lean",
+  "source_files": 14,
+  "sources_sha256": "25b00b66cb5bd330b0cbd22927d5cf8514b5412f945f5625f7e0b051d686009c",
+  "per_file_sha256": {
+    "CayleyGraphsSecondEigenvalue.lean": "4d0d48defa8eae9848186f81a351cd2f9ba136419395b872276b580f0f9d9367",
+    "CayleyGraphsSecondEigenvalue/Basic.lean": "9fa38953e16ad92158c075eaea13cf990d320a7fbbc8b69d9e7ff3c1fa83befd",
+    "CayleyGraphsSecondEigenvalue/CauchyFrobenius.lean": "6b60603ff71937efff6df7ab26c98dddbde12edb6556938eac9703710d74ac31",
+    "CayleyGraphsSecondEigenvalue/CayleySpectrum.lean": "8742a4e30271d11145b3bf202e86ff682804af4176c7ff53e5f90cbdfcba04d0",
+    "CayleyGraphsSecondEigenvalue/MaxLeanProp9.lean": "208882b93536026e364a626b0ecbe425a5533bd15f93d6a3e57a3ac8366db448",
+    "CayleyGraphsSecondEigenvalue/PaperMaxLean.lean": "289b5635a01c83a165772a88b1901518e279264742fd93d378b91c077924e03a",
+    "CayleyGraphsSecondEigenvalue/Sanity.lean": "b4ae5283d5d1dbbd5b129356cc04168f77d8bc7817410efdd15469ca52a500b2",
+    "CayleyGraphsSecondEigenvalue/Spectrum.lean": "c82bc173e4a118edbfb39f78fb8711be8c9f45738be7561d47613c51c244673c",
+    "CayleyGraphsSecondEigenvalue/Supplement.lean": "a431a6e1a87362daec7f95020be0117ac65c8e7cffa7f4342a1f71f3051c6e4c",
+    "CayleyGraphsSecondEigenvalue/SymmetricGroupCharacters.lean": "5762ede77be1355a3d6eb7fe901f6c584aaf8b1b1e14e975613b069c7fedf200",
+    "CayleyGraphsSecondEigenvalue/Table1Uniform.lean": "ac127914d49c697c2c29e8496ecb529517f9bd80b3f69f7545aa66f1411a06b5",
+    "CayleyGraphsSecondEigenvalue/Verify.lean": "17682afbf7b69c32068ce559ab3880d14622dccce29ab453fc4173ec9cda8d63",
+    "CayleyGraphsSecondEigenvalue/VerifyDraft4.lean": "17682afbf7b69c32068ce559ab3880d14622dccce29ab453fc4173ec9cda8d63",
+    "CayleyGraphsSecondEigenvalue/VerifyMaxLean.lean": "a8b57cebc56da643bdade463a9de2bc67f5633210d74400398a384bd3aa3471b"
+  },
+  "inputs_sha256": {
+    "CayleyGraphsSecondEigenvalue/Verify.lean": "17682afbf7b69c32068ce559ab3880d14622dccce29ab453fc4173ec9cda8d63",
+    "CayleyGraphsSecondEigenvalue.lean": "4d0d48defa8eae9848186f81a351cd2f9ba136419395b872276b580f0f9d9367",
+    "CayleyGraphsSecondEigenvalue/Basic.lean": "9fa38953e16ad92158c075eaea13cf990d320a7fbbc8b69d9e7ff3c1fa83befd",
+    "CayleyGraphsSecondEigenvalue/CauchyFrobenius.lean": "6b60603ff71937efff6df7ab26c98dddbde12edb6556938eac9703710d74ac31",
+    "CayleyGraphsSecondEigenvalue/CayleySpectrum.lean": "8742a4e30271d11145b3bf202e86ff682804af4176c7ff53e5f90cbdfcba04d0",
+    "CayleyGraphsSecondEigenvalue/MaxLeanProp9.lean": "208882b93536026e364a626b0ecbe425a5533bd15f93d6a3e57a3ac8366db448",
+    "CayleyGraphsSecondEigenvalue/PaperMaxLean.lean": "289b5635a01c83a165772a88b1901518e279264742fd93d378b91c077924e03a",
+    "CayleyGraphsSecondEigenvalue/Spectrum.lean": "c82bc173e4a118edbfb39f78fb8711be8c9f45738be7561d47613c51c244673c",
+    "CayleyGraphsSecondEigenvalue/Supplement.lean": "a431a6e1a87362daec7f95020be0117ac65c8e7cffa7f4342a1f71f3051c6e4c",
+    "CayleyGraphsSecondEigenvalue/SymmetricGroupCharacters.lean": "5762ede77be1355a3d6eb7fe901f6c584aaf8b1b1e14e975613b069c7fedf200",
+    "CayleyGraphsSecondEigenvalue/Table1Uniform.lean": "ac127914d49c697c2c29e8496ecb529517f9bd80b3f69f7545aa66f1411a06b5",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "05c35022c12decd0be7adfe77308be4c13598033c551a7e62c9724225db7ea38"
+  },
+  "per_file_code_signatures": {
+    "CayleyGraphsSecondEigenvalue.lean": {
+      "code_sha256": "293a527a3cb124d16c937f868aa551deb6d77f8c011a6692760e3f12b1560287",
+      "code_lines": 6,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CayleyGraphsSecondEigenvalue/Basic.lean": {
+      "code_sha256": "e7581856a5f41bf52797e8ad8e9d7280b07bf2b683ef1bad15093f2488cb7b0f",
+      "code_lines": 1084,
+      "doc_slots": [
+        [
+          21,
+          false,
+          "mod_doc"
+        ],
+        [
+          23,
+          false,
+          "mod_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "mod_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "mod_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "mod_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          229,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "mod_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          237,
+          false,
+          "decl_doc"
+        ],
+        [
+          239,
+          false,
+          "decl_doc"
+        ],
+        [
+          241,
+          false,
+          "decl_doc"
+        ],
+        [
+          243,
+          false,
+          "decl_doc"
+        ],
+        [
+          247,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "mod_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          258,
+          false,
+          "decl_doc"
+        ],
+        [
+          269,
+          false,
+          "decl_doc"
+        ],
+        [
+          296,
+          false,
+          "decl_doc"
+        ],
+        [
+          342,
+          false,
+          "decl_doc"
+        ],
+        [
+          357,
+          false,
+          "mod_doc"
+        ],
+        [
+          427,
+          false,
+          "mod_doc"
+        ],
+        [
+          448,
+          false,
+          "decl_doc"
+        ],
+        [
+          483,
+          false,
+          "decl_doc"
+        ],
+        [
+          544,
+          false,
+          "mod_doc"
+        ],
+        [
+          635,
+          false,
+          "decl_doc"
+        ],
+        [
+          760,
+          false,
+          "mod_doc"
+        ],
+        [
+          787,
+          false,
+          "mod_doc"
+        ],
+        [
+          791,
+          false,
+          "decl_doc"
+        ],
+        [
+          796,
+          false,
+          "decl_doc"
+        ],
+        [
+          907,
+          false,
+          "decl_doc"
+        ],
+        [
+          911,
+          false,
+          "decl_doc"
+        ],
+        [
+          915,
+          false,
+          "decl_doc"
+        ],
+        [
+          922,
+          false,
+          "decl_doc"
+        ],
+        [
+          927,
+          false,
+          "decl_doc"
+        ],
+        [
+          930,
+          false,
+          "decl_doc"
+        ],
+        [
+          935,
+          false,
+          "decl_doc"
+        ],
+        [
+          941,
+          false,
+          "decl_doc"
+        ],
+        [
+          945,
+          false,
+          "decl_doc"
+        ],
+        [
+          949,
+          false,
+          "decl_doc"
+        ],
+        [
+          955,
+          false,
+          "decl_doc"
+        ],
+        [
+          961,
+          false,
+          "decl_doc"
+        ],
+        [
+          967,
+          false,
+          "decl_doc"
+        ],
+        [
+          976,
+          false,
+          "decl_doc"
+        ],
+        [
+          980,
+          false,
+          "decl_doc"
+        ],
+        [
+          983,
+          false,
+          "decl_doc"
+        ],
+        [
+          985,
+          false,
+          "mod_doc"
+        ],
+        [
+          1045,
+          false,
+          "decl_doc"
+        ],
+        [
+          1058,
+          false,
+          "decl_doc"
+        ],
+        [
+          1069,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CayleyGraphsSecondEigenvalue/CauchyFrobenius.lean": {
+      "code_sha256": "4fc62f94c19bb3ac2ab65c8e375820490647db89036d4ada0519db0a4cbe1140",
+      "code_lines": 682,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          215,
+          false,
+          "decl_doc"
+        ],
+        [
+          225,
+          false,
+          "decl_doc"
+        ],
+        [
+          227,
+          false,
+          "decl_doc"
+        ],
+        [
+          239,
+          false,
+          "decl_doc"
+        ],
+        [
+          271,
+          false,
+          "decl_doc"
+        ],
+        [
+          282,
+          false,
+          "decl_doc"
+        ],
+        [
+          290,
+          false,
+          "decl_doc"
+        ],
+        [
+          341,
+          false,
+          "decl_doc"
+        ],
+        [
+          375,
+          false,
+          "decl_doc"
+        ],
+        [
+          487,
+          false,
+          "decl_doc"
+        ],
+        [
+          526,
+          false,
+          "decl_doc"
+        ],
+        [
+          553,
+          false,
+          "decl_doc"
+        ],
+        [
+          558,
+          false,
+          "decl_doc"
+        ],
+        [
+          623,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CayleyGraphsSecondEigenvalue/CayleySpectrum.lean": {
+      "code_sha256": "3c00204d34e3304ef5b4b2d64c2f63992ae25401292abeb00fb6ccc322e9b5f1",
+      "code_lines": 1049,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          201,
+          false,
+          "decl_doc"
+        ],
+        [
+          258,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          300,
+          false,
+          "decl_doc"
+        ],
+        [
+          323,
+          false,
+          "decl_doc"
+        ],
+        [
+          543,
+          false,
+          "decl_doc"
+        ],
+        [
+          545,
+          false,
+          "decl_doc"
+        ],
+        [
+          549,
+          false,
+          "decl_doc"
+        ],
+        [
+          561,
+          false,
+          "decl_doc"
+        ],
+        [
+          606,
+          false,
+          "decl_doc"
+        ],
+        [
+          667,
+          false,
+          "decl_doc"
+        ],
+        [
+          669,
+          false,
+          "decl_doc"
+        ],
+        [
+          691,
+          false,
+          "decl_doc"
+        ],
+        [
+          778,
+          false,
+          "decl_doc"
+        ],
+        [
+          809,
+          false,
+          "decl_doc"
+        ],
+        [
+          919,
+          false,
+          "decl_doc"
+        ],
+        [
+          982,
+          false,
+          "decl_doc"
+        ],
+        [
+          1043,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CayleyGraphsSecondEigenvalue/MaxLeanProp9.lean": {
+      "code_sha256": "3facaebbb48aa4d18e5b1ffb992891d6169f2b3fc58069b6816d7cf5cbb8e8c8",
+      "code_lines": 825,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ],
+        [
+          381,
+          false,
+          "decl_doc"
+        ],
+        [
+          425,
+          false,
+          "decl_doc"
+        ],
+        [
+          517,
+          false,
+          "decl_doc"
+        ],
+        [
+          573,
+          false,
+          "decl_doc"
+        ],
+        [
+          637,
+          false,
+          "decl_doc"
+        ],
+        [
+          710,
+          false,
+          "decl_doc"
+        ],
+        [
+          748,
+          false,
+          "decl_doc"
+        ],
+        [
+          777,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CayleyGraphsSecondEigenvalue/PaperMaxLean.lean": {
+      "code_sha256": "2f4fb224e53b02bebf6751e6c96da965881faf72082c235e30d4f5483d4ae52b",
+      "code_lines": 61,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CayleyGraphsSecondEigenvalue/Sanity.lean": {
+      "code_sha256": "d73e5afb28959f10861f857bec5d5b91a1d65607a5613785e7d35525615905b0",
+      "code_lines": 296,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "mod_doc"
+        ],
+        [
+          132,
+          false,
+          "mod_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          160,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          198,
+          false,
+          "decl_doc"
+        ],
+        [
+          200,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "mod_doc"
+        ],
+        [
+          238,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CayleyGraphsSecondEigenvalue/Spectrum.lean": {
+      "code_sha256": "ed9bf4f7e090336d65194eba6fb2b98f6f23844e4a7a3236104d0d997df967a1",
+      "code_lines": 763,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "mod_doc"
+        ],
+        [
+          443,
+          false,
+          "mod_doc"
+        ],
+        [
+          570,
+          false,
+          "decl_doc"
+        ],
+        [
+          597,
+          false,
+          "decl_doc"
+        ],
+        [
+          600,
+          false,
+          "mod_doc"
+        ],
+        [
+          600,
+          false,
+          "decl_doc"
+        ],
+        [
+          605,
+          false,
+          "decl_doc"
+        ],
+        [
+          607,
+          false,
+          "decl_doc"
+        ],
+        [
+          611,
+          false,
+          "decl_doc"
+        ],
+        [
+          615,
+          false,
+          "decl_doc"
+        ],
+        [
+          620,
+          false,
+          "decl_doc"
+        ],
+        [
+          624,
+          false,
+          "mod_doc"
+        ],
+        [
+          624,
+          false,
+          "decl_doc"
+        ],
+        [
+          629,
+          false,
+          "decl_doc"
+        ],
+        [
+          643,
+          false,
+          "decl_doc"
+        ],
+        [
+          656,
+          false,
+          "decl_doc"
+        ],
+        [
+          681,
+          false,
+          "decl_doc"
+        ],
+        [
+          689,
+          false,
+          "decl_doc"
+        ],
+        [
+          725,
+          false,
+          "decl_doc"
+        ],
+        [
+          733,
+          false,
+          "decl_doc"
+        ],
+        [
+          751,
+          false,
+          "mod_doc"
+        ],
+        [
+          751,
+          false,
+          "decl_doc"
+        ],
+        [
+          754,
+          false,
+          "decl_doc"
+        ],
+        [
+          756,
+          false,
+          "decl_doc"
+        ],
+        [
+          760,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CayleyGraphsSecondEigenvalue/Supplement.lean": {
+      "code_sha256": "ae76975ee4221f29e0260777cd042200423c6a16478039153ff0926b354f6180",
+      "code_lines": 260,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "mod_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "mod_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "mod_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "mod_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "mod_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          198,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "mod_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CayleyGraphsSecondEigenvalue/SymmetricGroupCharacters.lean": {
+      "code_sha256": "7bb4dab16fb2592a7511b6eec03ba8278d5e910ecd0b1d0d530d67d033dfe310",
+      "code_lines": 2021,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "mod_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ],
+        [
+          386,
+          false,
+          "mod_doc"
+        ],
+        [
+          387,
+          false,
+          "decl_doc"
+        ],
+        [
+          462,
+          false,
+          "decl_doc"
+        ],
+        [
+          518,
+          false,
+          "decl_doc"
+        ],
+        [
+          563,
+          false,
+          "mod_doc"
+        ],
+        [
+          564,
+          false,
+          "decl_doc"
+        ],
+        [
+          566,
+          false,
+          "decl_doc"
+        ],
+        [
+          570,
+          false,
+          "decl_doc"
+        ],
+        [
+          595,
+          false,
+          "decl_doc"
+        ],
+        [
+          612,
+          false,
+          "decl_doc"
+        ],
+        [
+          654,
+          false,
+          "decl_doc"
+        ],
+        [
+          761,
+          false,
+          "mod_doc"
+        ],
+        [
+          762,
+          false,
+          "decl_doc"
+        ],
+        [
+          764,
+          false,
+          "decl_doc"
+        ],
+        [
+          841,
+          false,
+          "decl_doc"
+        ],
+        [
+          931,
+          false,
+          "decl_doc"
+        ],
+        [
+          985,
+          false,
+          "decl_doc"
+        ],
+        [
+          1105,
+          false,
+          "decl_doc"
+        ],
+        [
+          1135,
+          false,
+          "decl_doc"
+        ],
+        [
+          1193,
+          false,
+          "mod_doc"
+        ],
+        [
+          1193,
+          false,
+          "decl_doc"
+        ],
+        [
+          1213,
+          false,
+          "decl_doc"
+        ],
+        [
+          1229,
+          false,
+          "decl_doc"
+        ],
+        [
+          1235,
+          false,
+          "decl_doc"
+        ],
+        [
+          1302,
+          false,
+          "decl_doc"
+        ],
+        [
+          1444,
+          false,
+          "decl_doc"
+        ],
+        [
+          1481,
+          false,
+          "decl_doc"
+        ],
+        [
+          1496,
+          false,
+          "decl_doc"
+        ],
+        [
+          1558,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CayleyGraphsSecondEigenvalue/Table1Uniform.lean": {
+      "code_sha256": "ba7e960dcb83e6e4c09e3bf95e1d8ce71bbee60e61d76cd4f7b44ed47f27e13f",
+      "code_lines": 1617,
+      "doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "mod_doc"
+        ],
+        [
+          231,
+          false,
+          "mod_doc"
+        ],
+        [
+          495,
+          false,
+          "mod_doc"
+        ],
+        [
+          588,
+          false,
+          "mod_doc"
+        ],
+        [
+          598,
+          false,
+          "decl_doc"
+        ],
+        [
+          625,
+          false,
+          "decl_doc"
+        ],
+        [
+          660,
+          false,
+          "decl_doc"
+        ],
+        [
+          698,
+          false,
+          "decl_doc"
+        ],
+        [
+          799,
+          false,
+          "decl_doc"
+        ],
+        [
+          901,
+          false,
+          "mod_doc"
+        ],
+        [
+          915,
+          false,
+          "decl_doc"
+        ],
+        [
+          984,
+          false,
+          "decl_doc"
+        ],
+        [
+          1017,
+          false,
+          "decl_doc"
+        ],
+        [
+          1064,
+          false,
+          "decl_doc"
+        ],
+        [
+          1068,
+          false,
+          "decl_doc"
+        ],
+        [
+          1187,
+          false,
+          "decl_doc"
+        ],
+        [
+          1370,
+          false,
+          "decl_doc"
+        ],
+        [
+          1551,
+          false,
+          "decl_doc"
+        ],
+        [
+          1556,
+          false,
+          "mod_doc"
+        ],
+        [
+          1556,
+          false,
+          "decl_doc"
+        ],
+        [
+          1561,
+          false,
+          "decl_doc"
+        ],
+        [
+          1579,
+          false,
+          "decl_doc"
+        ],
+        [
+          1594,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CayleyGraphsSecondEigenvalue/Verify.lean": {
+      "code_sha256": "c335e09d6a1414fcfa749c296652c86b24a64af3b12f68668acfccfaa34f89fd",
+      "code_lines": 253,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CayleyGraphsSecondEigenvalue/VerifyDraft4.lean": {
+      "code_sha256": "c335e09d6a1414fcfa749c296652c86b24a64af3b12f68668acfccfaa34f89fd",
+      "code_lines": 253,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CayleyGraphsSecondEigenvalue/VerifyMaxLean.lean": {
+      "code_sha256": "f1ace93594b17c6ed8d6053438e42f82e0d8d22c1d6416233616a9afdd7b5fc0",
+      "code_lines": 46,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "05c35022c12decd0be7adfe77308be4c13598033c551a7e62c9724225db7ea38",
+    "lakefile.toml": "f1efa2eb71b05d2f9bff2ea86f56d9df6b3bd581fa0b9d797d9ca85dc21b0e8c"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "CayleyGraphsSecondEigenvalue.Admissible41_mutant",
+      "CayleyGraphsSecondEigenvalue.chiB_mutant",
+      "CayleyGraphsSecondEigenvalue.eig_23_Hc",
+      "CayleyGraphsSecondEigenvalue.eig_7_sgn",
+      "CayleyGraphsSecondEigenvalue.conjecture_6_1_integrality_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.isPartition_mutant",
+      "CayleyGraphsSecondEigenvalue.conjecture_4_1_identity_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.admissible61_23_base",
+      "CayleyGraphsSecondEigenvalue.conjecture_6_1_classify_even_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.conjecture_4_1_singleton_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.conjecture_6_1_classify_lt_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.conjecture_6_1_classify_eq_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.chiA_ground_transposition",
+      "CayleyGraphsSecondEigenvalue.unbeta_mutant",
+      "CayleyGraphsSecondEigenvalue.V61_ground",
+      "CayleyGraphsSecondEigenvalue.cycleClassCard_mutant",
+      "CayleyGraphsSecondEigenvalue.P61_ground",
+      "CayleyGraphsSecondEigenvalue.F41_ground_boundary",
+      "CayleyGraphsSecondEigenvalue.admissible41_7",
+      "CayleyGraphsSecondEigenvalue.conjecture_6_1_classify_gt_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.max61_ground",
+      "CayleyGraphsSecondEigenvalue.conjecture_4_1_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.tieTerm_ground",
+      "CayleyGraphsSecondEigenvalue.conjecture_6_1_family_full_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.tieTerm_mutant",
+      "CayleyGraphsSecondEigenvalue.hookProd_ground",
+      "CayleyGraphsSecondEigenvalue.conjecture_6_1_strict_le_21_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.chiA_mutant",
+      "CayleyGraphsSecondEigenvalue.chiT_ground",
+      "CayleyGraphsSecondEigenvalue.conjecture_6_1_unique_23_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.familyN_strictMono_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.familyN_ground",
+      "CayleyGraphsSecondEigenvalue.cycleUnionFinset_ground",
+      "CayleyGraphsSecondEigenvalue.eig_23_H",
+      "CayleyGraphsSecondEigenvalue.mnCycle_ground",
+      "CayleyGraphsSecondEigenvalue.cycleClassCard_ground_full",
+      "CayleyGraphsSecondEigenvalue.conjecture_6_1_family_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.chiSgn_ground",
+      "CayleyGraphsSecondEigenvalue.mnCycle_mutant",
+      "CayleyGraphsSecondEigenvalue.cayleyCycleGraph_mutant",
+      "CayleyGraphsSecondEigenvalue.table1_all_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.tied23_ground",
+      "CayleyGraphsSecondEigenvalue.tau41_mutant",
+      "CayleyGraphsSecondEigenvalue.admissible61_23",
+      "CayleyGraphsSecondEigenvalue.eig_23_sgn",
+      "CayleyGraphsSecondEigenvalue.max61_7_eq",
+      "CayleyGraphsSecondEigenvalue.insertDesc_ground",
+      "CayleyGraphsSecondEigenvalue.tied23_mutant",
+      "CayleyGraphsSecondEigenvalue.chiH_ground",
+      "CayleyGraphsSecondEigenvalue.P61_mutant",
+      "CayleyGraphsSecondEigenvalue.parts_ground",
+      "CayleyGraphsSecondEigenvalue.familyN_mutant",
+      "CayleyGraphsSecondEigenvalue.partsAux_ground",
+      "CayleyGraphsSecondEigenvalue.chiTc_ground",
+      "CayleyGraphsSecondEigenvalue.dim_ground",
+      "CayleyGraphsSecondEigenvalue.cycleClassCard_ground",
+      "CayleyGraphsSecondEigenvalue.tau41_ground",
+      "CayleyGraphsSecondEigenvalue.Admissible61_ground",
+      "CayleyGraphsSecondEigenvalue.cayleyEig_ground",
+      "CayleyGraphsSecondEigenvalue.Admissible61_mutant_one",
+      "CayleyGraphsSecondEigenvalue.table1_window_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.chiTc_mutant",
+      "CayleyGraphsSecondEigenvalue.F41_ground",
+      "CayleyGraphsSecondEigenvalue.V61_mutant",
+      "CayleyGraphsSecondEigenvalue.chiT_mutant",
+      "CayleyGraphsSecondEigenvalue.chiHc_mutant",
+      "CayleyGraphsSecondEigenvalue.paper_proposition_9_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.conjP_mutant",
+      "CayleyGraphsSecondEigenvalue.eig_7_Hc",
+      "CayleyGraphsSecondEigenvalue.cayley23Graph_ground",
+      "CayleyGraphsSecondEigenvalue.eig_23_Tc",
+      "CayleyGraphsSecondEigenvalue.tie_23",
+      "CayleyGraphsSecondEigenvalue.chiA_ground",
+      "CayleyGraphsSecondEigenvalue.dim_mutant",
+      "CayleyGraphsSecondEigenvalue.admissible61_7_five",
+      "CayleyGraphsSecondEigenvalue.strict_7",
+      "CayleyGraphsSecondEigenvalue.mnChi_ground",
+      "CayleyGraphsSecondEigenvalue.eig_7_Tc",
+      "CayleyGraphsSecondEigenvalue.Admissible41_mutant_even",
+      "CayleyGraphsSecondEigenvalue.cayleyCycleGraph_ground",
+      "CayleyGraphsSecondEigenvalue.chiHc_ground",
+      "CayleyGraphsSecondEigenvalue.cayley23Graph_mutant",
+      "CayleyGraphsSecondEigenvalue.unbeta_ground",
+      "CayleyGraphsSecondEigenvalue.Admissible41_ground",
+      "CayleyGraphsSecondEigenvalue.Admissible61_mutant",
+      "CayleyGraphsSecondEigenvalue.conjecture_6_1_weighted_average_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.conjecture_6_1_tie_four_way_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.chiB_ground",
+      "CayleyGraphsSecondEigenvalue.eig_7_H",
+      "CayleyGraphsSecondEigenvalue.cayleyEig_mutant",
+      "CayleyGraphsSecondEigenvalue.cayleyCycleGraph_table1_eigenvalues_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.insertDesc_mutant",
+      "CayleyGraphsSecondEigenvalue.Admissible41_mutant_missing",
+      "CayleyGraphsSecondEigenvalue.beta_mutant",
+      "CayleyGraphsSecondEigenvalue.chiSgn_mutant",
+      "CayleyGraphsSecondEigenvalue.partsAux_mutant",
+      "CayleyGraphsSecondEigenvalue.conjecture_6_1_weak_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.beta_ground",
+      "CayleyGraphsSecondEigenvalue.mnChi_mutant",
+      "CayleyGraphsSecondEigenvalue.tieSum_mutant",
+      "CayleyGraphsSecondEigenvalue.tieSum_ground",
+      "CayleyGraphsSecondEigenvalue.conjP_ground",
+      "CayleyGraphsSecondEigenvalue.hookProd_mutant",
+      "CayleyGraphsSecondEigenvalue.parts_mutant",
+      "CayleyGraphsSecondEigenvalue.admissible61_7",
+      "CayleyGraphsSecondEigenvalue.conjecture_6_1_differences_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.admissible61_7_two",
+      "CayleyGraphsSecondEigenvalue.F41_mutant",
+      "CayleyGraphsSecondEigenvalue.cycleUnionFinset_mutant",
+      "CayleyGraphsSecondEigenvalue.conjecture_6_1_even_gap_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.max61_mutant",
+      "CayleyGraphsSecondEigenvalue.isPartition_ground",
+      "CayleyGraphsSecondEigenvalue.conjecture_6_1_tie_iff_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.chiH_mutant",
+      "CayleyGraphsSecondEigenvalue.F41_boundary_nonvacuous",
+      "CayleyGraphsSecondEigenvalue.F41_pos_nonvacuous"
+    ],
+    "nonvacuous_witnesses": 25,
+    "positive_tests": 54,
+    "negative_tests": 37,
+    "errors": []
   }
 }

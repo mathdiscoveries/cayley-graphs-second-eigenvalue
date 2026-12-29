@@ -9,9 +9,10 @@ public import CayleyGraphsSecondEigenvalue.PaperMaxLean
 /-!
 # Complete Pure-Kernel Axiom Audit for Draft 4 (`CayleyGraphsSecondEigenvalue.PaperMaxLean`)
 
-Prints `#print axioms` for 100% of all 228 public theorem and lemma declarations across
+Prints `#print axioms` for 100% of all 251 public theorem and lemma declarations across
 the full `PaperMaxLean` import closure (`Basic`, `Supplement`, `Spectrum`, `CauchyFrobenius`,
-`CayleySpectrum`, `SymmetricGroupCharacters`, `MaxLeanProp9`, and `PaperMaxLean`).
+`CayleySpectrum`, `SymmetricGroupCharacters`, `Table1Uniform`, `MaxLeanProp9`, and
+`PaperMaxLean`).
 Every declaration must depend solely on subsets of `{propext, Classical.choice, Quot.sound}`.
 -/
 
@@ -244,5 +245,28 @@ Every declaration must depend solely on subsets of `{propext, Classical.choice, 
 #print axioms CayleyGraphsSecondEigenvalue.MaxLeanProp9.proposition_9_real
 #print axioms CayleyGraphsSecondEigenvalue.MaxLeanProp9.proposition_9_rat
 #print axioms CayleyGraphsSecondEigenvalue.MaxLeanProp9.exists_unique_irrep_of_partition
+#print axioms CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph_hasEigenvalue_of_partition
+#print axioms CayleyGraphsSecondEigenvalue.MaxLeanProp9.table1_irreducible_characters
 #print axioms CayleyGraphsSecondEigenvalue.MaxLeanProp9.table1_irreducible_characters_window
+#print axioms CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph_table1_eigenvalues
+#print axioms CayleyGraphsSecondEigenvalue.Table1Uniform.exists_perm_cycleType_singleton
+#print axioms CayleyGraphsSecondEigenvalue.Table1Uniform.coeff_psum_one_pow
+#print axioms CayleyGraphsSecondEigenvalue.Table1Uniform.permChar_one_eq_multinomial
+#print axioms CayleyGraphsSecondEigenvalue.Table1Uniform.permChar_cycle_eq_sum_multinomial
+#print axioms CayleyGraphsSecondEigenvalue.Table1Uniform.mnChi_triv
+#print axioms CayleyGraphsSecondEigenvalue.Table1Uniform.mnChi_B
+#print axioms CayleyGraphsSecondEigenvalue.Table1Uniform.mnChi_T
+#print axioms CayleyGraphsSecondEigenvalue.Table1Uniform.mnChi_H
+#print axioms CayleyGraphsSecondEigenvalue.Table1Uniform.mnChi_A
+#print axioms CayleyGraphsSecondEigenvalue.Table1Uniform.conjP_isPartition
+#print axioms CayleyGraphsSecondEigenvalue.Table1Uniform.conjP_conjP
+#print axioms CayleyGraphsSecondEigenvalue.Table1Uniform.hookProd_conjP
+#print axioms CayleyGraphsSecondEigenvalue.Table1Uniform.dim_conjP
+#print axioms CayleyGraphsSecondEigenvalue.Table1Uniform.betaVec_conjP_reflected_complement
+#print axioms CayleyGraphsSecondEigenvalue.Table1Uniform.mnCycle_conjP
+#print axioms CayleyGraphsSecondEigenvalue.Table1Uniform.mnChi_conjP
+#print axioms CayleyGraphsSecondEigenvalue.Table1Uniform.conjP_triv
+#print axioms CayleyGraphsSecondEigenvalue.Table1Uniform.conjP_T
+#print axioms CayleyGraphsSecondEigenvalue.Table1Uniform.conjP_H
+#print axioms CayleyGraphsSecondEigenvalue.Table1Uniform.table1_all
 #print axioms CayleyGraphsSecondEigenvalue.PaperMaxLean.paper_proposition_9

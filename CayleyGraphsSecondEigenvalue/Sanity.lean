@@ -7,7 +7,8 @@ module
 public import CayleyGraphsSecondEigenvalue
 public import CayleyGraphsSecondEigenvalue.MaxLeanProp9
 public import CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters
-import Mathlib.Tactic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Parity
 
 /-!
 # Sanity receipts for the frozen `Challenge.lean` of `CayleyGraphsSecondEigenvalue`
@@ -376,6 +377,15 @@ theorem table1_window_nonvacuous :
 theorem paper_proposition_9_nonvacuous :
     ∃ (_ : DecidableRel MaxLeanProp9.cayley23Graph.Adj), True :=
   ⟨Classical.decRel _, trivial⟩
+
+theorem table1_all_nonvacuous :
+    ∃ (n : ℕ) (_ : 5 ≤ n) (k : ℕ) (_ : 2 ≤ k) (_ : k ≤ n), True :=
+  ⟨5, le_rfl, 2, le_rfl, by decide, trivial⟩
+
+theorem cayleyCycleGraph_table1_eigenvalues_nonvacuous :
+    ∃ (n : ℕ) (_ : 5 ≤ n) (I : Finset ℕ) (_ : I ⊆ Finset.Icc 2 n)
+      (_ : DecidableRel (MaxLeanProp9.cayleyCycleGraph n I).Adj), True :=
+  ⟨5, le_rfl, {2}, by decide, Classical.decRel _, trivial⟩
 
 /-! ## Affirmative and Negative Definition Tests (`Spectrum`, `SymmetricGroupCharacters`, `MaxLeanProp9`) -/
 

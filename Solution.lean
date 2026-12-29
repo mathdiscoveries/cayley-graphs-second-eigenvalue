@@ -17,12 +17,12 @@ public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.Analysis.Complex.Basic
 import CayleyGraphsSecondEigenvalue
-import Mathlib.Tactic
+import Mathlib.Tactic.SplitIfs
 
 /-!
 # Palomar Solution Module for `CayleyGraphsSecondEigenvalueChallenge`
 
-Exports all 28 theorems of `CayleyGraphsSecondEigenvalue` against the
+Exports all 30 theorems of `CayleyGraphsSecondEigenvalue` against the
 identical challenge definitions, with zero `sorry`, zero `native_decide`, and
 standard axioms `[propext, Classical.choice, Quot.sound]` only.
 
@@ -535,5 +535,60 @@ theorem paper_proposition_9 [DecidableRel cayley23Graph.Adj] :
     (875 * (Nat.factorial 18 : ℝ)) / 384142422343680000 = 175 / 12 := by
   simp only [mnChi_eq]
   exact @CayleyGraphsSecondEigenvalue.PaperMaxLean.paper_proposition_9 ‹DecidableRel cayley23Graph.Adj›
+
+/-! ## Uniform Table 1 Character and Eigenvalue Realization for All `n ≥ 5` -/
+
+/-- **Uniform Table 1 Murnaghan–Nakayama Theorem (all `n ≥ 5`):** for every `n ≥ 5` and
+every `2 ≤ k ≤ n`, all seven closed-form normalized characters (`chiB`, `chiA`, `chiT`,
+`chiH`, `chiSgn`, `chiTc`, `chiHc`) equal the normalized Murnaghan–Nakayama values `mnChi`
+of their respective partitions `[n - 1, 1]`, `[n - 3, 2, 1]`, `[n - 2, 2]`, `[n - 2, 1, 1]`,
+`List.replicate n 1`, `2 :: 2 :: List.replicate (n - 4) 1`, and
+`3 :: List.replicate (n - 3) 1`. -/
+theorem table1_all (n : ℕ) (h5 : 5 ≤ n) (k : ℕ) (hk2 : 2 ≤ k) (hkn : k ≤ n) :
+    chiB n k = mnChi [n - 1, 1] n k ∧
+      chiA n k = mnChi [n - 3, 2, 1] n k ∧
+      chiT n k = mnChi [n - 2, 2] n k ∧
+      chiH n k = mnChi [n - 2, 1, 1] n k ∧
+      chiSgn n k = mnChi (List.replicate n 1) n k ∧
+      chiTc n k = mnChi (2 :: 2 :: List.replicate (n - 4) 1) n k ∧
+      chiHc n k = mnChi (3 :: List.replicate (n - 3) 1) n k := by
+  simp only [mnChi_eq]
+  exact CayleyGraphsSecondEigenvalue.Table1Uniform.table1_all n h5 k hk2 hkn
+
+/-- **Uniform Table 1 Cayley Graph Eigenvalue Realization (all `n ≥ 5`, `I ⊆ [2, n]`):**
+for every `n ≥ 5`, every `I ⊆ Finset.Icc 2 n`, and any `DecidableRel (cayleyCycleGraph n I).Adj`,
+the actual normal Cayley graph `cayleyCycleGraph n I` on `Equiv.Perm (Fin n)` is regular of
+degree `(cycleUnionFinset n I).card`, and all seven closed-form Frobenius sums `cayleyEig`
+equal their partition Murnaghan–Nakayama sums and are actual real eigenvalues of
+`((cayleyCycleGraph n I).adjMatrix ℝ).toLin'`. -/
+theorem cayleyCycleGraph_table1_eigenvalues (n : ℕ) (h5 : 5 ≤ n) (I : Finset ℕ)
+    (hI : I ⊆ Finset.Icc 2 n) [DecidableRel (cayleyCycleGraph n I).Adj] :
+    (cayleyCycleGraph n I).IsRegularOfDegree (cycleUnionFinset n I).card ∧
+    (cayleyEig chiB n I = cayleyEig (mnChi [n - 1, 1]) n I ∧
+      Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig chiB n I : ℝ)) ∧
+    (cayleyEig chiA n I = cayleyEig (mnChi [n - 3, 2, 1]) n I ∧
+      Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig chiA n I : ℝ)) ∧
+    (cayleyEig chiT n I = cayleyEig (mnChi [n - 2, 2]) n I ∧
+      Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig chiT n I : ℝ)) ∧
+    (cayleyEig chiH n I = cayleyEig (mnChi [n - 2, 1, 1]) n I ∧
+      Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig chiH n I : ℝ)) ∧
+    (cayleyEig chiSgn n I = cayleyEig (mnChi (List.replicate n 1)) n I ∧
+      Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig chiSgn n I : ℝ)) ∧
+    (cayleyEig chiTc n I =
+        cayleyEig (mnChi (2 :: 2 :: List.replicate (n - 4) 1)) n I ∧
+      Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig chiTc n I : ℝ)) ∧
+    (cayleyEig chiHc n I =
+        cayleyEig (mnChi (3 :: List.replicate (n - 3) 1)) n I ∧
+      Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig chiHc n I : ℝ)) := by
+  simp only [mnChi_eq]
+  exact @CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph_table1_eigenvalues
+    n h5 I hI ‹DecidableRel (cayleyCycleGraph n I).Adj›
 
 end CayleyGraphsSecondEigenvalueChallenge

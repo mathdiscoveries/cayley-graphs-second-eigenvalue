@@ -7,16 +7,19 @@ module
 public import CayleyGraphsSecondEigenvalue.Basic
 public import CayleyGraphsSecondEigenvalue.Supplement
 public import CayleyGraphsSecondEigenvalue.Spectrum
+public import CayleyGraphsSecondEigenvalue.Table1Uniform
 public import CayleyGraphsSecondEigenvalue.MaxLeanProp9
 
 /-!
-# Full 9/9 Max-Lean Paper Statements (`CayleyGraphsSecondEigenvalue.PaperMaxLean`)
+# Lean statements of the nine main results (`CayleyGraphsSecondEigenvalue.PaperMaxLean`)
 
-Additive umbrella module uniting the existing 8/9 formalization (`Basic`, `Supplement`, `Spectrum`)
-with the unconditional pure-kernel proof of Proposition 9 (`MaxLeanProp9`, `CayleySpectrum`,
-`CauchyFrobenius`, `SymmetricGroupCharacters`) for the actual normal Cayley graph
-`Cay(S_23, C(23, {19, 22, 23}))` on `Equiv.Perm (Fin 23)` and the Table 1 irreducible-character
-realization over odd `7 ≤ n ≤ 25`.
+Umbrella module uniting Theorems 1–7 and Corollary 8 (`Basic`, `Supplement`, `Spectrum`,
+`Table1Uniform`) with the unconditional pure-kernel proof of Proposition 9 (`MaxLeanProp9`,
+`CayleySpectrum`, `CauchyFrobenius`, `SymmetricGroupCharacters`) for the actual normal Cayley graph
+`Cay(S_23, C(23, {19, 22, 23}))` on `Equiv.Perm (Fin 23)` and the uniform Table 1
+irreducible-character and Cayley-eigenvalue realization for all `n ≥ 5` (`Table1Uniform`,
+`MaxLeanProp9`). Only the global ranking for general `n` and `I` (reducing the second largest
+eigenvalue to the candidate partitions) cites Li, Xia and Zhou (Theorems 4.6(c) and 6.3(b)).
 -/
 
 @[expose] public section

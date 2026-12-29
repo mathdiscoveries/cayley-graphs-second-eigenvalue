@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Closed-Form Character-Sum Theorems for Li-Xia-Zhou (JCTA 2024) Conjectures 4.1 and 6.1 and Direct Adjacency Spectrum of Cay(S_23, C(23, {19, 22, 23}))"
-  description: "Lean 4.35 + Mathlib formalization addressing Conjectures 4.1 and 6.1 of Li, Xia, and Zhou (JCTA 206 (2024) 105885, arXiv:2302.04022v1). For all odd n >= 7, the compared general-order theorems prove Conjecture 4.1 and weakened Conjecture 6.1 (<=), characterize equality via I = O u {n-1, n} with O odd in [3, n-2] and S(O) = 1, prove strict Conjecture 6.1 for odd 7 <= n <= 21, and refute strict Conjecture 6.1 at infinitely many odd n >= 23 (uniquely among 2^20 admissible sets at n = 23 via {19, 22, 23}, and along n_a = a! - a + 3 for even a >= 4) for rational Frobenius sums from Li-Xia-Zhou Table 2 and Lemma 2.3. All seven closed forms are verified as true S_n irreducible characters for odd 7 <= n <= 25 (for n > 25, graph-eigenvalue interpretation relies on those formulas; Theorem 6.3(b) stays external). Compared Proposition 9 characterizes the complex eigenvalue set and top-three real eigenvalues with multiplicities of Cay(S_23, C(23, {19, 22, 23})) unconditionally (general multiplicities are proved in supporting theorem MaxLeanProp9.cayley23_spectrum_complex). https://mathdiscoveries.org/results/cayley-graphs-second-eigenvalue"
+  description: "Lean 4.35 + Mathlib formalization addressing Conjectures 4.1 and 6.1 of Li, Xia, and Zhou (JCTA 206 (2024) 105885, arXiv:2302.04022v1). For all odd n >= 7, the compared general-order theorems prove Conjecture 4.1 and weakened Conjecture 6.1 (<=), characterize equality via I = O u {n-1, n} with O odd in [3, n-2] and S(O) = 1, prove strict Conjecture 6.1 for odd 7 <= n <= 21, and refute strict Conjecture 6.1 at infinitely many odd n >= 23 (uniquely among 2^20 admissible sets at n = 23 via {19, 22, 23}, and along n_a = a! - a + 3 for even a >= 4). For all n >= 5, the seven Table 1 closed forms are proved to be normalized irreducible characters of S_n at k-cycles, and their sums real eigenvalues of Cay(S_n, C(n, I)) (the global ranking Theorems 4.6(c) and 6.3(b) stay external). Compared Proposition 9 characterizes the complex eigenvalue set and top-three real eigenvalues with multiplicities of Cay(S_23, C(23, {19, 22, 23})) unconditionally. https://mathdiscoveries.org/results/cayley-graphs-second-eigenvalue"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -23,7 +23,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.24673243"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper (version 4). Lean proves 4 of 9 main results in full and the other 5 given the published character table for n above 25 (abstract claims: 3 of 8 in full and 5 given it; all numbered claims: 8 of 17 in full and 9 given it). Compared Proposition 9 (paper_proposition_9) is proved unconditionally on the actual normal Cayley graph Cay(S_23, C(23, {19, 22, 23})) via formalized Maschke, Wedderburn-Artin, Frobenius character, hook-length, and Murnaghan-Nakayama (k-cycle) theorems: it characterizes the set of complex eigenvalues and gives exact values and multiplicities for the three largest distinct real eigenvalues, while the general multiplicity formula for every eigenvalue is proved in the supporting library theorem MaxLeanProp9.cayley23_spectrum_complex. General-n theorems (Theorems 1-7, Corollary 8) are proved on rational Frobenius sums built from the closed-form normalized characters of Li-Xia-Zhou Table 2 / Parzanchevski-Puder Table 1 and Lemma 2.3, verified as true S_n irreducible characters for odd 7 <= n <= 25 (for odd n > 25, interpreting those sums as graph eigenvalues relies on published character formulas, and Theorem 6.3(b) stays external). All 9 main results, together with Lemma 10, the positivity conclusion of Lemma 11 (F41_pos), Propositions 12-16, and Corollary 17, are compared directly in Challenge.lean / Solution.lean / comparator.json; the explicit four-case closed-form decomposition of Lemma 11 (F41_closed_forms) is proved in CayleyGraphsSecondEigenvalue/Supplement.lean and not separately listed in comparator.json. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/cayley-graphs-second-eigenvalue."
+    note: "The companion paper (version 5). Lean proves 9 of 9 main results in full (abstract claims: 8 of 8 in full; all numbered claims: 17 of 17 in full). Compared Proposition 9 (paper_proposition_9) is proved unconditionally on the actual normal Cayley graph Cay(S_23, C(23, {19, 22, 23})) via formalized Maschke, Wedderburn-Artin, Frobenius character, hook-length, and Murnaghan-Nakayama (k-cycle) theorems: it characterizes the set of complex eigenvalues and gives exact values and multiplicities for the three largest distinct real eigenvalues, while the general multiplicity formula for every eigenvalue is proved in the supporting library theorem MaxLeanProp9.cayley23_spectrum_complex. General-n theorems (Theorems 1-7, Corollary 8) are proved on rational Frobenius sums built from the closed-form normalized characters of Li-Xia-Zhou Table 2 / Parzanchevski-Puder Table 1 and Lemma 2.3, and Table1Uniform.table1_all, MaxLeanProp9.table1_irreducible_characters, and MaxLeanProp9.cayleyCycleGraph_table1_eigenvalues prove unconditionally for all n >= 5 that all seven closed forms equal true normalized irreducible characters of S_n at every k-cycle (2 <= k <= n) and that their Frobenius sums are actual real adjacency eigenvalues of Cay(S_n, C(n, I)) for every I subseteq {2,...,n}; the background global ranking for general n and I (Theorems 4.6(c) and 6.3(b)) stays external. All 9 main results, together with Lemma 10, the positivity conclusion of Lemma 11 (F41_pos), Propositions 12-16, Corollary 17, and the two uniform n >= 5 realization theorems (table1_all and cayleyCycleGraph_table1_eigenvalues), are compared directly in Challenge.lean / Solution.lean / comparator.json; the explicit four-case closed-form decomposition of Lemma 11 (F41_closed_forms) is proved in CayleyGraphsSecondEigenvalue/Supplement.lean and not separately listed in comparator.json. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/cayley-graphs-second-eigenvalue."
   - title: "The second largest eigenvalue of normal Cayley graphs on symmetric groups generated by cycles"
     authors:
       - "Yuxuan Li"
@@ -33,7 +33,16 @@ sources:
     type: paper
     location: "https://doi.org/10.1016/j.jcta.2024.105885"
     relationship: background
-    note: "Source posing Conjectures 4.1 and 6.1 and supplying the Table 2 character formulas and Lemma 2.3 (it does not prove Conjecture 4.1 or refute Conjecture 6.1; those are the submitted results). Its background hook-character comparison (Lemma 4.3(d), originally stated by Li-Xia-Zhou as lambda_{(n-2,1^2)} >= lambda_{(3,1^{n-3})} with equality iff I contains only odd numbers other than n-1 and n-2) is reproved on the submitted Conjecture 6.1 domain (odd n >= 7 and admissible {n-1, n} subseteq I subseteq {2,...,n}) via conjecture_6_1_differences, conjecture_6_1_integrality, and conjecture_6_1_classify_even: on this domain, n-1 is even and mandatory while n-2 is odd, so the two hook-character sums satisfy lambda_{(n-2,1^2)}^I >= lambda_{(3,1^{n-3})}^I with equality if and only if I contains no even length at most n-3 (for example, equality holds at n = 7, I = {5, 6, 7}). The Table 2 closed forms (with Lemma 2.3) are the trusted input of cayleyEig and are checked against Murnaghan-Nakayama for odd 7 <= n <= 25 by table1_window. Proposition 2.1 and Theorems 4.6(c) and 6.3(b) are not formalized. Full LaTeX source of arXiv:2302.04022v1 read; theorem and lemma numbering follows arXiv:2302.04022v1."
+    note: "Source posing Conjectures 4.1 and 6.1 and supplying the Table 2 character formulas and Lemma 2.3 (it does not prove Conjecture 4.1 or refute Conjecture 6.1; those are the submitted results). Its background hook-character comparison (Lemma 4.3(d), originally stated by Li-Xia-Zhou as lambda_{(n-2,1^2)} >= lambda_{(3,1^{n-3})} with equality iff I contains only odd numbers other than n-1 and n-2) is reproved on the submitted Conjecture 6.1 domain (odd n >= 7 and admissible {n-1, n} subseteq I subseteq {2,...,n}) via conjecture_6_1_differences, conjecture_6_1_integrality, and conjecture_6_1_classify_even: on this domain, n-1 is even and mandatory while n-2 is odd, so the two hook-character sums satisfy lambda_{(n-2,1^2)}^I >= lambda_{(3,1^{n-3})}^I with equality if and only if I contains no even length at most n-3 (for example, equality holds at n = 7, I = {5, 6, 7}). The Table 2 closed forms (with Lemma 2.3) are now proved uniformly for all n >= 5 against Murnaghan-Nakayama and S_n character theory by Table1Uniform.table1_all, MaxLeanProp9.table1_irreducible_characters, and MaxLeanProp9.cayleyCycleGraph_table1_eigenvalues (with table1_window retained for odd 7 <= n <= 25). Proposition 2.1 and Theorems 4.6(c) and 6.3(b) are not formalized. Full LaTeX source of arXiv:2302.04022v1 read; theorem and lemma numbering follows arXiv:2302.04022v1."
+  - title: "The second largest eigenvalue of Cayley graphs on symmetric groups"
+    authors:
+      - "Yuxuan Li"
+    id: "https://hdl.handle.net/11343/354742"
+    type: paper
+    location: "PhD thesis, The University of Melbourne (August 2024). https://hdl.handle.net/11343/354742"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Restates Conjectures 4.1 and 6.1 of Li, Xia and Zhou as its Conjectures 4.17 and 4.27, without proof; those passages were read. The Lean statements follow the joint paper."
   - title: "Aldous's spectral gap conjecture for normal sets"
     authors:
       - "Ori Parzanchevski"
@@ -42,7 +51,7 @@ sources:
     type: paper
     location: "https://doi.org/10.1090/tran/8155"
     relationship: background
-    note: "Full text read from arXiv:1804.02776v3 (Lemma 2.1, Theorem 1.7, and Table 1, the source of Table 2 in Li, Xia, and Zhou). Table 1 rows are the trusted input of chiB/chiT/chiH/chiA and are checked against Murnaghan-Nakayama on odd 7 <= n <= 25 by table1_window."
+    note: "Full text read from arXiv:1804.02776v3 (Lemma 2.1, Theorem 1.7, and Table 1, the source of Table 2 in Li, Xia, and Zhou). Table 1 rows for chiB/chiT/chiH/chiA (and their conjugates) are proved unconditionally for all n >= 5 against Murnaghan-Nakayama and S_n character theory by Table1Uniform.table1_all and MaxLeanProp9.table1_irreducible_characters / cayleyCycleGraph_table1_eigenvalues (and on odd 7 <= n <= 25 by table1_window)."
   - title: "The hook graphs of the symmetric group"
     authors:
       - "J. S. Frame"
@@ -59,7 +68,7 @@ sources:
       - "Alexandre Zalesski"
     id: "arXiv:2012.12460"
     type: paper
-    location: "arXiv:2012.12460 (2020). https://arxiv.org/abs/2012.12460"
+    location: "J. Algebraic Combin. 55 (2022) 989-1005 (https://doi.org/10.1007/s10801-021-01080-4; arXiv:2012.12460)"
     relationship: background
     author_endorsement: not-contacted
     note: "Neighbouring background result on the second largest eigenvalue for single classes of n-cycles and (n-1)-cycles, not unions C(n, I) (not formalized here)."
@@ -80,14 +89,14 @@ sources:
       - "Sanming Zhou"
     id: "https://doi.org/10.1016/j.jcta.2025.106097"
     type: paper
-    location: "J. Combin. Theory Ser. A 215 (2025) 106097 (arXiv:2402.02427; https://doi.org/10.1016/j.jcta.2025.106097)"
+    location: "J. Combin. Theory Ser. A 218 (2026) 106097 (arXiv:2402.02427; https://doi.org/10.1016/j.jcta.2025.106097)"
     relationship: background
     author_endorsement: not-contacted
     note: "Neighbouring background result on the Aldous property for nonnormal sets C(n, k; r), not C(n, I) (not formalized here)."
   - title: "Aldous property for full-flag Johnson graphs"
     authors:
       - "Gary R. W. Greaves"
-      - "Hongliang Zhu"
+      - "Haoran Zhu"
     id: "arXiv:2603.10406"
     type: paper
     location: "arXiv:2603.10406 (2026). https://arxiv.org/abs/2603.10406"
@@ -96,7 +105,7 @@ sources:
     note: "Neighbouring background result on the Aldous property for full-flag Johnson graphs, not cycle classes C(n, I); seen as a search snippet only (not formalized here)."
   - title: "The Aldous property for normal Cayley graphs on symmetric groups"
     authors:
-      - "Chunhui Lv"
+      - "Chenhui Lv"
       - "Sanming Zhou"
     id: "arXiv:2607.29018"
     type: paper
@@ -144,7 +153,6 @@ sources:
     type: paper
     location: "https://doi.org/10.1090/S0894-0347-10-00659-4 (arXiv:0906.1238)"
     relationship: background
-    author_endorsement: not-contacted
     note: "Background: the spectral gap conjecture for sets of transpositions (not formalized here)."
   - title: "Aldous' spectral gap property for normal Cayley graphs on symmetric groups"
     authors:
@@ -155,7 +163,6 @@ sources:
     type: paper
     location: "https://doi.org/10.1016/j.ejc.2022.103657 (arXiv:2203.06789)"
     relationship: background
-    author_endorsement: not-contacted
     note: "Background: the Aldous property for normal Cayley graphs on symmetric groups (not formalized here)."
   - title: "The Symmetric Group: Representations, Combinatorial Algorithms, and Symmetric Functions"
     authors:
@@ -164,7 +171,6 @@ sources:
     type: paper
     location: "https://doi.org/10.1007/978-1-4757-6804-6"
     relationship: background
-    author_endorsement: not-contacted
     note: "Background reference for the Murnaghan-Nakayama rule; not read."
   - title: "Generating a random permutation with random transpositions"
     authors:
@@ -174,18 +180,7 @@ sources:
     type: paper
     location: "https://doi.org/10.1007/BF00535487"
     relationship: background
-    author_endorsement: not-contacted
     note: "Background: Lemma 5, the eigenvalues of a normal Cayley graph as normalized characters."
-  - title: "On the second largest eigenvalue of some Cayley graphs of the Symmetric Group"
-    authors:
-      - "Johannes Siemons"
-      - "Alexandre Zalesski"
-    id: "arXiv:2012.12460"
-    type: paper
-    location: "J. Algebraic Combin. 55 (2022) 989-1005 (https://doi.org/10.1007/s10801-021-01080-4; arXiv:2012.12460)"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Neighbouring background result on the second largest eigenvalue for single classes of n-cycles and (n-1)-cycles, not unions C(n, I) (not formalized here)."
   - title: "Cayley graphs of finite groups"
     authors:
       - "Paul-Hermann Zieschang"
@@ -193,13 +188,12 @@ sources:
     type: paper
     location: "https://doi.org/10.1016/0021-8693(88)90033-6"
     relationship: background
-    author_endorsement: not-contacted
     note: "Background for the eigenvalues of normal Cayley graphs, cited by Li, Xia and Zhou; not read."
 
 related_formalizations: []
 
 status:
-  scope: "Lean 4.35 + Mathlib formalization whose Solution.lean and eight supporting library modules (Basic, Supplement, Spectrum, CauchyFrobenius, CayleySpectrum, SymmetricGroupCharacters, MaxLeanProp9, PaperMaxLean) prove all 28 compared theorems over 34 compared definitions with zero sorry, zero native_decide, and standard axioms only (the 228 explicitly listed theorems and lemmas are audited in CayleyGraphsSecondEigenvalue/VerifyDraft4.lean). The package is staged for Palomar Comparator verification of Solution.lean against Challenge.lean (which intentionally holds 28 sorry specification placeholders) per comparator.json on submission. Compared Proposition 9 (paper_proposition_9) is proved unconditionally on Mathlib's actual normal Cayley graph SimpleGraph.mulCayley for Cay(S_23, C(23, {19, 22, 23})) on Equiv.Perm (Fin 23), characterizing the set of complex eigenvalues and giving exact values and multiplicities for the three largest distinct real eigenvalues via formalized Maschke, Wedderburn-Artin, Frobenius character, hook-length, and Murnaghan-Nakayama (k-cycle) theorems (the general multiplicity formula for every eigenvalue is proved in the supporting library theorem MaxLeanProp9.cayley23_spectrum_complex). General-n theorems are formulated on rational Frobenius eigenvalue sums using the Table 2 and Lemma 2.3 normalized character formulas of Li, Xia, and Zhou (arXiv:2302.04022v1); table1_window and MaxLeanProp9.table1_irreducible_characters_window verify all seven closed-form characters as true normalized irreducible characters of S_n for odd 7 <= n <= 25, while for n > 25 Table 2 and Lemma 2.3 remain external input and Theorem 6.3(b) remains outside the Lean kernel."
+  scope: "Lean 4.35 + Mathlib formalization whose Solution.lean and nine supporting library modules (Basic, Supplement, Spectrum, CauchyFrobenius, CayleySpectrum, SymmetricGroupCharacters, Table1Uniform, MaxLeanProp9, PaperMaxLean) prove all 30 compared theorems over 34 compared definitions with zero sorry, zero native_decide, and standard axioms only (the 251 explicitly listed theorems and lemmas are audited in CayleyGraphsSecondEigenvalue/VerifyDraft4.lean). The package is staged for Palomar Comparator verification of Solution.lean against Challenge.lean (which intentionally holds 30 sorry specification placeholders) per comparator.json on submission. Compared Proposition 9 (paper_proposition_9) is proved unconditionally on Mathlib's actual normal Cayley graph SimpleGraph.mulCayley for Cay(S_23, C(23, {19, 22, 23})) on Equiv.Perm (Fin 23), characterizing the set of complex eigenvalues and giving exact values and multiplicities for the three largest distinct real eigenvalues via formalized Maschke, Wedderburn-Artin, Frobenius character, hook-length, and Murnaghan-Nakayama (k-cycle) theorems (the general multiplicity formula for every eigenvalue is proved in the supporting library theorem MaxLeanProp9.cayley23_spectrum_complex). General-n theorems are formulated on rational Frobenius eigenvalue sums using the Table 2 and Lemma 2.3 normalized character formulas of Li, Xia, and Zhou (arXiv:2302.04022v1); table1_all, MaxLeanProp9.table1_irreducible_characters, and cayleyCycleGraph_table1_eigenvalues prove unconditionally for every n >= 5 that all seven closed-form characters equal true normalized irreducible characters of S_n at every k-cycle (2 <= k <= n) and that their Frobenius sums are actual real adjacency eigenvalues of Cay(S_n, C(n, I)) for every I subseteq {2,...,n} (table1_window retains the odd 7 <= n <= 25 specialization). The background global ranking for general n and I (Theorems 4.6(c) and 6.3(b)) remains outside the Lean kernel."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -219,12 +213,12 @@ automation:
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "Compared Proposition 9 (paper_proposition_9) is proved directly on Mathlib's SimpleGraph.mulCayley for Cay(S_23, C(23, {19, 22, 23})) with zero external representation-theory assumptions: it characterizes the set of complex eigenvalues and gives exact values and multiplicities for the three largest distinct real eigenvalues, while the general multiplicity formula for every eigenvalue is proved in the supporting library theorem MaxLeanProp9.cayley23_spectrum_complex. For the general-n theorems (Theorems 1-7 and Corollary 8), cayleyEig is defined as the Frobenius sum over k in I of |C(n,k)| times the closed-form normalized characters of Li, Xia, and Zhou Table 2 and Lemma 2.3 (arXiv:2302.04022v1); Spectrum.table1_window and MaxLeanProp9.table1_irreducible_characters_window verify those closed forms as true normalized irreducible characters of S_n over odd 7 <= n <= 25, while for n > 25 identifying those sums with graph eigenvalues still takes Table 2 and Lemma 2.3 of Li, Xia, and Zhou as external input. The external four-candidate reduction Theorem 6.3(b) (and background Theorem 4.6(c)) of Li, Xia, and Zhou remain outside Lean."
+  divergences: "Compared Proposition 9 (paper_proposition_9) is proved directly on Mathlib's SimpleGraph.mulCayley for Cay(S_23, C(23, {19, 22, 23})) with zero external representation-theory assumptions: it characterizes the set of complex eigenvalues and gives exact values and multiplicities for the three largest distinct real eigenvalues, while the general multiplicity formula for every eigenvalue is proved in the supporting library theorem MaxLeanProp9.cayley23_spectrum_complex. For the general-n theorems (Theorems 1-7 and Corollary 8), cayleyEig is defined as the Frobenius sum over k in I of |C(n,k)| times the closed-form normalized characters of Li, Xia, and Zhou Table 2 and Lemma 2.3 (arXiv:2302.04022v1); Table1Uniform.table1_all, MaxLeanProp9.table1_irreducible_characters, and MaxLeanProp9.cayleyCycleGraph_table1_eigenvalues prove unconditionally for all n >= 5 that those seven closed forms equal true normalized irreducible characters of S_n at every k-cycle (2 <= k <= n) and that their Frobenius sums are actual real adjacency eigenvalues of Cay(S_n, C(n, I)) for every I subseteq {2,...,n} (Spectrum.table1_window retains the odd 7 <= n <= 25 specialization). The external four-candidate reduction Theorem 6.3(b) (and background Theorem 4.6(c)) of Li, Xia, and Zhou, for general n and I, remains outside Lean."
 
 review:
   status: unchecked
   reviewers: []
-  notes: "Configured for local axiom checking via CayleyGraphsSecondEigenvalue/VerifyDraft4.lean (the 228 explicitly listed theorems and lemmas across eight library modules in Solution.lean and its supporting library use zero sorry, zero native_decide, and standard axioms [propext, Quot.sound, Classical.choice] only; Challenge.lean intentionally holds 28 sorry specification stubs) and Palomar Comparator (28 compared theorems, 34 definitions; no completed Palomar mechanical report is pinned in this repository). No separate automated or human review is claimed in this repository beyond mechanical Lean checking. Independent mechanical Lean checking and automated editorial review take place in the Palomar submission pipeline. No human mathematician has yet refereed the proof."
+  notes: "Configured for local axiom checking via CayleyGraphsSecondEigenvalue/VerifyDraft4.lean (the 251 explicitly listed theorems and lemmas across nine library modules in Solution.lean and its supporting library use zero sorry, zero native_decide, and standard axioms [propext, Quot.sound, Classical.choice] only; Challenge.lean intentionally holds 30 sorry specification stubs) and Palomar Comparator (30 compared theorems, 34 definitions; no completed Palomar mechanical report is pinned in this repository). No separate automated or human review is claimed in this repository beyond mechanical Lean checking. Independent mechanical Lean checking and automated editorial review take place in the Palomar submission pipeline. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "CayleyGraphsSecondEigenvalueChallenge"
@@ -232,37 +226,37 @@ alignment:
     - name: "conjecture_4_1"
       informal: "Theorem 1: For every odd n >= 7 and every {n-1} subseteq I subseteq {2,...,n-1}, lambda_{(n-3,2,1)}^I < max(lambda_{(n-1,1)}^I, lambda_{(2^2,1^{n-4})}^I)."
     - name: "conjecture_4_1_identity"
-      informal: "Lemma 10: Exact signed identity (2n-5)(n-5)(lambda_A^I - lambda_B^I) + 3(n-3)(lambda_A^I - lambda_{Tc}^I) = -3(n-3) sum_{k in I, k <= n-2} w_k F_k."
+      informal: "Lemma 10: Exact signed identity, for every odd n >= 7 and every {n-1} subseteq I subseteq {2,...,n-1}: (2n-5)(n-5)(lambda_A^I - lambda_B^I) + 3(n-3)(lambda_A^I - lambda_{Tc}^I) = -3(n-3) sum_{k in I, k <= n-2} w_k F_k."
     - name: "F41_boundary"
       informal: "Boundary cancellation (Section 3.1): F_{n-1} = 0 for every odd n >= 7."
     - name: "F41_pos"
       informal: "Lemma 11 (positivity conclusion): Strict positivity F_k > 0 for every odd n >= 7 and every 2 <= k <= n-2 (the explicit four-case closed-form decomposition F41_closed_forms is proved in CayleyGraphsSecondEigenvalue/Supplement.lean)."
     - name: "conjecture_4_1_singleton"
-      informal: "Singleton evaluation I = {n-1} (Section 3.1): lambda_A - lambda_B = 3(n-3)(n-5)! and lambda_A - lambda_{Tc} = -(2n-5)(n-5)(n-5)!."
+      informal: "Singleton evaluation I = {n-1} (Section 3.1), for every odd n >= 7: lambda_A - lambda_B = 3(n-3)(n-5)! and lambda_A - lambda_{Tc} = -(2n-5)(n-5)(n-5)!."
     - name: "conjecture_6_1_false"
       informal: "Refutation of strict Conjecture 6.1: it is false that for all odd n >= 7 and {n-1,n} subseteq I subseteq {2,...,n}, lambda_{Hc}^I < max(lambda_{sgn}^I, lambda_H^I, lambda_{Tc}^I)."
     - name: "conjecture_6_1_integrality"
       informal: "Proposition 13: For odd n >= 7 and admissible I, V61 n I is an integer, P61 n I is a nonnegative integer, and P61 n I = 0 if and only if I contains no even integer <= n-3."
     - name: "conjecture_6_1_differences"
-      informal: "Proposition 12: Exact pairwise differences lambda_{Hc} - lambda_{sgn} = n(n-3)V + 2n delta, lambda_{Hc} - lambda_H = -2P, lambda_{Hc} - lambda_{Tc} = -2V + 2 delta."
+      informal: "Proposition 12: Exact pairwise differences, for every odd n >= 7 and every {n-1,n} subseteq I subseteq {2,...,n}, with delta = 1 if 2 in I and delta = 0 otherwise, V = V61 n I and P = P61 n I: lambda_{Hc} - lambda_{sgn} = n(n-3)V + 2n delta, lambda_{Hc} - lambda_H = -2P, lambda_{Hc} - lambda_{Tc} = -2V + 2 delta."
     - name: "conjecture_6_1_weighted_average"
-      informal: "Proposition 16: Weighted-average identity (n-1)(n-2) lambda_{Hc}^I = n(n-3) lambda_{Tc}^I + 2 lambda_{sgn}^I whenever 2 not in I."
+      informal: "Proposition 16: Weighted-average identity, for every odd n >= 7 and every {n-1,n} subseteq I subseteq {2,...,n} with 2 not in I: (n-1)(n-2) lambda_{Hc}^I = n(n-3) lambda_{Tc}^I + 2 lambda_{sgn}^I."
     - name: "conjecture_6_1_weak"
       informal: "Theorem 2: Weakened Conjecture 6.1, lambda_{Hc}^I <= max(lambda_{sgn}^I, lambda_H^I, lambda_{Tc}^I) for all odd n >= 7 and admissible I."
     - name: "conjecture_6_1_tie_iff"
-      informal: "Theorem 3: Exact equality criterion, lambda_{Hc}^I = max61 n I if and only if all optional elements of I are odd in [3, n-2] and S(O) = sum_{k in O} (2n-k-3)/(n-k)! = 1."
+      informal: "Theorem 3: Exact equality criterion, for every odd n >= 7 and every {n-1,n} subseteq I subseteq {2,...,n}, with O = {k in I : k <= n-2}: lambda_{Hc}^I = max61 n I if and only if all elements of O are odd integers in [3, n-2] and S(O) = sum_{k in O} (2n-k-3)/(n-k)! = 1."
     - name: "conjecture_6_1_tie_four_way"
-      informal: "Theorem 3 (four-way tie): whenever equality holds in weakened Conjecture 6.1, all four candidate eigenvalues coincide."
+      informal: "Theorem 3 (four-way tie): for every odd n >= 7 and every {n-1,n} subseteq I subseteq {2,...,n}, if equality holds in weakened Conjecture 6.1, then all four candidate eigenvalues coincide."
     - name: "conjecture_6_1_even_gap"
-      informal: "Corollary 17: Whenever strict inequality holds in Conjecture 6.1, the gap max61 n I - lambda_{Hc}^I is a positive even integer (>= 2)."
+      informal: "Corollary 17: For every odd n >= 7 and every {n-1,n} subseteq I subseteq {2,...,n}, if strict inequality holds in Conjecture 6.1, then the gap max61 n I - lambda_{Hc}^I is a positive even integer (>= 2)."
     - name: "conjecture_6_1_classify_even"
-      informal: "Even-length exclusion (Section 3.2): if admissible I contains an even integer <= n-3, then lambda_{Hc}^I < lambda_H^I."
+      informal: "Even-length exclusion (Section 3.2): for every odd n >= 7 and every {n-1,n} subseteq I subseteq {2,...,n} that contains an even integer <= n-3, lambda_{Hc}^I < lambda_H^I."
     - name: "conjecture_6_1_classify_lt"
-      informal: "Appendix B trichotomy for S(O) < 1 (no even optional lengths): lambda_{sgn}^I < lambda_{Hc}^I = lambda_H^I < lambda_{Tc}^I."
+      informal: "Appendix B trichotomy, first case: for every odd n >= 7 and every {n-1,n} subseteq I subseteq {2,...,n} that contains no even integer <= n-3, with O = {k in I : k <= n-2} and S(O) = sum_{k in O} (2n-k-3)/(n-k)!, if S(O) < 1 then lambda_{sgn}^I < lambda_{Hc}^I = lambda_H^I < lambda_{Tc}^I."
     - name: "conjecture_6_1_classify_gt"
-      informal: "Appendix B trichotomy for S(O) > 1 (no even optional lengths): lambda_{Tc}^I < lambda_{Hc}^I = lambda_H^I < lambda_{sgn}^I."
+      informal: "Appendix B trichotomy, second case: for every odd n >= 7 and every {n-1,n} subseteq I subseteq {2,...,n} that contains no even integer <= n-3, with O = {k in I : k <= n-2} and S(O) = sum_{k in O} (2n-k-3)/(n-k)!, if S(O) > 1 then lambda_{Tc}^I < lambda_{Hc}^I = lambda_H^I < lambda_{sgn}^I."
     - name: "conjecture_6_1_classify_eq"
-      informal: "Appendix B trichotomy for S(O) = 1 (no even optional lengths): all four candidate eigenvalues are equal."
+      informal: "Appendix B trichotomy, third case: for every odd n >= 7 and every {n-1,n} subseteq I subseteq {2,...,n} that contains no even integer <= n-3, with O = {k in I : k <= n-2} and S(O) = sum_{k in O} (2n-k-3)/(n-k)!, if S(O) = 1 then all four candidate eigenvalues are equal."
     - name: "conjecture_6_1_counterexample_23"
       informal: "Theorem 4: Explicit counterexample at n = 23, I = {19, 22, 23}: admissible, all four candidate eigenvalues equal 875 * 18! = 5,602,076,992,512,000,000, refuting strict Conjecture 6.1."
     - name: "conjecture_6_1_strict_le_21"
@@ -285,4 +279,8 @@ alignment:
       informal: "Proposition 15: Pure-kernel Murnaghan-Nakayama certificate at n = 23, I = {19, 22, 23} over all 1,255 valid duplicate-free partitions of 23 (hook products exact, sum of squared degrees equals 23!, top eigenvalue 2,355,785,416,891,146,240,000 only at (23), second eigenvalue 875 * 18! exactly at the four tied partitions of total multiplicity 159,623, third eigenvalue 384,142,422,343,680,000 only at (20,2,1))."
     - name: "paper_proposition_9"
       informal: "Proposition 9: Unconditional complex eigenvalue-set characterization and top-three distinct real eigenvalues with multiplicities of the actual normal Cayley graph Cay(S_23, C(23, {19, 22, 23})) on Equiv.Perm (Fin 23): regular of degree 2,355,785,416,891,146,240,000; exact set of complex eigenvalues indexed by all valid partitions of 23; exact largest real eigenvalue equal to the degree (multiplicity 1, attained uniquely by (23)); exact second largest real eigenvalue 875 * 18! = 5,602,076,992,512,000,000 (multiplicity 159,623, attained by exactly the four tied partitions (1^23), (21,1^2), (3,1^20), (2^2,1^19)); and exact third largest real eigenvalue 384,142,422,343,680,000 (multiplicity (dim [20,2,1])^2, attained uniquely by (20,2,1), ratio 175/12). The general multiplicity formula for every eigenvalue is proved separately in the supporting library theorem MaxLeanProp9.cayley23_spectrum_complex."
+    - name: "table1_all"
+      informal: "Uniform Table 1 Murnaghan-Nakayama theorem (all n >= 5, 2 <= k <= n): all seven closed-form normalized characters (chiB, chiA, chiT, chiH, chiSgn, chiTc, chiHc) equal the normalized Murnaghan-Nakayama values mnChi of their respective partitions [n-1, 1], [n-3, 2, 1], [n-2, 2], [n-2, 1, 1], (1^n), (2^2, 1^(n-4)), and (3, 1^(n-3))."
+    - name: "cayleyCycleGraph_table1_eigenvalues"
+      informal: "Uniform Table 1 Cayley graph eigenvalue realization (all n >= 5, I subseteq {2,...,n}): the actual normal Cayley graph Cay(S_n, C(n, I)) on Equiv.Perm (Fin n) is regular of degree |C(n, I)|, and all seven closed-form Frobenius sums cayleyEig equal their partition Murnaghan-Nakayama sums and are actual real adjacency eigenvalues of Cay(S_n, C(n, I))."
 acknowledgements: "Built on Lean 4 and Mathlib; neighbouring results found in the full prior-work search: J. Siemons and A. Zalesski, On the second largest eigenvalue of some Cayley graphs of the Symmetric Group (arXiv:2012.12460, 2020); R. Maleki and A. S. Razafimahatratra, On the second eigenvalue of a Cayley graph of the symmetric group (arXiv:2108.13585, 2021); Y. Li, B. Xia and S. Zhou, The second largest eigenvalue of some nonnormal Cayley graphs on symmetric groups (arXiv:2402.02427, 2024); G. Greaves and H. Zhu, Aldous property for full-flag Johnson graphs (arXiv:2603.10406, 2026); C. Lv and S. Zhou, The Aldous property for normal Cayley graphs on symmetric groups (arXiv:2607.29018, 2026)."

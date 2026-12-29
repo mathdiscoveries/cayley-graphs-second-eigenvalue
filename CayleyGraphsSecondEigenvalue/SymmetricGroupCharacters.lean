@@ -1391,9 +1391,9 @@ lemma beta_getD_eq {l : List ℕ} {i : ℕ} (hi : i < l.length) :
 lemma beta_length (l : List ℕ) : (Spectrum.beta l).length = l.length := by
   simp [Spectrum.beta]
 
-/-- Sorting a strictly decreasing list after replacing element `x` at index `j` by `x - k`
-(when `x - k` is not already in the list) moves `x - k` past `h` elements, where
-`h = #{y ∈ b | x - k < y < x}`, and produces a strictly decreasing list of the same length. -/
+/-- The list step behind one move `x ↦ x - k` on beta-numbers in the Murnaghan–Nakayama rule. It is
+needed to read the moved list as the beta-numbers of a partition again. The sign of the move is not
+part of this lemma: it is computed in the proof of `frobChar_cycle_eq_mnCycle`. -/
 lemma insertDesc_erase_props {b : List ℕ} (hb : b.Pairwise (· > ·)) {x k : ℕ}
     (hx : x ∈ b) (hk : k ≤ x) (hfree : x - k ∉ b) :
     let b' := Spectrum.insertDesc (x - k) (b.erase x)

@@ -7,6 +7,7 @@ module
 public import CayleyGraphsSecondEigenvalue.CayleySpectrum
 public import CayleyGraphsSecondEigenvalue.SymmetricGroupCharacters
 public import CayleyGraphsSecondEigenvalue.Spectrum
+public import CayleyGraphsSecondEigenvalue.Table1Uniform
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.GroupTheory.Perm.Centralizer
@@ -25,16 +26,29 @@ This module assembles:
 
 The main deliverables are:
 * `proposition_9_complex`, `proposition_9_real`, and `proposition_9_rat`: completely unconditional
-  pure-kernel proofs (zero external hypotheses, zero `sorry`, zero `native_decide`) of Proposition 9
-  for the actual normal Cayley graph `Cay(S_23, C(23, {19, 22, 23}))` on `Equiv.Perm (Fin 23)`,
-  establishing its regularity degree `2355785416891146240000` (unique largest eigenvalue,
-  multiplicity `1`), exact second largest eigenvalue `875 * 18! = 5602076992512000000`
-  (multiplicity `159623`, attained on the four tied irreps `Spectrum.tied23`), and exact third
-  largest eigenvalue `384142422343680000` (multiplicity `(dim [20, 2, 1])^2`, ratio `175/12`).
-* `table1_irreducible_characters_window`: unconditional proof that for every odd `7 ≤ n ≤ 25`,
-  each of the seven closed forms `chiB`, `chiA`, `chiT`, `chiH`, `chiSgn`, `chiTc`, `chiHc` is the
-  normalized character of an actual irreducible representation of `Equiv.Perm (Fin n)` at every
-  `k`-cycle (`2 ≤ k ≤ n`).
+  pure-kernel proofs (zero external hypotheses, zero `sorry`, zero `native_decide`) of parts of
+  Proposition 9 for the actual normal Cayley graph `Cay(S_23, C(23, {19, 22, 23}))` on
+  `Equiv.Perm (Fin 23)`. All three show that `2355785416891146240000`,
+  `875 * 18! = 5602076992512000000` and `384142422343680000` are eigenvalues, with multiplicities
+  `1`, `159623` and `(dim [20, 2, 1])^2`.
+  - `proposition_9_complex` also shows that the graph is regular of degree
+    `2355785416891146240000` and that every complex eigenvalue is a rational number at most this
+    degree. It does not order the other eigenvalues.
+  - `proposition_9_real` also shows the regularity, that the three numbers are the three largest
+    real eigenvalues, and that the ratio of the second to the third is `175/12`.
+  - `proposition_9_rat` also shows that the three numbers are the three largest rational
+    eigenvalues.
+  The partitions that attain these eigenvalues are identified in
+  `PaperMaxLean.paper_proposition_9`.
+* `table1_irreducible_characters` (and its specialization `table1_irreducible_characters_window`):
+  unconditional proof that for every `n ≥ 5`, each of the seven closed forms `chiB`, `chiA`,
+  `chiT`, `chiH`, `chiSgn`, `chiTc`, `chiHc` is the normalized character of an actual irreducible
+  representation of `Equiv.Perm (Fin n)` at every `k`-cycle (`2 ≤ k ≤ n`).
+* `cayleyCycleGraph_hasEigenvalue_of_partition` and `cayleyCycleGraph_table1_eigenvalues`:
+  for every `n ≥ 5` and `I ⊆ Finset.Icc 2 n`, every valid partition produces an actual adjacency
+  eigenvalue of `cayleyCycleGraph n I`, and all seven Table 1 Frobenius sums `cayleyEig chi* n I`
+  equal their partition Murnaghan–Nakayama sums and are actual real adjacency eigenvalues of
+  `cayleyCycleGraph n I`.
 -/
 
 @[expose] public section
@@ -457,9 +471,12 @@ private lemma filter_ratCast_eq {K : Type*} [Field K] [CharZero K]
   refine List.filter_congr fun p _ => ?_
   simp only [Rat.cast_inj]
 
-/-- **Proposition 9 (over `ℂ`):** Unconditional pure-kernel verification of the degree,
-rationality of the spectrum, and exact top three eigenvalues with exact multiplicities of
-`Cay(S_23, C(23, {19, 22, 23}))`. -/
+/-- **Proposition 9 (over `ℂ`):** Unconditional pure-kernel verification for
+`Cay(S_23, C(23, {19, 22, 23}))` that the graph is regular of degree `2355785416891146240000`, that
+every complex eigenvalue is a rational number at most this degree, and that
+`2355785416891146240000`, `875 * 18!` and `384142422343680000` are eigenvalues with multiplicities
+`1`, `159623` and `(dim [20, 2, 1])^2`. That no eigenvalue lies between these three is part of
+`proposition_9_real`, not of this theorem. -/
 theorem proposition_9_complex [DecidableRel cayley23Graph.Adj] :
     cayley23Graph.IsRegularOfDegree 2355785416891146240000 ∧
     (∀ μ : ℂ, Module.End.HasEigenvalue (cayley23Graph.adjMatrix ℂ).toLin' μ →
@@ -603,8 +620,8 @@ theorem proposition_9_real [DecidableRel cayley23Graph.Adj] :
   · have h := congr_arg (Rat.cast (K := ℝ)) Spectrum.eig_third.2
     simpa using h
 
-/-- **Proposition 9 (over `ℚ`):** Exact rational ordered spectrum of
-`Cay(S_23, C(23, {19, 22, 23}))` with exact eigenspace dimensions. -/
+/-- **Proposition 9 (over `ℚ`):** The three largest rational eigenvalues of
+`Cay(S_23, C(23, {19, 22, 23}))`, in order, with the exact dimensions of their eigenspaces. -/
 theorem proposition_9_rat [DecidableRel cayley23Graph.Adj] :
     (∀ μ : ℚ, Module.End.HasEigenvalue (cayley23Graph.adjMatrix ℚ).toLin' μ →
       μ ≤ 2355785416891146240000) ∧
@@ -713,7 +730,7 @@ private lemma isPartition_replicate_one (n : ℕ) : IsPartition n (List.replicat
   rw [List.pairwise_replicate]
   exact Or.inr le_rfl
 
-private lemma isPartition_hook_2_2 {n : ℕ} (h7 : 7 ≤ n) :
+private lemma isPartition_hook_2_2 {n : ℕ} (h4 : 4 ≤ n) :
     IsPartition n (2 :: 2 :: List.replicate (n - 4) 1) := by
   refine ⟨by simp; omega, ?_, ?_⟩
   · intro x hx
@@ -725,7 +742,7 @@ private lemma isPartition_hook_2_2 {n : ℕ} (h7 : 7 ≤ n) :
       rcases hx with rfl | ⟨_, rfl⟩ <;> omega
     · rw [List.mem_replicate] at hx; omega
 
-private lemma isPartition_hook_3 {n : ℕ} (h7 : 7 ≤ n) :
+private lemma isPartition_hook_3 {n : ℕ} (h3 : 3 ≤ n) :
     IsPartition n (3 :: List.replicate (n - 3) 1) := by
   refine ⟨by simp; omega, ?_, ?_⟩
   · intro x hx
@@ -735,12 +752,89 @@ private lemma isPartition_hook_3 {n : ℕ} (h7 : 7 ≤ n) :
     refine ⟨fun x hx => ?_, Or.inr le_rfl⟩
     rw [List.mem_replicate] at hx; omega
 
-/-- **Table 1 Irreducible Character Realization (window `7 ≤ n ≤ 25`, `n` odd):**
-for every odd `n` with `7 ≤ n ≤ 25` and every Wedderburn block decomposition `B` of `ℂ[S_n]`,
-each of the seven closed forms `chiB`, `chiA`, `chiT`, `chiH`, `chiSgn`, `chiTc`, `chiHc` is the
-actual normalized irreducible character `(B.d i)⁻¹ * (B.rep i).character g` of an irreducible block
-of `S_n` at every `k`-cycle `g` (`2 ≤ k ≤ n`). -/
-theorem table1_irreducible_characters_window {n : ℕ} (h7 : 7 ≤ n) (h25 : n ≤ 25) (hodd : Odd n)
+/-- Every valid partition `l` of `n` yields an actual adjacency eigenvalue
+`cayleyEig (Spectrum.mnChi l) n I` of `cayleyCycleGraph n I` over `ℂ`, `ℝ`, and `ℚ`, with real
+eigenspace dimension at least `(Spectrum.dim l) ^ 2`. -/
+theorem cayleyCycleGraph_hasEigenvalue_of_partition {n : ℕ} {l : List ℕ}
+    (hl : IsPartition n l) {I : Finset ℕ} (hI : I ⊆ Finset.Icc 2 n)
+    [DecidableRel (cayleyCycleGraph n I).Adj] :
+    Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℂ).toLin'
+      (cayleyEig (Spectrum.mnChi l) n I : ℂ) ∧
+    Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+      (cayleyEig (Spectrum.mnChi l) n I : ℝ) ∧
+    Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℚ).toLin'
+      (cayleyEig (Spectrum.mnChi l) n I) ∧
+    (Spectrum.dim l) ^ 2 ≤
+      Module.finrank ℝ (Module.End.eigenspace ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig (Spectrum.mnChi l) n I : ℝ)) := by
+  classical
+  obtain ⟨B⟩ := existsGroupAlgebraBlocks ℂ (Equiv.Perm (Fin n))
+  obtain ⟨i, ⟨hi_char, hi_dim, _⟩, _⟩ := exists_unique_irrep_of_partition B hl
+  have hS := cycleUnionFinset_isNormalGenSet hI
+  have hbeig : B.blockEig (cycleUnionFinset n I) i = (cayleyEig (Spectrum.mnChi l) n I : ℂ) := by
+    unfold GroupAlgebraBlocks.blockEig
+    have hsum : ∑ s ∈ cycleUnionFinset n I, (B.rep i).character s =
+        ∑ s ∈ cycleUnionFinset n I, (frobChar n n (betaVec n l) s : ℂ) :=
+      Finset.sum_congr rfl fun s _ => hi_char s
+    rw [hsum, hi_dim]
+    exact sum_frobChar_cycleUnion hl hl.length_le hI
+  have hadj_eq : (cayleyCycleGraph n I).adjMatrix ℂ =
+      (SimpleGraph.mulCayley (cycleUnionFinset n I : Set (Equiv.Perm (Fin n)))).adjMatrix ℂ := by
+    ext u v
+    simp only [SimpleGraph.adjMatrix_apply]
+    by_cases h : (cayleyCycleGraph n I).Adj u v
+    · rw [ite_eq_left h]
+      exact (ite_eq_left (show (SimpleGraph.mulCayley
+        (cycleUnionFinset n I : Set (Equiv.Perm (Fin n)))).Adj u v from h)).symm
+    · rw [ite_eq_right h]
+      exact (ite_eq_right (show ¬ (SimpleGraph.mulCayley
+        (cycleUnionFinset n I : Set (Equiv.Perm (Fin n)))).Adj u v from h)).symm
+  have hC_eig : Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℂ).toLin'
+      (cayleyEig (Spectrum.mnChi l) n I : ℂ) := by
+    rw [hadj_eq, B.cayley_hasEigenvalue_iff hS]
+    exact ⟨i, hbeig⟩
+  have hC_fin : (Spectrum.dim l) ^ 2 ≤
+      Module.finrank ℂ (Module.End.eigenspace ((cayleyCycleGraph n I).adjMatrix ℂ).toLin'
+        (cayleyEig (Spectrum.mnChi l) n I : ℂ)) := by
+    rw [hadj_eq, B.cayley_eigenspace_finrank hS, ← hi_dim]
+    exact Finset.single_le_sum (f := fun j : Fin B.r => (B.d j) ^ 2)
+      (fun _ _ => Nat.zero_le _) (Finset.mem_filter.mpr ⟨Finset.mem_univ i, hbeig⟩)
+  have hmapRC : ((cayleyCycleGraph n I).adjMatrix ℝ).map (algebraMap ℝ ℂ) =
+      (cayleyCycleGraph n I).adjMatrix ℂ :=
+    adjMatrix_map_ringHom (cayleyCycleGraph n I) (algebraMap ℝ ℂ)
+  have hcastRC : algebraMap ℝ ℂ (cayleyEig (Spectrum.mnChi l) n I : ℝ) =
+      (cayleyEig (Spectrum.mnChi l) n I : ℂ) := by
+    simp
+  have hR_eig : Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+      (cayleyEig (Spectrum.mnChi l) n I : ℝ) := by
+    have h := hasEigenvalue_map_iff (algebraMap ℝ ℂ) ((cayleyCycleGraph n I).adjMatrix ℝ)
+      (cayleyEig (Spectrum.mnChi l) n I : ℝ)
+    rw [hmapRC, hcastRC] at h
+    exact h.mp hC_eig
+  have hR_fin : (Spectrum.dim l) ^ 2 ≤
+      Module.finrank ℝ (Module.End.eigenspace ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig (Spectrum.mnChi l) n I : ℝ)) := by
+    have h := finrank_eigenspace_map (algebraMap ℝ ℂ) ((cayleyCycleGraph n I).adjMatrix ℝ)
+      (cayleyEig (Spectrum.mnChi l) n I : ℝ)
+    rw [hmapRC, hcastRC] at h
+    omega
+  have hmapQR : ((cayleyCycleGraph n I).adjMatrix ℚ).map (Rat.castHom ℝ) =
+      (cayleyCycleGraph n I).adjMatrix ℝ :=
+    adjMatrix_map_ringHom (cayleyCycleGraph n I) (Rat.castHom ℝ)
+  have hQ_eig : Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℚ).toLin'
+      (cayleyEig (Spectrum.mnChi l) n I) := by
+    have h := hasEigenvalue_map_iff (Rat.castHom ℝ) ((cayleyCycleGraph n I).adjMatrix ℚ)
+      (cayleyEig (Spectrum.mnChi l) n I)
+    rw [hmapQR] at h
+    exact h.mp hR_eig
+  exact ⟨hC_eig, hR_eig, hQ_eig, hR_fin⟩
+
+/-- **Table 1 Irreducible Character Realization (uniform for all `n ≥ 5`):**
+for every `n ≥ 5` and every Wedderburn block decomposition `B` of `ℂ[S_n]`, each of the seven
+closed forms `chiB`, `chiA`, `chiT`, `chiH`, `chiSgn`, `chiTc`, `chiHc` is the actual normalized
+irreducible character `(B.d i)⁻¹ * (B.rep i).character g` of an irreducible block of `S_n` at
+every `k`-cycle `g` (`2 ≤ k ≤ n`). -/
+theorem table1_irreducible_characters {n : ℕ} (h5 : 5 ≤ n)
     (B : GroupAlgebraBlocks ℂ (Equiv.Perm (Fin n))) :
     (∃ i : Fin B.r, ∀ k, 2 ≤ k → k ≤ n → ∀ g : Equiv.Perm (Fin n), g.cycleType = {k} →
       (B.d i : ℂ)⁻¹ * (B.rep i).character g = (chiB n k : ℂ)) ∧
@@ -765,19 +859,106 @@ theorem table1_irreducible_characters_window {n : ℕ} (h7 : 7 ≤ n) (h25 : n �
   obtain ⟨iT, ⟨_, _, hTi⟩, _⟩ := exists_unique_irrep_of_partition B hT
   obtain ⟨iH, ⟨_, _, hHi⟩, _⟩ := exists_unique_irrep_of_partition B hH
   obtain ⟨iS, ⟨_, _, hSi⟩, _⟩ := exists_unique_irrep_of_partition B (isPartition_replicate_one n)
-  obtain ⟨iTc, ⟨_, _, hTci⟩, _⟩ := exists_unique_irrep_of_partition B (isPartition_hook_2_2 h7)
-  obtain ⟨iHc, ⟨_, _, hHci⟩, _⟩ := exists_unique_irrep_of_partition B (isPartition_hook_3 h7)
+  obtain ⟨iTc, ⟨_, _, hTci⟩, _⟩ := exists_unique_irrep_of_partition B (isPartition_hook_2_2 (by omega))
+  obtain ⟨iHc, ⟨_, _, hHci⟩, _⟩ := exists_unique_irrep_of_partition B (isPartition_hook_3 (by omega))
   refine ⟨⟨iB, fun k hk2 hkn g hg => ?_⟩, ⟨iA, fun k hk2 hkn g hg => ?_⟩,
     ⟨iT, fun k hk2 hkn g hg => ?_⟩, ⟨iH, fun k hk2 hkn g hg => ?_⟩,
     ⟨iS, fun k hk2 hkn g hg => ?_⟩, ⟨iTc, fun k hk2 hkn g hg => ?_⟩,
     ⟨iHc, fun k hk2 hkn g hg => ?_⟩⟩
-  · rw [hBi k hk2 hkn g hg, (Spectrum.table1_window n h7 h25 hodd k hk2 hkn).1]
-  · rw [hAi k hk2 hkn g hg, (Spectrum.table1_window n h7 h25 hodd k hk2 hkn).2.1]
-  · rw [hTi k hk2 hkn g hg, (Spectrum.table1_window n h7 h25 hodd k hk2 hkn).2.2.1]
-  · rw [hHi k hk2 hkn g hg, (Spectrum.table1_window n h7 h25 hodd k hk2 hkn).2.2.2.1]
-  · rw [hSi k hk2 hkn g hg, (Spectrum.table1_window n h7 h25 hodd k hk2 hkn).2.2.2.2.1]
-  · rw [hTci k hk2 hkn g hg, (Spectrum.table1_window n h7 h25 hodd k hk2 hkn).2.2.2.2.2.1]
-  · rw [hHci k hk2 hkn g hg, (Spectrum.table1_window n h7 h25 hodd k hk2 hkn).2.2.2.2.2.2]
+  · rw [hBi k hk2 hkn g hg, (Table1Uniform.table1_all n h5 k hk2 hkn).1]
+  · rw [hAi k hk2 hkn g hg, (Table1Uniform.table1_all n h5 k hk2 hkn).2.1]
+  · rw [hTi k hk2 hkn g hg, (Table1Uniform.table1_all n h5 k hk2 hkn).2.2.1]
+  · rw [hHi k hk2 hkn g hg, (Table1Uniform.table1_all n h5 k hk2 hkn).2.2.2.1]
+  · rw [hSi k hk2 hkn g hg, (Table1Uniform.table1_all n h5 k hk2 hkn).2.2.2.2.1]
+  · rw [hTci k hk2 hkn g hg, (Table1Uniform.table1_all n h5 k hk2 hkn).2.2.2.2.2.1]
+  · rw [hHci k hk2 hkn g hg, (Table1Uniform.table1_all n h5 k hk2 hkn).2.2.2.2.2.2]
+
+/-- **Table 1 Irreducible Character Realization (window `7 ≤ n ≤ 25`, `n` odd):**
+specialization of `table1_irreducible_characters` to odd `7 ≤ n ≤ 25`. -/
+theorem table1_irreducible_characters_window {n : ℕ} (h7 : 7 ≤ n) (_h25 : n ≤ 25) (_hodd : Odd n)
+    (B : GroupAlgebraBlocks ℂ (Equiv.Perm (Fin n))) :
+    (∃ i : Fin B.r, ∀ k, 2 ≤ k → k ≤ n → ∀ g : Equiv.Perm (Fin n), g.cycleType = {k} →
+      (B.d i : ℂ)⁻¹ * (B.rep i).character g = (chiB n k : ℂ)) ∧
+    (∃ i : Fin B.r, ∀ k, 2 ≤ k → k ≤ n → ∀ g : Equiv.Perm (Fin n), g.cycleType = {k} →
+      (B.d i : ℂ)⁻¹ * (B.rep i).character g = (chiA n k : ℂ)) ∧
+    (∃ i : Fin B.r, ∀ k, 2 ≤ k → k ≤ n → ∀ g : Equiv.Perm (Fin n), g.cycleType = {k} →
+      (B.d i : ℂ)⁻¹ * (B.rep i).character g = (chiT n k : ℂ)) ∧
+    (∃ i : Fin B.r, ∀ k, 2 ≤ k → k ≤ n → ∀ g : Equiv.Perm (Fin n), g.cycleType = {k} →
+      (B.d i : ℂ)⁻¹ * (B.rep i).character g = (chiH n k : ℂ)) ∧
+    (∃ i : Fin B.r, ∀ k, 2 ≤ k → k ≤ n → ∀ g : Equiv.Perm (Fin n), g.cycleType = {k} →
+      (B.d i : ℂ)⁻¹ * (B.rep i).character g = (chiSgn n k : ℂ)) ∧
+    (∃ i : Fin B.r, ∀ k, 2 ≤ k → k ≤ n → ∀ g : Equiv.Perm (Fin n), g.cycleType = {k} →
+      (B.d i : ℂ)⁻¹ * (B.rep i).character g = (chiTc n k : ℂ)) ∧
+    (∃ i : Fin B.r, ∀ k, 2 ≤ k → k ≤ n → ∀ g : Equiv.Perm (Fin n), g.cycleType = {k} →
+      (B.d i : ℂ)⁻¹ * (B.rep i).character g = (chiHc n k : ℂ)) :=
+  table1_irreducible_characters (by omega) B
+
+private lemma table1_eig_of_eq {n : ℕ} {l : List ℕ} {χ : ℕ → ℕ → ℚ} {I : Finset ℕ}
+    (hl : IsPartition n l) (hI : I ⊆ Finset.Icc 2 n)
+    (hχ : ∀ k ∈ I, χ n k = Spectrum.mnChi l n k)
+    [DecidableRel (cayleyCycleGraph n I).Adj] :
+    cayleyEig χ n I = cayleyEig (Spectrum.mnChi l) n I ∧
+    Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+      (cayleyEig χ n I : ℝ) := by
+  have hEq : cayleyEig χ n I = cayleyEig (Spectrum.mnChi l) n I :=
+    Finset.sum_congr rfl fun k hk => by rw [hχ k hk]
+  refine ⟨hEq, ?_⟩
+  rw [hEq]
+  exact (cayleyCycleGraph_hasEigenvalue_of_partition hl hI).2.1
+
+/-- **Uniform Table 1 Cayley Graph Eigenvalue Realization (all `n ≥ 5`, `I ⊆ [2, n]`):**
+for every `n ≥ 5` and every `I ⊆ Finset.Icc 2 n`, the normal Cayley graph `cayleyCycleGraph n I`
+on `Equiv.Perm (Fin n)` is regular of degree `(cycleUnionFinset n I).card`, and all seven
+closed-form Frobenius sums `cayleyEig chiB n I`, `cayleyEig chiA n I`, `cayleyEig chiT n I`,
+`cayleyEig chiH n I`, `cayleyEig chiSgn n I`, `cayleyEig chiTc n I`, `cayleyEig chiHc n I`
+equal their partition Murnaghan–Nakayama sums and are actual real eigenvalues of
+`((cayleyCycleGraph n I).adjMatrix ℝ).toLin'`. -/
+theorem cayleyCycleGraph_table1_eigenvalues (n : ℕ) (h5 : 5 ≤ n) (I : Finset ℕ)
+    (hI : I ⊆ Finset.Icc 2 n) [DecidableRel (cayleyCycleGraph n I).Adj] :
+    (cayleyCycleGraph n I).IsRegularOfDegree (cycleUnionFinset n I).card ∧
+    (cayleyEig chiB n I = cayleyEig (Spectrum.mnChi [n - 1, 1]) n I ∧
+      Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig chiB n I : ℝ)) ∧
+    (cayleyEig chiA n I = cayleyEig (Spectrum.mnChi [n - 3, 2, 1]) n I ∧
+      Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig chiA n I : ℝ)) ∧
+    (cayleyEig chiT n I = cayleyEig (Spectrum.mnChi [n - 2, 2]) n I ∧
+      Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig chiT n I : ℝ)) ∧
+    (cayleyEig chiH n I = cayleyEig (Spectrum.mnChi [n - 2, 1, 1]) n I ∧
+      Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig chiH n I : ℝ)) ∧
+    (cayleyEig chiSgn n I = cayleyEig (Spectrum.mnChi (List.replicate n 1)) n I ∧
+      Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig chiSgn n I : ℝ)) ∧
+    (cayleyEig chiTc n I =
+        cayleyEig (Spectrum.mnChi (2 :: 2 :: List.replicate (n - 4) 1)) n I ∧
+      Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig chiTc n I : ℝ)) ∧
+    (cayleyEig chiHc n I =
+        cayleyEig (Spectrum.mnChi (3 :: List.replicate (n - 3) 1)) n I ∧
+      Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig chiHc n I : ℝ)) := by
+  have hreg := cayleyCycleGraph_isRegularOfDegree hI
+  have hB : IsPartition n [n - 1, 1] := ⟨by simp; omega, by intro x hx; simp at hx; rcases hx with rfl | rfl <;> omega, by simp; omega⟩
+  have hA : IsPartition n [n - 3, 2, 1] := ⟨by simp; omega, by intro x hx; simp at hx; rcases hx with rfl | rfl | rfl <;> omega, by simp; omega⟩
+  have hT : IsPartition n [n - 2, 2] := ⟨by simp; omega, by intro x hx; simp at hx; rcases hx with rfl | rfl <;> omega, by simp; omega⟩
+  have hH : IsPartition n [n - 2, 1, 1] := ⟨by simp; omega, by intro x hx; simp at hx; rcases hx with rfl | rfl | rfl <;> omega, by simp; omega⟩
+  refine ⟨hreg,
+    table1_eig_of_eq hB hI (fun k hk =>
+      (Table1Uniform.table1_all n h5 k (Finset.mem_Icc.mp (hI hk)).1 (Finset.mem_Icc.mp (hI hk)).2).1),
+    table1_eig_of_eq hA hI (fun k hk =>
+      (Table1Uniform.table1_all n h5 k (Finset.mem_Icc.mp (hI hk)).1 (Finset.mem_Icc.mp (hI hk)).2).2.1),
+    table1_eig_of_eq hT hI (fun k hk =>
+      (Table1Uniform.table1_all n h5 k (Finset.mem_Icc.mp (hI hk)).1 (Finset.mem_Icc.mp (hI hk)).2).2.2.1),
+    table1_eig_of_eq hH hI (fun k hk =>
+      (Table1Uniform.table1_all n h5 k (Finset.mem_Icc.mp (hI hk)).1 (Finset.mem_Icc.mp (hI hk)).2).2.2.2.1),
+    table1_eig_of_eq (isPartition_replicate_one n) hI (fun k hk =>
+      (Table1Uniform.table1_all n h5 k (Finset.mem_Icc.mp (hI hk)).1 (Finset.mem_Icc.mp (hI hk)).2).2.2.2.2.1),
+    table1_eig_of_eq (isPartition_hook_2_2 (by omega)) hI (fun k hk =>
+      (Table1Uniform.table1_all n h5 k (Finset.mem_Icc.mp (hI hk)).1 (Finset.mem_Icc.mp (hI hk)).2).2.2.2.2.2.1),
+    table1_eig_of_eq (isPartition_hook_3 (by omega)) hI (fun k hk =>
+      (Table1Uniform.table1_all n h5 k (Finset.mem_Icc.mp (hI hk)).1 (Finset.mem_Icc.mp (hI hk)).2).2.2.2.2.2.2)⟩
 
 end Table1Irreps
 

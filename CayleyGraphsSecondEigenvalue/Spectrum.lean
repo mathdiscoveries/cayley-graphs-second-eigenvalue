@@ -5,7 +5,13 @@ Attribution: AI systems built and directed by Tyler B. Hughes.
 module
 
 public import CayleyGraphsSecondEigenvalue.Basic
-import Mathlib.Tactic
+import Mathlib.Algebra.Group.Action.Defs
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Parity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.SplitIfs
 
 /-!
 # The Murnaghan–Nakayama certificate, checked by the kernel

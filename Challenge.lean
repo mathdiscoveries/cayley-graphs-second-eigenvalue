@@ -16,7 +16,6 @@ public import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.Analysis.Complex.Basic
-import Mathlib.Tactic
 
 /-!
 # Palomar Challenge Specification: `CayleyGraphsSecondEigenvalueChallenge`
@@ -35,13 +34,17 @@ Conjectures 4.1 and 6.1 on the second largest eigenvalue of the normal Cayley gr
   `SymmetricGroupCharacters`, `MaxLeanProp9`).
 * **General-`n` theorems (Theorems 1–7, Corollary 8):** Formulated on `cayleyEig`,
   the Frobenius sum over `k ∈ I` of `|C(n, k)| · χ(k) / χ(1)` using the Table 2 and
-  Lemma 2.3 closed-form normalized characters of Li, Xia, and Zhou. `table1_window`
-  and `MaxLeanProp9.table1_irreducible_characters_window` verify all seven closed forms
-  as true normalized irreducible characters of `Equiv.Perm (Fin n)` for odd `7 ≤ n ≤ 25`;
-  for `n > 25`, identifying those closed forms with graph eigenvalues takes Table 2 and
-  Lemma 2.3 of Li, Xia, and Zhou as external input.
-* Theorems 4.6(c) and 6.3(b) of Li, Xia, and Zhou (the reduction of the second largest
-  eigenvalue to the listed candidate irreducible characters) remain external.
+  Lemma 2.3 closed-form normalized characters of Li, Xia, and Zhou. For every
+  `n ≥ 5` and `2 ≤ k ≤ n`, `table1_all` identifies all seven closed forms with the normalized
+  Murnaghan–Nakayama values of their partitions, and the library theorem
+  `MaxLeanProp9.table1_irreducible_characters` (not compared here) identifies them with
+  normalized irreducible characters of `Equiv.Perm (Fin n)` at every `k`-cycle.
+  `cayleyCycleGraph_table1_eigenvalues` proves that their Frobenius sums `cayleyEig` are
+  real adjacency eigenvalues of `cayleyCycleGraph n I` for every `n ≥ 5` and
+  `I ⊆ Finset.Icc 2 n` (`table1_window` keeps the original odd `7 ≤ n ≤ 25` specialization).
+* Theorems 4.6(c) and 6.3(b) of Li, Xia, and Zhou (for general `n` and `I`, the reduction of
+  the second largest eigenvalue to the listed candidate irreducible characters) remain external.
+  The conjectures compare the candidate eigenvalues only.
 
 Attribution: AI systems built and directed by Tyler B. Hughes.
 No human mathematician has yet refereed the proof.
@@ -509,6 +512,58 @@ theorem paper_proposition_9 [DecidableRel cayley23Graph.Adj] :
     (∀ p : List ℕ, IsPartition 23 p → p ≠ [23] → p ∉ tied23 →
       (cayleyEig (mnChi p) 23 {19, 22, 23} = 384142422343680000 ↔ p = [20, 2, 1])) ∧
     (875 * (Nat.factorial 18 : ℝ)) / 384142422343680000 = 175 / 12 := by
+  sorry
+
+/-! ## Uniform Table 1 Character and Eigenvalue Realization for All `n ≥ 5` -/
+
+/-- **Uniform Table 1 Murnaghan–Nakayama Theorem (all `n ≥ 5`):** for every `n ≥ 5` and
+every `2 ≤ k ≤ n`, all seven closed-form normalized characters (`chiB`, `chiA`, `chiT`,
+`chiH`, `chiSgn`, `chiTc`, `chiHc`) equal the normalized Murnaghan–Nakayama values `mnChi`
+of their respective partitions `[n - 1, 1]`, `[n - 3, 2, 1]`, `[n - 2, 2]`, `[n - 2, 1, 1]`,
+`List.replicate n 1`, `2 :: 2 :: List.replicate (n - 4) 1`, and
+`3 :: List.replicate (n - 3) 1`. -/
+theorem table1_all (n : ℕ) (h5 : 5 ≤ n) (k : ℕ) (hk2 : 2 ≤ k) (hkn : k ≤ n) :
+    chiB n k = mnChi [n - 1, 1] n k ∧
+      chiA n k = mnChi [n - 3, 2, 1] n k ∧
+      chiT n k = mnChi [n - 2, 2] n k ∧
+      chiH n k = mnChi [n - 2, 1, 1] n k ∧
+      chiSgn n k = mnChi (List.replicate n 1) n k ∧
+      chiTc n k = mnChi (2 :: 2 :: List.replicate (n - 4) 1) n k ∧
+      chiHc n k = mnChi (3 :: List.replicate (n - 3) 1) n k := by
+  sorry
+
+/-- **Uniform Table 1 Cayley Graph Eigenvalue Realization (all `n ≥ 5`, `I ⊆ [2, n]`):**
+for every `n ≥ 5`, every `I ⊆ Finset.Icc 2 n`, and any `DecidableRel (cayleyCycleGraph n I).Adj`,
+the actual normal Cayley graph `cayleyCycleGraph n I` on `Equiv.Perm (Fin n)` is regular of
+degree `(cycleUnionFinset n I).card`, and all seven closed-form Frobenius sums `cayleyEig`
+equal their partition Murnaghan–Nakayama sums and are actual real eigenvalues of
+`((cayleyCycleGraph n I).adjMatrix ℝ).toLin'`. -/
+theorem cayleyCycleGraph_table1_eigenvalues (n : ℕ) (h5 : 5 ≤ n) (I : Finset ℕ)
+    (hI : I ⊆ Finset.Icc 2 n) [DecidableRel (cayleyCycleGraph n I).Adj] :
+    (cayleyCycleGraph n I).IsRegularOfDegree (cycleUnionFinset n I).card ∧
+    (cayleyEig chiB n I = cayleyEig (mnChi [n - 1, 1]) n I ∧
+      Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig chiB n I : ℝ)) ∧
+    (cayleyEig chiA n I = cayleyEig (mnChi [n - 3, 2, 1]) n I ∧
+      Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig chiA n I : ℝ)) ∧
+    (cayleyEig chiT n I = cayleyEig (mnChi [n - 2, 2]) n I ∧
+      Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig chiT n I : ℝ)) ∧
+    (cayleyEig chiH n I = cayleyEig (mnChi [n - 2, 1, 1]) n I ∧
+      Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig chiH n I : ℝ)) ∧
+    (cayleyEig chiSgn n I = cayleyEig (mnChi (List.replicate n 1)) n I ∧
+      Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig chiSgn n I : ℝ)) ∧
+    (cayleyEig chiTc n I =
+        cayleyEig (mnChi (2 :: 2 :: List.replicate (n - 4) 1)) n I ∧
+      Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig chiTc n I : ℝ)) ∧
+    (cayleyEig chiHc n I =
+        cayleyEig (mnChi (3 :: List.replicate (n - 3) 1)) n I ∧
+      Module.End.HasEigenvalue ((cayleyCycleGraph n I).adjMatrix ℝ).toLin'
+        (cayleyEig chiHc n I : ℝ)) := by
   sorry
 
 end CayleyGraphsSecondEigenvalueChallenge

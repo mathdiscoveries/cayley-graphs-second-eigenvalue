@@ -14,8 +14,8 @@ public import CayleyGraphsSecondEigenvalue.MaxLeanProp9
 
 This file is a selective historical axiom audit printing `#print axioms` for 41 key public
 theorems across `CayleySpectrum`, `CauchyFrobenius`, `SymmetricGroupCharacters`, and
-`MaxLeanProp9` (for the complete 228-query audit covering every public theorem and lemma
-across all eight library modules, see `Verify.lean` and `VerifyDraft4.lean`). Every audited
+`MaxLeanProp9` (for the complete 251-query audit covering every public theorem and lemma
+across all nine library modules, see `Verify.lean` and `VerifyDraft4.lean`). Every audited
 theorem must depend solely on subsets of the three standard Lean 4 axioms
 `{propext, Classical.choice, Quot.sound}` (zero `sorryAx`, zero `Lean.ofReduceBool`, zero
 custom axioms).

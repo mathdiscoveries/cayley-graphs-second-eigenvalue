@@ -1,531 +1,614 @@
 {
   "schema_version": 2,
-  "sources_sha256": "3e507b16b4672cf6d6283e5afb615f6fdaf1b81eff9ffbed4dcb6dee9d02f703",
+  "discipline": "pure-math",
+  "sources_sha256": "25b00b66cb5bd330b0cbd22927d5cf8514b5412f945f5625f7e0b051d686009c",
+  "scope": {
+    "axiom_reports": 251,
+    "specification_definitions": 34,
+    "compared_theorems": 30,
+    "supporting": 221,
+    "note": "Verify.lean has 251 distinct axiom queries, including the 30 library counterparts of the compared statements and 221 supporting declarations. The packet names 34 specification definitions. The comparator reports 38 definition checks including generated declarations, plus 30 theorems. Separate helpers such as Solution’s partsAux_eq and insertDesc_eq have no standalone query in Verify.lean. The 116 sanity results are counted separately."
+  },
   "claims": [
     {
-      "claim_id": "claim-001-conjecture_4_1",
+      "id": "C1",
+      "claim_id": "C1",
       "informal_statement": "For every odd integer $n \\ge 7$ and every set $I$ with $\\{n - 1\\} \\subseteq I \\subseteq \\{2, 3, \\dots, n - 1\\}$, $\\lambda_{(n-3,2,1)}^I < \\max(\\lambda_{(n-1,1)}^I, \\lambda_{(2^2,1^{n-4})}^I)$, formulated on the rational Frobenius eigenvalue sums `cayleyEig` using the closed-form Table 2 normalized characters.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1",
       "lean_statement_sha256": "67a2d2c566a6e36d6105262d317c65084e1f38830bb069314fbe305ba8c4ed07",
+      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_4_1_identity_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_4_1_nonvacuous"
     },
     {
-      "claim_id": "claim-002-conjecture_4_1_identity",
-      "informal_statement": "Lemma 10: Exact signed identity (2n-5)(n-5)(lambda_A^I - lambda_B^I) + 3(n-3)(lambda_A^I - lambda_{Tc}^I) = -3(n-3) sum_{k in I, k <= n-2} w_k F_k.",
+      "id": "C2",
+      "claim_id": "C2",
+      "informal_statement": "Lemma 10: Exact signed identity, for every odd n >= 7 and every {n-1} subseteq I subseteq {2,...,n-1}: (2n-5)(n-5)(lambda_A^I - lambda_B^I) + 3(n-3)(lambda_A^I - lambda_{Tc}^I) = -3(n-3) sum_{k in I, k <= n-2} w_k F_k.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1_identity",
       "lean_statement_sha256": "f911bf18807e246349f733b76bd070e6773c3094a4e9da296cf140a22ce63958",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_4_1_identity_nonvacuous"
     },
     {
-      "claim_id": "claim-003-F41_boundary",
+      "id": "C3",
+      "claim_id": "C3",
       "informal_statement": "Boundary cancellation (Section 3.1): F_{n-1} = 0 for every odd n >= 7.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.F41_boundary",
       "lean_statement_sha256": "358ec144be5c75a2acba06206b059a42c1d1b13b700802ede638d175bfefb57c",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.F41_boundary_nonvacuous"
     },
     {
-      "claim_id": "claim-004-F41_pos",
+      "id": "C4",
+      "claim_id": "C4",
       "informal_statement": "Lemma 11 (positivity conclusion): Strict positivity F_k > 0 for every odd n >= 7 and every 2 <= k <= n-2 (the explicit four-case closed-form decomposition F41_closed_forms is proved in CayleyGraphsSecondEigenvalue/Supplement.lean).",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.F41_pos",
       "lean_statement_sha256": "65d0181a14bc804813de1d04ed835604bed082e7b083e289eff48f09e347eb3f",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.F41_pos_nonvacuous"
     },
     {
-      "claim_id": "claim-005-conjecture_4_1_singleton",
-      "informal_statement": "Singleton evaluation I = {n-1} (Section 3.1): lambda_A - lambda_B = 3(n-3)(n-5)! and lambda_A - lambda_{Tc} = -(2n-5)(n-5)(n-5)!.",
+      "id": "C5",
+      "claim_id": "C5",
+      "informal_statement": "Singleton evaluation I = {n-1} (Section 3.1), for every odd n >= 7: lambda_A - lambda_B = 3(n-3)(n-5)! and lambda_A - lambda_{Tc} = -(2n-5)(n-5)(n-5)!.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1_singleton",
       "lean_statement_sha256": "d8fd0357e51b0bbbbba7d8d8b7fa7d2e9ee69357736a9f3a433cc7af3a591c0a",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.F41_boundary_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_4_1_singleton_nonvacuous"
     },
     {
-      "claim_id": "claim-006-conjecture_6_1_false",
+      "id": "C6",
+      "claim_id": "C6",
       "informal_statement": "Refutation of strict Conjecture 6.1: it is false that for all odd n >= 7 and {n-1,n} subseteq I subseteq {2,...,n}, lambda_{Hc}^I < max(lambda_{sgn}^I, lambda_H^I, lambda_{Tc}^I).",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_false",
       "lean_statement_sha256": "ef77d360acb9043bd1c3e31fba060092ed0f6cf035a0b28ea3fab26ebf7dcad6",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
-      "claim_id": "claim-007-conjecture_6_1_integrality",
+      "id": "C7",
+      "claim_id": "C7",
       "informal_statement": "Proposition 13: For odd n >= 7 and admissible I, V61 n I is an integer, P61 n I is a nonnegative integer, and P61 n I = 0 if and only if I contains no even integer <= n-3.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_integrality",
       "lean_statement_sha256": "af01f578e6ab168df02d7f42020d87e40ea8eb6d5fdffc05a85b3b786bbc7a02",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_6_1_differences_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_6_1_integrality_nonvacuous"
     },
     {
-      "claim_id": "claim-008-conjecture_6_1_differences",
-      "informal_statement": "Proposition 12: Exact pairwise differences lambda_{Hc} - lambda_{sgn} = n(n-3)V + 2n delta, lambda_{Hc} - lambda_H = -2P, lambda_{Hc} - lambda_{Tc} = -2V + 2 delta.",
+      "id": "C8",
+      "claim_id": "C8",
+      "informal_statement": "Proposition 12: Exact pairwise differences, for every odd n >= 7 and every {n-1,n} subseteq I subseteq {2,...,n}, with delta = 1 if 2 in I and delta = 0 otherwise, V = V61 n I and P = P61 n I: lambda_{Hc} - lambda_{sgn} = n(n-3)V + 2n delta, lambda_{Hc} - lambda_H = -2P, lambda_{Hc} - lambda_{Tc} = -2V + 2 delta.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_differences",
       "lean_statement_sha256": "a06371bf6f8f5648697a51bf91167e60b97bf471190364cca1ad34d7b9aac400",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_6_1_differences_nonvacuous"
     },
     {
-      "claim_id": "claim-009-conjecture_6_1_weighted_average",
-      "informal_statement": "Proposition 16: Weighted-average identity (n-1)(n-2) lambda_{Hc}^I = n(n-3) lambda_{Tc}^I + 2 lambda_{sgn}^I whenever 2 not in I.",
+      "id": "C9",
+      "claim_id": "C9",
+      "informal_statement": "Proposition 16: Weighted-average identity, for every odd n >= 7 and every {n-1,n} subseteq I subseteq {2,...,n} with 2 not in I: (n-1)(n-2) lambda_{Hc}^I = n(n-3) lambda_{Tc}^I + 2 lambda_{sgn}^I.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_weighted_average",
       "lean_statement_sha256": "17fff5ec0e377d0a4a51a9d380427ba51892499b246ee940e181d858eb8e9992",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_6_1_weighted_average_nonvacuous"
     },
     {
-      "claim_id": "claim-010-conjecture_6_1_weak",
+      "id": "C10",
+      "claim_id": "C10",
       "informal_statement": "Theorem 2: Weakened Conjecture 6.1, lambda_{Hc}^I <= max(lambda_{sgn}^I, lambda_H^I, lambda_{Tc}^I) for all odd n >= 7 and admissible I.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_weak",
       "lean_statement_sha256": "e846752b40f2bf3ca35ba9e81cb8363d31fdda9a489c153cbed1deb7bb0583c3",
+      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_6_1_differences_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_6_1_weak_nonvacuous"
     },
     {
-      "claim_id": "claim-011-conjecture_6_1_tie_iff",
-      "informal_statement": "Theorem 3: Exact equality criterion, lambda_{Hc}^I = max61 n I if and only if all optional elements of I are odd in [3, n-2] and S(O) = sum_{k in O} (2n-k-3)/(n-k)! = 1.",
+      "id": "C11",
+      "claim_id": "C11",
+      "informal_statement": "Theorem 3: Exact equality criterion, for every odd n >= 7 and every {n-1,n} subseteq I subseteq {2,...,n}, with O = {k in I : k <= n-2}: lambda_{Hc}^I = max61 n I if and only if all elements of O are odd integers in [3, n-2] and S(O) = sum_{k in O} (2n-k-3)/(n-k)! = 1.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_tie_iff",
       "lean_statement_sha256": "5809ea4ad7f13419781493a03ce43f6f66aa5953dd06c5719db4101c15147441",
+      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_6_1_differences_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_6_1_tie_iff_nonvacuous"
     },
     {
-      "claim_id": "claim-012-conjecture_6_1_tie_four_way",
-      "informal_statement": "Theorem 3 (four-way tie): whenever equality holds in weakened Conjecture 6.1, all four candidate eigenvalues coincide.",
+      "id": "C12",
+      "claim_id": "C12",
+      "informal_statement": "Theorem 3 (four-way tie): for every odd n >= 7 and every {n-1,n} subseteq I subseteq {2,...,n}, if equality holds in weakened Conjecture 6.1, then all four candidate eigenvalues coincide.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_tie_four_way",
       "lean_statement_sha256": "54026dc2b3c0b2bfeea49afcb3e3df0dbdf0f70beb4a1ca004a511cc41331f48",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_6_1_tie_four_way_nonvacuous"
     },
     {
-      "claim_id": "claim-013-conjecture_6_1_even_gap",
-      "informal_statement": "Corollary 17: Whenever strict inequality holds in Conjecture 6.1, the gap max61 n I - lambda_{Hc}^I is a positive even integer (>= 2).",
+      "id": "C13",
+      "claim_id": "C13",
+      "informal_statement": "Corollary 17: For every odd n >= 7 and every {n-1,n} subseteq I subseteq {2,...,n}, if strict inequality holds in Conjecture 6.1, then the gap max61 n I - lambda_{Hc}^I is a positive even integer (>= 2).",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_even_gap",
       "lean_statement_sha256": "19b19013caa36c7027fc0e5b87fe007c0f64d160c4b83fd89c27c1be8be76d92",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_6_1_even_gap_nonvacuous"
     },
     {
-      "claim_id": "claim-014-conjecture_6_1_classify_even",
-      "informal_statement": "Even-length exclusion (Section 3.2): if admissible I contains an even integer <= n-3, then lambda_{Hc}^I < lambda_H^I.",
+      "id": "C14",
+      "claim_id": "C14",
+      "informal_statement": "Even-length exclusion (Section 3.2): for every odd n >= 7 and every {n-1,n} subseteq I subseteq {2,...,n} that contains an even integer <= n-3, lambda_{Hc}^I < lambda_H^I.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_even",
       "lean_statement_sha256": "6d3397fa0744b8579a5010375e7427cf82747da88abc422b97549f58e7e8c093",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_6_1_classify_even_nonvacuous"
     },
     {
-      "claim_id": "claim-015-conjecture_6_1_classify_lt",
-      "informal_statement": "Appendix B trichotomy for S(O) < 1 (no even optional lengths): lambda_{sgn}^I < lambda_{Hc}^I = lambda_H^I < lambda_{Tc}^I.",
+      "id": "C15",
+      "claim_id": "C15",
+      "informal_statement": "Appendix B trichotomy, first case: for every odd n >= 7 and every {n-1,n} subseteq I subseteq {2,...,n} that contains no even integer <= n-3, with O = {k in I : k <= n-2} and S(O) = sum_{k in O} (2n-k-3)/(n-k)!, if S(O) < 1 then lambda_{sgn}^I < lambda_{Hc}^I = lambda_H^I < lambda_{Tc}^I.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_lt",
       "lean_statement_sha256": "11dbfbd93fe385ad0e22210926d23d67522c9ca02d7dddf09f6a203c3bb7bb98",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_6_1_classify_lt_nonvacuous"
     },
     {
-      "claim_id": "claim-016-conjecture_6_1_classify_gt",
-      "informal_statement": "Appendix B trichotomy for S(O) > 1 (no even optional lengths): lambda_{Tc}^I < lambda_{Hc}^I = lambda_H^I < lambda_{sgn}^I.",
+      "id": "C16",
+      "claim_id": "C16",
+      "informal_statement": "Appendix B trichotomy, second case: for every odd n >= 7 and every {n-1,n} subseteq I subseteq {2,...,n} that contains no even integer <= n-3, with O = {k in I : k <= n-2} and S(O) = sum_{k in O} (2n-k-3)/(n-k)!, if S(O) > 1 then lambda_{Tc}^I < lambda_{Hc}^I = lambda_H^I < lambda_{sgn}^I.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_gt",
       "lean_statement_sha256": "c47588651d063f0bae525a7113cec4b10f8894cfd9b45ff00b95c0502de56efd",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_6_1_classify_gt_nonvacuous"
     },
     {
-      "claim_id": "claim-017-conjecture_6_1_classify_eq",
-      "informal_statement": "Appendix B trichotomy for S(O) = 1 (no even optional lengths): all four candidate eigenvalues are equal.",
+      "id": "C17",
+      "claim_id": "C17",
+      "informal_statement": "Appendix B trichotomy, third case: for every odd n >= 7 and every {n-1,n} subseteq I subseteq {2,...,n} that contains no even integer <= n-3, with O = {k in I : k <= n-2} and S(O) = sum_{k in O} (2n-k-3)/(n-k)!, if S(O) = 1 then all four candidate eigenvalues are equal.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_eq",
       "lean_statement_sha256": "9e3cc6e4f358314921f749a35c9e76108d92f83f27b8fa15905c0df0340286d3",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_6_1_classify_eq_nonvacuous"
     },
     {
-      "claim_id": "claim-018-conjecture_6_1_counterexample_23",
+      "id": "C18",
+      "claim_id": "C18",
       "informal_statement": "Theorem 4: Explicit counterexample at n = 23, I = {19, 22, 23}: admissible, all four candidate eigenvalues equal 875 * 18! = 5,602,076,992,512,000,000, refuting strict Conjecture 6.1.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_counterexample_23",
       "lean_statement_sha256": "0e961930c352845c36ed4264bc7037d313d57726839b90c0fd08ae4e9a1b86fa",
+      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
-      "claim_id": "claim-019-conjecture_6_1_strict_le_21",
+      "id": "C19",
+      "claim_id": "C19",
       "informal_statement": "Theorem 5: No counterexample below n = 23: for every odd 7 <= n <= 21 and every admissible I, strict Conjecture 6.1 holds.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_strict_le_21",
       "lean_statement_sha256": "402d8007b7629117eed7a564d381dca3fb218494a84336e41c083a7f5fd5adc1",
+      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_6_1_strict_le_21_nonvacuous"
     },
     {
-      "claim_id": "claim-020-conjecture_6_1_unique_23",
+      "id": "C20",
+      "claim_id": "C20",
       "informal_statement": "Uniqueness at n = 23: among all admissible I at n = 23, equality holds if and only if I = {19, 22, 23}.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_unique_23",
       "lean_statement_sha256": "e98f7ed5fad20a298f9dd6010d0eb2caaae6965ff04ecbad59415844c3bb1fac",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_6_1_unique_23_nonvacuous"
     },
     {
-      "claim_id": "claim-021-conjecture_6_1_family",
+      "id": "C21",
+      "claim_id": "C21",
       "informal_statement": "Infinite family (core form): for every even a >= 4, n_a = a! - a + 3 >= 23 is odd, I_a = {n_a - a, n_a - 1, n_a} is admissible, S({n_a - a}) = 1, and all four candidate eigenvalues coincide.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_family",
       "lean_statement_sha256": "d8ec496caefedbe6fb7228a7c89e048a50d54d31baa3e75aaa20f5a295eb0283",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_6_1_family_full_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_6_1_family_nonvacuous"
     },
     {
-      "claim_id": "claim-022-familyN_strictMono",
+      "id": "C22",
+      "claim_id": "C22",
       "informal_statement": "Strict growth of the factorial family: familyN a < familyN (a + 2) for all a >= 4.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.familyN_strictMono",
       "lean_statement_sha256": "a27c192398dd0aa86c12c9c6a5d2f891107aeb870565b2fa03557adf99daee30",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.familyN_strictMono_nonvacuous"
     },
     {
-      "claim_id": "claim-023-conjecture_6_1_fails_infinitely_often",
+      "id": "C23",
+      "claim_id": "C23",
       "informal_statement": "The set of integers $n$ admitting a set $I$ satisfying `Admissible61 n I` for which $\\lambda_{Hc}^I < \\max_{61}(n, I)$ fails is infinite.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_fails_infinitely_often",
       "lean_statement_sha256": "8f9df08803ecdbc7cffd02d3bde6217821b6a76ce2d9d14a46875445a4d0df2c",
+      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
-      "claim_id": "claim-024-conjecture_6_1_unique_23_count",
+      "id": "C24",
+      "claim_id": "C24",
       "informal_statement": "Theorem 6 (full form): Among all 2^20 = 1,048,576 admissible sets I at n = 23, equality in Conjecture 6.1 holds if and only if I = {19, 22, 23}.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_unique_23_count",
       "lean_statement_sha256": "1fd9dd68f4db951bb9cf12e18f8a2ebbbdf136905348cd633637fac27aa7b286",
+      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
-      "claim_id": "claim-025-conjecture_6_1_family_full",
+      "id": "C25",
+      "claim_id": "C25",
       "informal_statement": "Theorem 7 (full form): For every even a >= 4, n_a = a! - a + 3 >= 23 is odd, k_a = a! - 2a + 3 is odd with 3 <= k_a <= n_a - 4, I_a = {k_a, n_a - 1, n_a} is admissible, n_a - k_a = a, n_a + a - 3 = a!, S({k_a}) = 1, all four candidate eigenvalues coincide, strict Conjecture 6.1 fails, and n_a < n_{a+2}.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_family_full",
       "lean_statement_sha256": "624304edc11a6ea87fef6c0573c142fd7ad5f0c336a4b8b3b55b97820dd90731",
+      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.conjecture_6_1_family_full_nonvacuous"
     },
     {
-      "claim_id": "claim-026-table1_window",
+      "id": "C26",
+      "claim_id": "C26",
       "informal_statement": "For every odd integer $n$ with $7 \\le n \\le 25$ and every integer $k$ with $2 \\le k \\le n$, all seven closed-form normalized characters (`chiB`, `chiA`, `chiT`, `chiH`, `chiSgn`, `chiTc`, `chiHc`) equal the normalized Murnaghan-Nakayama character values `mnChi` of their corresponding partitions `[n - 1, 1]`, `[n - 3, 2, 1]`, `[n - 2, 2]`, `[n - 2, 1, 1]`, `(1^n)`, `(2^2, 1^(n-4))`, and `(3, 1^(n-3))`.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.table1_window",
       "lean_statement_sha256": "35f56c404a444895b6d1f2d3453ca2ba5379c0fee63597e48bcbd468e17e1c32",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.table1_window_nonvacuous"
     },
     {
-      "claim_id": "claim-027-spectrum23_certificate",
+      "id": "C27",
+      "claim_id": "C27",
       "informal_statement": "Over all 1,255 distinct valid partitions produced by `parts 23`, every partition has exact hook-length divisibility `hookProd p * dim p = 23!`, $\\sum_{p \\in \\mathrm{parts}\\,23} (\\mathrm{dim}\\,p)^2 = 23!$, `cayleyEig (mnChi [23]) 23 {19, 22, 23} = 2355785416891146240000`, every other partition has strictly smaller value $\\le 875 \\cdot 18!$, equality with $875 \\cdot 18!$ holds if and only if $p \\in \\mathrm{tied23}$ (with total squared dimension `159623`), and every remaining partition has value $\\le 384142422343680000$ with equality if and only if $p = [20, 2, 1]$.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.spectrum23_certificate",
       "lean_statement_sha256": "f67f3b7344018ae1ca2bbd1f985565041fb8ea975765033949abdb78e87c9dcf",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
-      "claim_id": "claim-028-paper_proposition_9",
+      "id": "C28",
+      "claim_id": "C28",
       "informal_statement": "Unconditionally on the actual normal Cayley graph `cayley23Graph` (`SimpleGraph.mulCayley` on `Equiv.Perm (Fin 23)` generated by cycles of lengths $19, 22, 23$), for any `DecidableRel cayley23Graph.Adj`: the graph is regular of degree $2355785416891146240000$; a complex number $\\mu \\in \\mathbb{C}$ is an eigenvalue of its complex adjacency matrix if and only if $\\mu = \\mathrm{cayleyEig}(\\mathrm{mnChi}\\,p, 23, \\{19, 22, 23\\})$ for some valid partition $p$ of $23$; its largest real adjacency eigenvalue is $2355785416891146240000$ (multiplicity $1$, attained uniquely by $[23]$); its exact second largest real adjacency eigenvalue is $875 \\cdot 18!$ (multiplicity $159623$, attained by exactly the four partitions in `tied23`); its exact third largest real adjacency eigenvalue is $384142422343680000$ (multiplicity $(\\mathrm{dim}\\,[20, 2, 1])^2$, attained uniquely by $[20, 2, 1]$); and $(875 \\cdot 18!) / 384142422343680000 = 175 / 12$.",
       "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.paper_proposition_9",
       "lean_statement_sha256": "48fc1d9fc1451942f6bba806a8635d28f7b9a421daccf0b2d87e05bd52c54d06",
+      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.paper_proposition_9_nonvacuous"
+    },
+    {
+      "id": "C29",
+      "claim_id": "C29",
+      "informal_statement": "For every integer $n \\ge 5$ and every integer $k$ with $2 \\le k \\le n$, all seven closed-form normalized characters (`chiB`, `chiA`, `chiT`, `chiH`, `chiSgn`, `chiTc`, `chiHc`) equal the normalized Murnaghan–Nakayama character values `mnChi` of their corresponding partitions `[n - 1, 1]`, `[n - 3, 2, 1]`, `[n - 2, 2]`, `[n - 2, 1, 1]`, `List.replicate n 1`, `2 :: 2 :: List.replicate (n - 4) 1`, and `3 :: List.replicate (n - 3) 1`.",
+      "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.table1_all",
+      "lean_statement_sha256": "fd1a838da77cf81529703b5990dd7213251786bb35bb156c2d9c54f1a5b038bd",
+      "is_main": false,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.table1_all_nonvacuous"
+    },
+    {
+      "id": "C30",
+      "claim_id": "C30",
+      "informal_statement": "For every integer $n \\ge 5$, every finite set $I \\subseteq \\{2, \\dots, n\\}$, and any `DecidableRel (cayleyCycleGraph n I).Adj`, the actual normal Cayley graph `cayleyCycleGraph n I` on `Equiv.Perm (Fin n)` is regular of degree `(cycleUnionFinset n I).card`, and all seven closed-form Frobenius sums `cayleyEig` equal their corresponding partition Murnaghan–Nakayama sums `cayleyEig (mnChi ...)` and are actual real adjacency eigenvalues of `((cayleyCycleGraph n I).adjMatrix ℝ).toLin'`.",
+      "lean_theorem": "CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph_table1_eigenvalues",
+      "lean_statement_sha256": "b53fcd42de220512d513f34ff84b0159d7e8a8156c4dd2878130f709e81c4080",
+      "is_main": false,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CayleyGraphsSecondEigenvalue.cayleyCycleGraph_table1_eigenvalues_nonvacuous"
+    },
+    {
+      "id": "E1",
+      "claim_id": "E1",
+      "informal_statement": "Reducing the second largest eigenvalue of $\\mathrm{Cay}(S_n, C(n, I))$ to the listed candidate irreducible characters, for general odd $n$ and general $I$, remains an external citation from Li, Xia, and Zhou (2024).",
+      "lean_theorem": null,
+      "is_main": false,
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "Li, Xia and Zhou, arXiv:2302.04022v1, Theorems 4.6(c) and 6.3(b), supply the general exclusion of competing partitions in the respective conjecture domains. The staged proofs realize the candidates but give no such uniform exclusion. The full ranking is for the single graph at 23. No compared proof assumes this external reduction."
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.Admissible41",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "The conjunct 7 ≤ n forces n−1 ≥ 6 in every satisfying pair, both in the membership test and at the upper interval endpoint."
+      "justification": "The predicate itself requires n ≥ 7, so n−1 is the intended mandatory member and upper endpoint."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.Admissible61",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "The predicate requires 7 ≤ n alongside membership of n−1 and n. A truncated predecessor at zero cannot make a pair admissible."
+      "justification": "The lower bound 7 in the conjunction makes n−1 a genuine predecessor distinct from n."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.F41",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "Both terms in the difference are products of rational weights and rational normalized characters. Signed cancellation in F41 therefore occurs in ℚ."
+      "justification": "The subtraction between weighted normalized characters takes place in ℚ, so signs survive cancellation."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.F41_boundary",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "The bound h7 implies n−1 ≥ 6. This argument is the genuine last cycle length allowed by Admissible41."
+      "justification": "The explicit bound n ≥ 7 puts n−1 at least at 6."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.F41_pos",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "The explicit bound 7 ≤ n gives n−2 ≥ 5. Together with 2 ≤ k this leaves a nonempty interval with the intended upper endpoint."
+      "justification": "The hypothesis 7 ≤ n ensures that n−2 gives the intended inclusive upper limit."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.P61",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "At admissible n ≥ 7 the cutoff n−3 is at least 4. The filter keeps even k between 2 and that cutoff, ensuring positive cycle lengths."
+      "justification": "In the admissible range n ≥ 7, n−3 is at least 4. The filter includes 2 and excludes the boundary n−1."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.V61",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "At n ≥ 7 the factorial index n−4 and both cutoffs n−2 and n−3 are ordinary differences. The signed combination of the two sums is rational."
+      "justification": "Admissibility gives n ≥ 7, so n−4 in the factorial and n−2 and n−3 in the two filters are ordinary differences."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.beta",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "Every visited i is below the list length r, hence i ≤ r−1 and the offset r−1−i is exact. An empty list contributes no indices."
+      "justification": "Every mapped index i satisfies i < length, so length−1−i is the staircase offset. No index occurs for an empty list."
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph_table1_eigenvalues",
+      "kind": "nat_truncating_sub",
+      "justification": "The graph theorem assumes n ≥ 5. Every offset in its partition labels and repeat counts is at most 4."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiA",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "The rational denominator is n(n−2)(n−4). All factors are positive for n ≥ 7, and the separate sanity evaluations use n = 6 or 7."
+      "justification": "At n ≥ 5 the three factors n, n−2 and n−4 are positive. Rational division retains the k=3 correction exactly."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiA",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "The cast of n to ℚ precedes all subtractions. In particular, j−4 and the k = 3 correction retain their signs even at small j = n−k."
+      "justification": "The cast of n to ℚ precedes all numerator and denominator subtractions. Negative factors and the k=3 correction retain their signs."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiB",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "The standard character is divided by n−1 in ℚ. The compared sizes are at least 7, and its ground test uses size 4."
+      "justification": "The denominator n−1 is nonzero for n ≥ 5 and even for the separate B result starting at 2. The quotient is rational."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiB",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "The numerator computes (n−k)−1 in ℚ. At k = n it gives −1, which is essential for the value on a full cycle."
+      "justification": "Both differences involving n and the final subtraction of 1 are in ℚ. In particular the numerator is −1 when k=n."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiH",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Both factors of the rational denominator (n−1)(n−2) are positive on n ≥ 7 and in the size-6 transposition test."
+      "justification": "The denominator (n−1)(n−2) is positive at n ≥ 5 and at the separate H bound n ≥ 4. Division is in ℚ."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiH",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "Both shifted factors and the subtraction of the transposition correction have rational type. Negative intermediate terms survive at the upper cycle lengths."
-    },
-    {
-      "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiSgn",
-      "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "The even branch returns rational negation of 1. For a transposition it evaluates to −1, independently tested by chiSgn_ground."
+      "justification": "The shifts by 1 and 2 and the transposition correction are in ℚ. No natural subtraction occurs in this expression."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiT",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "The divisor n(n−3) is positive for all compared sizes. The size-5 ground test also gives a nonzero divisor."
+      "justification": "The denominator n(n−3) is positive at n ≥ 5 and at the individual T bound n ≥ 4. Division is rational."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.chiT",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "The variable n is cast before subtracting k or 3. The term j(j−3) can be negative, and the k = 2 correction is added in ℚ."
+      "justification": "The fixed point difference, its shift by 3 and the denominator shift are rational. For example j=1 gives j(j−3)=−2."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1_identity",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "Natural subtraction occurs in the filter bound n−2, with n ≥ 7 from Admissible41. The signed coefficients and both eigenvalue differences are rational."
+      "justification": "Admissible41 gives n ≥ 7. The cutoff n−2 removes the mandatory boundary. The coefficients and signed differences are rational."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1_singleton",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "The explicit lower bound 7 makes n−1 and the factorial argument n−5 exact. The negative sign on the second factorial product operates in ℚ."
+      "justification": "The bound n ≥ 7 gives n−1 ≥ 6 and n−5 ≥ 2 in the labels and factorials. Both eigenvalue subtractions take place in ℚ."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_eq",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "Admissible61 gives n ≥ 7, so the even-member cutoff n−3 and the filter through n−2 retain the intended indices in the S = 1 case."
+      "justification": "Admissible61 supplies n ≥ 7, so the even exclusion at n−3 and unit sum cutoff n−2 are literal."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_even",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "The witness k must satisfy k ≤ n−3 at admissible n ≥ 7. The range includes k = 2 at n = 7 and excludes the mandatory even endpoint n−1."
+      "justification": "The even witness is tested against the actual n−3 since n ≥ 7 by admissibility."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_gt",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "At n ≥ 7 both n−3 and n−2 are exact. For the above-threshold witness n = 7 the filter through 5 retains 5 and drops 6 and 7."
+      "justification": "The condition on even members and the sum above one use n−3 and n−2 respectively, both bounded below by 4 under Admissible61."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_classify_lt",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "The bound n ≥ 7 guards both cutoffs. For I = {6,7} at n = 7 the filter through n−2 is empty and the sum is zero, as required below threshold."
+      "justification": "For n ≥ 7 the sum below one ends at n−2 and the even exclusion ends at n−3, with neither endpoint truncated."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_differences",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "Each left side subtracts rational Frobenius sums. On the right n is cast before subtracting 3, and −2 multiplies a rational quantity in both applicable identities."
+      "justification": "The eigenvalue differences, the factor n−3 and the subtractions in the displayed identities are rational operations."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_even_gap",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "The gap subtracts in ℚ and the strict hypothesis makes it positive. Only the witness m is natural, and the formula explicitly casts it before multiplication."
+      "justification": "The maximum and Hc sum are rational. Their difference is signed and the natural witness is cast to ℚ for the multiplication."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_family",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "For a ≥ 4, (a−1)! ≥ 6, hence a! ≥ 2a. Thus N = a!−a+3 exceeds a and 1, making both subtracted cycle lengths exact."
+      "justification": "For a ≥ 4, fact_ge gives a! ≥ 6a. Thus familyN a exceeds a and 1, making both selected lengths ordinary differences."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_family_full",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "For a ≥ 4, a! ≥ 2a gives N ≥ a+3 ≥ 7. This guards a!−2a, N−a, N−1, N−4, N−(N−a) and N+a−3, including both recovery identities."
+      "justification": "From a! ≥ 6a for a ≥ 4, both a!−2a and N−a are untruncated. N ≥ 23 handles N−1, N−4 and N+a−3, and N−a ≤ N handles the recovery of a."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_integrality",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "Admissibility gives n ≥ 7, so n−3 is the ordinary cutoff. A strict lower bound n−3 < k on every even member is the exact negation of having an even member at or below it."
+      "justification": "The iff compares even members to n−3. Admissible61 implies n ≥ 7, so the cutoff excludes precisely the intended small even members when P vanishes."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_tie_iff",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "The bound n ≥ 7 guards the inserted endpoint n−1 and upper endpoint n−2 of both the odd interval and the filter. Thus neither mandatory endpoint contributes to the tie sum."
+      "justification": "At n ≥ 7, n−1 and n are the two distinct mandatory lengths, and the interval and sum both end at their predecessor n−2."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_weighted_average",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "The coefficients (n−1)(n−2) and n(n−3) use a rational cast before each shift. All weights are positive on the stated domain."
+      "justification": "All shifts of n occur after coercion to ℚ, including n−1, n−2 and n−3. Membership of 2 is a separate hypothesis."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.cycleClassCard",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Each cycle length used by a compared sum is in [2,n]. Rational division by k therefore has a nonzero denominator and removes the k cyclic rotations of an ordered cycle."
+      "justification": "For 2 ≤ k ≤ n the descending factorial equals n!/(n−k)! and k is nonzero. The rational quotient by k agrees with the cycle count."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.dim",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "For a partition each cell hook is positive, with empty product 1. The hook-length formula gives exact factorial divisibility for valid shapes, including the smaller shapes after legal bead moves. C27 explicitly requires hookProd p · dim p = 23! on the whole generated list."
+      "justification": "Natural division can round on arbitrary data. For partitions, frobChar_one_eq_dim establishes exact hook division in its proof, and spectrum23_certificate explicitly checks hookProd times dim equals 23! for each entry."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.familyN",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "For every index used here, a ≥ 4 implies a! = a·(a−1)! ≥ a. The same bound applies at a+2 in the growth statements."
+      "justification": "The subtraction occurs before adding 3. For a ≥ 4 the estimate 6a ≤ a! in fact_ge proves that it agrees with integer subtraction."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.hookProd",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "For a valid partition and cell (i,j), the row length exceeds j and column height exceeds i. Both differences are at least 1, making the final subtraction of 1 exact and every hook positive."
+      "justification": "For a cell (i,j) of a partition the row length exceeds j and the column height exceeds i. Both differences are at least 1 before the final subtraction of 1."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.mnChi",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "A valid partition has positive dimension, since at least the row-by-row standard tableau exists. The windows use shapes of the indicated size, and C28 filters by IsPartition 23. Rational normalization thus divides by a positive dimension."
+      "justification": "The quotient is in ℚ. For valid shapes the hook degree is positive by the identity evaluation and hook product argument. The list fixes the size, and the ignored order argument agrees with its sum in the claims."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.mnCycle",
       "kind": "modulo_operator",
-      "status": "safe",
-      "justification": "The dividend counts beads strictly between the old and new positions. Reduction modulo the fixed positive modulus 2 implements the parity of that count and gives the rim-hook sign."
+      "justification": "The divisor is 2. The remainder of the open-interval bead count selects +1 for even height and −1 for odd height, exactly the move sign."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.mnCycle",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "Only a move with k ≤ x and vacant destination contributes. In that branch x−k is the true bead position. If k > x the conjunction is false regardless of the computed membership test."
+      "justification": "The guard k ≤ x ensures an actual move by k in every contributing term. A failed guard contributes zero regardless of the computed destination."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.paper_proposition_9",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "The two divisions in the ratio use the positive real constants 384142422343680000 and 12. Neither division rounds or invokes a zero-denominator convention."
+      "justification": "The ratio is in ℝ. Both 384142422343680000 and 12 are positive, so neither side uses division at zero."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.partsAux",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "The range has i < min(n,m), so each chosen first part i+1 lies between 1 and n and subtraction strictly decreases the remaining size. Initial fuel n+1 reaches the n = 0 base case even along all ones."
+      "justification": "The range gives i < min(n,m), so i+1 ≤ n in every recursive call. Starting with n+1 fuel reaches zero remainder before fuel runs out."
+    },
+    {
+      "declaration": "CayleyGraphsSecondEigenvalueChallenge.table1_all",
+      "kind": "nat_truncating_sub",
+      "justification": "The largest offset in the seven shapes is 4 and the uniform hypothesis is n ≥ 5. No row size or copy count truncates."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.table1_window",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "The explicit lower bound n ≥ 7 exceeds every offset 1, 2, 3 or 4 in the seven shapes. Each resulting list is weakly decreasing, positive and sums to n."
+      "justification": "The window begins at 7, above every subtracted offset in the seven partitions, including n−4 for the conjugate of T."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.tau41",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "The divisor 3(n−3) in ℚ is positive at every admissible size n ≥ 7, including the ground value τ(7) = 3/2."
+      "justification": "All applications to the comparison have n ≥ 7, so 3(n−3) is positive and the coefficient is an exact rational."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.tau41",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "All three differences 2n−5, n−5 and n−3 are formed after casting n to ℚ. None of the shifts in the weight uses natural subtraction."
+      "justification": "The three shifts in the numerator and denominator are all rational after casting n."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.tieTerm",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "The denominator is a natural factorial cast to ℚ. A factorial is positive, including 0!, so division always has a nonzero denominator."
+      "justification": "A natural factorial is positive even at zero. Its cast is nonzero in ℚ, and the numerator is divided without rounding."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.tieTerm",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "Every evaluated term in the compared filtered sums has k ≤ n−2, and the family singleton k = N−a also satisfies k ≤ N. Thus n−k is exact before factorial. The numerator is rational arithmetic."
+      "justification": "When the sum is used, k ≤ n, so the factorial takes the ordinary n−k. The numerator is signed rational arithmetic."
     },
     {
       "declaration": "CayleyGraphsSecondEigenvalueChallenge.unbeta",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "For a strictly decreasing list of r natural bead positions, the i-th position is at least r−1−i because that many distinct smaller entries follow it. A legal move and descending reinsertion preserve this invariant. Zero parts may then be dropped."
+      "justification": "After moving into a vacant position and reinserting in descending order, distinct natural entries satisfy bᵢ ≥ length−1−i. Removing the staircase gives nonnegative parts and the filter discards zeros."
     }
   ],
-  "shipped_source_files": 13
+  "verdict": "PASS",
+  "blocking_reds": 0
 }

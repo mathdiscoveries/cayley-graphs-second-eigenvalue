@@ -29,7 +29,9 @@
     "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_family_full",
     "CayleyGraphsSecondEigenvalueChallenge.table1_window",
     "CayleyGraphsSecondEigenvalueChallenge.spectrum23_certificate",
-    "CayleyGraphsSecondEigenvalueChallenge.paper_proposition_9"
+    "CayleyGraphsSecondEigenvalueChallenge.paper_proposition_9",
+    "CayleyGraphsSecondEigenvalueChallenge.table1_all",
+    "CayleyGraphsSecondEigenvalueChallenge.cayleyCycleGraph_table1_eigenvalues"
   ],
   "definition_names": [
     "CayleyGraphsSecondEigenvalueChallenge.cycleClassCard",

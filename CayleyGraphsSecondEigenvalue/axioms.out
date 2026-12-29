@@ -454,9 +454,50 @@
 'CayleyGraphsSecondEigenvalue.MaxLeanProp9.exists_unique_irrep_of_partition' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph_hasEigenvalue_of_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.table1_irreducible_characters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'CayleyGraphsSecondEigenvalue.MaxLeanProp9.table1_irreducible_characters_window' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'CayleyGraphsSecondEigenvalue.MaxLeanProp9.cayleyCycleGraph_table1_eigenvalues' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.Table1Uniform.exists_perm_cycleType_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.Table1Uniform.coeff_psum_one_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.Table1Uniform.permChar_one_eq_multinomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.Table1Uniform.permChar_cycle_eq_sum_multinomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.Table1Uniform.mnChi_triv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Table1Uniform.mnChi_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Table1Uniform.mnChi_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Table1Uniform.mnChi_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Table1Uniform.mnChi_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Table1Uniform.conjP_isPartition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.Table1Uniform.conjP_conjP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Table1Uniform.hookProd_conjP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Table1Uniform.dim_conjP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Table1Uniform.betaVec_conjP_reflected_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CayleyGraphsSecondEigenvalue.Table1Uniform.mnCycle_conjP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Table1Uniform.mnChi_conjP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Table1Uniform.conjP_triv' depends on axioms: [propext, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Table1Uniform.conjP_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Table1Uniform.conjP_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyGraphsSecondEigenvalue.Table1Uniform.table1_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CayleyGraphsSecondEigenvalue.PaperMaxLean.paper_proposition_9' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

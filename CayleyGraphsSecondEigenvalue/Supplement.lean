@@ -5,7 +5,13 @@ Attribution: AI systems built and directed by Tyler B. Hughes.
 module
 
 public import CayleyGraphsSecondEigenvalue.Basic
-import Mathlib.Tactic
+import Mathlib.Data.Finset.Powerset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Parity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
 
 /-!
 # Supplement: two compared theorems and eleven supporting results

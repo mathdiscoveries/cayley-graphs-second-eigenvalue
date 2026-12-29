@@ -11,20 +11,30 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Algebra.Group.Even
 public import Mathlib.Algebra.Ring.Parity
-import Mathlib.Tactic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Parity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Push
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Nat.Choose.Basic
 
 /-!
 # Proved library: `CayleyGraphsSecondEigenvalue`
 
-This module proves 23 of the 28 theorems selected in `comparator.json` (exported via
+This module proves 23 of the 30 theorems selected in `comparator.json` (exported via
 `Solution.lean` against `Challenge.lean`), and defines 19 of the 34 compared definitions.
 The other theorems and lemmas below are supporting results that `Challenge.lean` does not
-state. The remaining five selected theorems are proved in `Supplement`
+state. The remaining seven selected theorems are proved in `Supplement`
 (`conjecture_6_1_unique_23_count`, `conjecture_6_1_family_full`), `Spectrum` (`table1_window`,
-`spectrum23_certificate`) and `PaperMaxLean` (`paper_proposition_9`).
+`spectrum23_certificate`), `Table1Uniform` (`table1_all`), `MaxLeanProp9`
+(`cayleyCycleGraph_table1_eigenvalues`), and `PaperMaxLean` (`paper_proposition_9`).
 
 Li, Xia and Zhou (J. Combin. Theory Ser. A 206 (2024) 105885, arXiv:2302.04022v1),
 Conjectures 4.1 and 6.1 on the second largest eigenvalue of the normal Cayley graph
@@ -43,10 +53,12 @@ Attribution: AI systems built and directed by Tyler B. Hughes.
 * The normalized characters `chiSgn … chiA` are the closed forms of Li–Xia–Zhou Table 2
   (citing Parzanchevski–Puder 2020) together with Lemma 2.3 (`χ_{ζ'} = sgn · χ_ζ`), with
   `j = n - k` fixed points, evaluated in `ℚ`. This module takes them as definitions and
-  proves nothing about representations of `S_n`. For odd `7 ≤ n ≤ 25`,
-  `MaxLeanProp9.table1_irreducible_characters_window` proves that all seven are normalized
-  irreducible characters of `S_n` at every `k`-cycle (`2 ≤ k ≤ n`), using the character theory
-  of `SymmetricGroupCharacters`. For `n > 25`, Table 2 and Lemma 2.3 remain external input.
+  proves nothing about representations of `S_n`. For every `n ≥ 5`,
+  `Table1Uniform.table1_all`, `MaxLeanProp9.table1_irreducible_characters`, and
+  `MaxLeanProp9.cayleyCycleGraph_table1_eigenvalues` prove unconditionally that all seven are
+  normalized irreducible characters of `Equiv.Perm (Fin n)` at every `k`-cycle (`2 ≤ k ≤ n`)
+  and that their Frobenius sums `cayleyEig` are actual real adjacency eigenvalues of
+  `cayleyCycleGraph n I` for every `I ⊆ Finset.Icc 2 n`.
 * The reduction of the second largest eigenvalue to the four candidate
   partitions (Li–Xia–Zhou Theorem 4.6(c), Theorem 6.3(b)) is NOT formalized; the
   conjectures as printed compare only the candidate eigenvalues, and that comparison is
