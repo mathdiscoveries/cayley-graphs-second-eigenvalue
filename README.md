@@ -22,7 +22,7 @@ lake env lean CayleyGraphsSecondEigenvalue/VerifyDraft4.lean
 lake env lean CayleyGraphsSecondEigenvalue/Sanity.lean
 ```
 
-The record of these checks is `CayleyGraphsSecondEigenvalue/receipt.json`, with the axiom list in `CayleyGraphsSecondEigenvalue/axioms.out`; both are of `Verify.lean`, of which `VerifyDraft4.lean` is a copy. `receipt-draft4.json` and `axioms-draft4.out` in the same folder are older records, of 228 theorems, from before `Table1Uniform.lean` was added.
+The record of these checks is `CayleyGraphsSecondEigenvalue/receipt.json`, with the axiom list in `CayleyGraphsSecondEigenvalue/axioms.out`; both are of `Verify.lean`, of which `VerifyDraft4.lean` is a copy. `axioms-draft4.out` in the same folder is an older axiom list, of 228 theorems, from before `Table1Uniform.lean` was added.
 
 ## Prior Work and Antecedents
 
