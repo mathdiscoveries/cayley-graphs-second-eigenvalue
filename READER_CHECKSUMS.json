@@ -759,9 +759,9 @@
       "path": "formalization.yaml",
       "source_sha256": "dc62d9a3b3ae4a5bfe9f4a74e5791e0683eba5b067311556bdfd586e98076f2e",
       "source_lines": 286,
-      "reader_sha256": "af838bc12a08a4c9ef4ef5abd318ac7a857bd8fef2805d9098747bbe839e6a26",
+      "reader_sha256": "5fc9081780c417fa62aa38da8290d9cd26ed7d0559af83951149e0f2e8a64e52",
       "reader_lines": 286,
-      "summary": "standalone reader metadata export"
+      "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
     },
     {
       "path": "sources/litsearch.md",
