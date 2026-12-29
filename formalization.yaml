@@ -32,8 +32,8 @@ sources:
     id: "doi:10.1016/j.jcta.2024.105885"
     type: paper
     location: "https://doi.org/10.1016/j.jcta.2024.105885"
-    relationship: background
-    note: "Source posing Conjectures 4.1 and 6.1 and supplying the Table 2 character formulas and Lemma 2.3 (it does not prove Conjecture 4.1 or refute Conjecture 6.1; those are the submitted results). Its background hook-character comparison (Lemma 4.3(d), originally stated by Li-Xia-Zhou as lambda_{(n-2,1^2)} >= lambda_{(3,1^{n-3})} with equality iff I contains only odd numbers other than n-1 and n-2) is reproved on the submitted Conjecture 6.1 domain (odd n >= 7 and admissible {n-1, n} subseteq I subseteq {2,...,n}) via conjecture_6_1_differences, conjecture_6_1_integrality, and conjecture_6_1_classify_even: on this domain, n-1 is even and mandatory while n-2 is odd, so the two hook-character sums satisfy lambda_{(n-2,1^2)}^I >= lambda_{(3,1^{n-3})}^I with equality if and only if I contains no even length at most n-3 (for example, equality holds at n = 7, I = {5, 6, 7}). The Table 2 closed forms (with Lemma 2.3) are now proved uniformly for all n >= 5 against Murnaghan-Nakayama and S_n character theory by Table1Uniform.table1_all, MaxLeanProp9.table1_irreducible_characters, and MaxLeanProp9.cayleyCycleGraph_table1_eigenvalues (with table1_window retained for odd 7 <= n <= 25). Proposition 2.1 and Theorems 4.6(c) and 6.3(b) are not formalized. Full LaTeX source of arXiv:2302.04022v1 read; theorem and lemma numbering follows arXiv:2302.04022v1."
+    relationship: adapts
+    note: "Source posing Conjectures 4.1 and 6.1 and supplying the Table 2 character formulas and Lemma 2.3 (it does not prove Conjecture 4.1 or refute Conjecture 6.1; those are the submitted results). The package adapts the hook-character comparison of Lemma 4.3(d) to the submitted Conjecture 6.1 domain (odd n >= 7 and admissible {n-1, n} subseteq I subseteq {2,...,n}) via conjecture_6_1_differences, conjecture_6_1_integrality, and conjecture_6_1_classify_even. On this domain, n-1 is even and mandatory while n-2 is odd, so the two hook-character sums satisfy lambda_{(n-2,1^2)}^I >= lambda_{(3,1^{n-3})}^I with equality if and only if I contains no even length at most n-3 (for example, equality holds at n = 7, I = {5, 6, 7}). For n ≥ 5 and 2 ≤ k ≤ n, Table1Uniform.table1_all proves the seven normalized k-cycle formulas for B, A, T, H, sign, Tc and Hc based on Table 2 and Lemma 2.3. Table1Uniform.mnChi_conjP proves the transposition identity for every partition of n and 1 ≤ k ≤ n. CayleySpectrum.lean proves the normal Cayley eigenvalue and multiplicity formulas of Proposition 2.1 in block form. The general ranking results in Theorems 4.6(c) and 6.3(b) remain external. Full LaTeX source of arXiv:2302.04022v1 read; theorem and lemma numbering follows arXiv:2302.04022v1."
   - title: "The second largest eigenvalue of Cayley graphs on symmetric groups"
     authors:
       - "Yuxuan Li"
@@ -50,8 +50,8 @@ sources:
     id: "doi:10.1090/tran/8155"
     type: paper
     location: "https://doi.org/10.1090/tran/8155"
-    relationship: background
-    note: "Full text read from arXiv:1804.02776v3 (Lemma 2.1, Theorem 1.7, and Table 1, the source of Table 2 in Li, Xia, and Zhou). Table 1 rows for chiB/chiT/chiH/chiA (and their conjugates) are proved unconditionally for all n >= 5 against Murnaghan-Nakayama and S_n character theory by Table1Uniform.table1_all and MaxLeanProp9.table1_irreducible_characters / cayleyCycleGraph_table1_eigenvalues (and on odd 7 <= n <= 25 by table1_window)."
+    relationship: adapts
+    note: "Full text read from arXiv:1804.02776v3 (Lemma 2.1, Theorem 1.7, and Table 1, the source of Table 2 in Li, Xia, and Zhou). Lean specializes the B, T, H and A rows of Table 1 to k-cycles. For n ≥ 5 and 2 ≤ k ≤ n, Table1Uniform.table1_all proves these four normalized character formulas together with those for sign, Tc and Hc. Table1Uniform.mnChi_conjP proves the transposition identity for every partition of n and 1 ≤ k ≤ n. For n ≥ 5, MaxLeanProp9.table1_irreducible_characters realizes all seven formulas as normalized irreducible character values on k-cycles (2 ≤ k ≤ n) in any complex group algebra block decomposition of S_n. For the same n and every I ⊆ {2,…,n}, MaxLeanProp9.cayleyCycleGraph_table1_eigenvalues realizes their sums over k ∈ I, weighted by class size, as real adjacency eigenvalues of Cay(S_n, C(n, I)). Spectrum.table1_window checks the seven formulas for odd 7 ≤ n ≤ 25 and 2 ≤ k ≤ n."
   - title: "The hook graphs of the symmetric group"
     authors:
       - "J. S. Frame"
@@ -60,8 +60,8 @@ sources:
     id: "doi:10.4153/CJM-1954-030-1"
     type: paper
     location: "https://doi.org/10.4153/CJM-1954-030-1"
-    relationship: background
-    note: "Full text read (Theorem 1, eq. (2.4)): hook length formula for the degree f^lambda = n! / H_lambda used in Spectrum.lean."
+    relationship: adapts
+    note: "Full text read (Theorem 1, eq. (2.4)). Step 0.1 uses the hook length formula. For a partition of n with at most m rows, SymmetricGroupCharacters.frobChar_one_eq_dim proves that the Frobenius character at the identity equals Spectrum.dim, the quotient of n! by the hook product, and that this degree is positive."
   - title: "On the second largest eigenvalue of some Cayley graphs of the Symmetric Group"
     authors:
       - "Johannes Siemons"
@@ -112,7 +112,7 @@ sources:
     location: "arXiv:2607.29018 (2026). https://arxiv.org/abs/2607.29018"
     relationship: background
     author_endorsement: not-contacted
-    note: "Neighbouring background result deciding the Aldous property of normal Cayley graphs on symmetric groups, distinct from identifying which of the four candidate representations attains the second eigenvalue of Cay(S_n, C(n, I)) (not formalized here)."
+    note: "Lv and Zhou decide the Aldous property for several classes of normal Cayley graphs on symmetric groups, with mixed-support exceptions described after Corollary 1.7 in v2 (p. 7). Their result does not identify which of the four candidate representations attains the second eigenvalue of Cay(S_n, C(n, I)) and is not formalized here."
   - title: "The Aldous property for normal Cayley graphs on symmetric groups defined by support sizes"
     authors:
       - "Chenhui Lv"
@@ -179,8 +179,8 @@ sources:
     id: "doi:10.1007/BF00535487"
     type: paper
     location: "https://doi.org/10.1007/BF00535487"
-    relationship: background
-    note: "Background: Lemma 5, the eigenvalues of a normal Cayley graph as normalized characters."
+    relationship: adapts
+    note: "Step 0.4 uses the character formula of Lemma 5. For a finite group and an inverse-closed, conjugacy-invariant set S excluding the identity, CayleySpectrum.GroupAlgebraBlocks.cayley_hasEigenvalue_iff identifies the complex adjacency eigenvalues of the Cayley graph with the sums of normalized irreducible character values over S. CayleySpectrum.GroupAlgebraBlocks.cayley_eigenspace_finrank gives the dimension of each eigenspace as the sum of the squared degrees of the corresponding blocks."
   - title: "Cayley graphs of finite groups"
     authors:
       - "Paul-Hermann Zieschang"

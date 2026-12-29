@@ -318,8 +318,8 @@ theorem conjecture_6_1_family_full (a : ℕ) (ha : Even a) (h4 : 4 ≤ a) :
 
 /-! ## The four closed forms as one statement -/
 
-/-- Theorem 1, Part 2 of the written proof (Lemma "Closed forms of the terms" of the paper): for
-odd `n ≥ 7`, with `j = n - k`, `φ = phi41` and `c_n = 3n(n-1)(n-3)`, the four closed forms of
+/-- Theorem 1, Part 2 of the written proof (Appendix A.1, proof of Lemma 11 of the paper):
+for odd `n ≥ 7`, with `j = n - k`, `φ = phi41` and `c_n = 3n(n-1)(n-3)`, the four closed forms of
 `F_k` (for `k = 2`, even `k` from `4` to `n-3`, odd `k` from `5` to `n-2`, and `k = 3`) hold
 and each right-hand side is positive. Stated as the conjunction of `F41_two`,
 `F41_even`, `F41_odd` and `F41_three`. -/

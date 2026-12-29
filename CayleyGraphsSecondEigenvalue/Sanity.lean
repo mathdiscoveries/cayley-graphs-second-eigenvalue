@@ -19,9 +19,9 @@ Attribution: AI systems built and directed by Tyler B. Hughes.
 * `<thm>_nonvacuous`: for every Spec theorem with binders, a proof of its
   hypothesis-satisfiability proposition `∃ b₁, …, ∃ bₙ, True` over every binder,
   hypotheses included, witnessing that the stated hypotheses are jointly satisfiable.
-* `<def>_ground` / `<def>_mutant`: for every custom definition, a ground-truth
-  value (checked by hand against the character table of `S_4`, `S_5`, `S_6`,
-  `S_7` or a cycle count) and a planted mutant the definition rejects.
+* `<def>_ground` / `<def>_mutant`: for every custom definition, a positive test
+  and a negative test. These involve character values, cycle counts, arithmetic,
+  partition operations and graph properties, including cases at orders 3 and 23.
 -/
 
 @[expose] public section

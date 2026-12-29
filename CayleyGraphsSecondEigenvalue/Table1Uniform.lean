@@ -25,7 +25,7 @@ Proves uniformly for every `n ≥ 5` and every `2 ≤ k ≤ n` (without upper bo
 `chiTc`, `chiHc`) equal the normalized Murnaghan–Nakayama character values `Spectrum.mnChi` of
 their respective partitions:
 
-* For the two- and three-row shapes `[n]`, `[n - 1, 1]`, `[n - 2, 2]`, `[n - 2, 1, 1]`, and
+* For the one-, two- and three-row shapes `[n]`, `[n - 1, 1]`, `[n - 2, 2]`, `[n - 2, 1, 1]`, and
   `[n - 3, 2, 1]`, expands `frobChar` via `frobChar_eq_sum_permChar` and evaluates the permutation
   characters on a `k`-cycle and on `1` directly via `permPowerSum_cycle` and multinomial
   coefficients.

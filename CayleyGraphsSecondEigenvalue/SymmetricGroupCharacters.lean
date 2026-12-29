@@ -25,12 +25,15 @@ symmetric group `Equiv.Perm (Fin n)` via Frobenius's symmetric-polynomial / Vand
 2. **Double counting**: `∑_{g ∈ S_n} P_g(X) P_g(Y) = n! · cauchyHomog m n`.
 3. **Frobenius virtual characters**: `frobChar m n β g := [X^β](vanderRev m * permPowerSum (Fin m) g)`
    is a `ℤ`-linear combination of permutation characters, satisfies `frobChar m n β g⁻¹ = frobChar m n β g`,
-   and is orthonormal across strictly decreasing `β` via `CauchyFrobenius.det_geomSeries_eq`.
+   and is orthonormal across strictly decreasing `β` with sum `n + m*(m-1)/2`
+   via `CauchyFrobenius.det_geomSeries_eq`.
 4. **Hook length formula (`frobChar_one_eq_dim`)**: via `det_descFactorial_rev` and the
    row-by-row hook bijection `{1, ..., β_i} = {h(i,j)} ⊔ {β_i - β_r : i < r}`,
-   `frobChar m n (betaVec m l) 1 = Spectrum.dim l > 0` for every valid partition `l` of `n`.
+   `frobChar m n (betaVec m l) 1 = Spectrum.dim l > 0` for every valid partition `l` of `n`
+   with `l.length ≤ m`.
 5. **Murnaghan–Nakayama rule at `k`-cycles (`frobChar_cycle_eq_mnCycle`)**: via the
-   alternating property of `vanderRev m`, for every `k`-cycle `g ∈ S_n` (`g.cycleType = {k}`),
+   alternating property of `vanderRev m`, for every partition `l` of `n` with `l.length ≤ m`,
+   every `2 ≤ k ≤ n` and every `g ∈ S_n` with `g.cycleType = {k}`,
    `frobChar m n (betaVec m l) g = Spectrum.mnCycle l k`.
 -/
 

@@ -3,13 +3,332 @@
   "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
-      "path": "CayleyGraphsSecondEigenvalue/SymmetricGroupCharacters.lean",
-      "source_sha256": "5762ede77be1355a3d6eb7fe901f6c584aaf8b1b1e14e975613b069c7fedf200",
-      "source_lines": 2210,
-      "reader_sha256": "5762ede77be1355a3d6eb7fe901f6c584aaf8b1b1e14e975613b069c7fedf200",
-      "reader_lines": 2210,
+      "path": "CayleyGraphsSecondEigenvalue/Spectrum.lean",
+      "source_sha256": "13b43ef3fb442413e51ab7723d60afdd500fb43a059c3f1d742afcc0631ca252",
+      "source_lines": 967,
+      "reader_sha256": "13b43ef3fb442413e51ab7723d60afdd500fb43a059c3f1d742afcc0631ca252",
+      "reader_lines": 967,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "b40e5d2a2a7ac14739e025b3cfdeb04069d4461fcb5fe6e33fddd28d376fa8fe",
+      "dossier_sha256": "c82bc173e4a118edbfb39f78fb8711be8c9f45738be7561d47613c51c244673c",
+      "dossier_code_sha256": "ed9bf4f7e090336d65194eba6fb2b98f6f23844e4a7a3236104d0d997df967a1",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "mod_doc"
+        ],
+        [
+          443,
+          false,
+          "mod_doc"
+        ],
+        [
+          570,
+          false,
+          "decl_doc"
+        ],
+        [
+          597,
+          false,
+          "decl_doc"
+        ],
+        [
+          600,
+          false,
+          "mod_doc"
+        ],
+        [
+          600,
+          false,
+          "decl_doc"
+        ],
+        [
+          605,
+          false,
+          "decl_doc"
+        ],
+        [
+          607,
+          false,
+          "decl_doc"
+        ],
+        [
+          611,
+          false,
+          "decl_doc"
+        ],
+        [
+          615,
+          false,
+          "decl_doc"
+        ],
+        [
+          620,
+          false,
+          "decl_doc"
+        ],
+        [
+          624,
+          false,
+          "mod_doc"
+        ],
+        [
+          624,
+          false,
+          "decl_doc"
+        ],
+        [
+          629,
+          false,
+          "decl_doc"
+        ],
+        [
+          643,
+          false,
+          "decl_doc"
+        ],
+        [
+          656,
+          false,
+          "decl_doc"
+        ],
+        [
+          681,
+          false,
+          "decl_doc"
+        ],
+        [
+          689,
+          false,
+          "decl_doc"
+        ],
+        [
+          725,
+          false,
+          "decl_doc"
+        ],
+        [
+          733,
+          false,
+          "decl_doc"
+        ],
+        [
+          751,
+          false,
+          "mod_doc"
+        ],
+        [
+          751,
+          false,
+          "decl_doc"
+        ],
+        [
+          754,
+          false,
+          "decl_doc"
+        ],
+        [
+          756,
+          false,
+          "decl_doc"
+        ],
+        [
+          760,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CayleyGraphsSecondEigenvalue/Supplement.lean",
+      "source_sha256": "9b9a1ff0af0f25bb1f58c2854839f1f9f7a3a199d834fca0cff00c1ec34f0e1f",
+      "source_lines": 354,
+      "reader_sha256": "9b9a1ff0af0f25bb1f58c2854839f1f9f7a3a199d834fca0cff00c1ec34f0e1f",
+      "reader_lines": 354,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "a431a6e1a87362daec7f95020be0117ac65c8e7cffa7f4342a1f71f3051c6e4c",
+      "dossier_code_sha256": "ae76975ee4221f29e0260777cd042200423c6a16478039153ff0926b354f6180",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "mod_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "mod_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "mod_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "mod_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "mod_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          198,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "mod_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CayleyGraphsSecondEigenvalue/SymmetricGroupCharacters.lean",
+      "source_sha256": "8d5c2b22ded6889c325b6b57681bd34d89162befe75ea2adad6b95db3fa44ad3",
+      "source_lines": 2213,
+      "reader_sha256": "8d5c2b22ded6889c325b6b57681bd34d89162befe75ea2adad6b95db3fa44ad3",
+      "reader_lines": 2213,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "5762ede77be1355a3d6eb7fe901f6c584aaf8b1b1e14e975613b069c7fedf200",
       "dossier_code_sha256": "7bb4dab16fb2592a7511b6eec03ba8278d5e910ecd0b1d0d530d67d033dfe310",
       "dossier_doc_slots": [
         [
@@ -232,6 +551,167 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "5762ede77be1355a3d6eb7fe901f6c584aaf8b1b1e14e975613b069c7fedf200",
+        "b40e5d2a2a7ac14739e025b3cfdeb04069d4461fcb5fe6e33fddd28d376fa8fe"
+      ]
+    },
+    {
+      "path": "CayleyGraphsSecondEigenvalue/Table1Uniform.lean",
+      "source_sha256": "717db67366b76c092e1ddc2cef7389e279eeb755dcdade353bea581fd7ea3d90",
+      "source_lines": 1751,
+      "reader_sha256": "717db67366b76c092e1ddc2cef7389e279eeb755dcdade353bea581fd7ea3d90",
+      "reader_lines": 1751,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "ac127914d49c697c2c29e8496ecb529517f9bd80b3f69f7545aa66f1411a06b5",
+      "dossier_code_sha256": "ba7e960dcb83e6e4c09e3bf95e1d8ce71bbee60e61d76cd4f7b44ed47f27e13f",
+      "dossier_doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "mod_doc"
+        ],
+        [
+          231,
+          false,
+          "mod_doc"
+        ],
+        [
+          495,
+          false,
+          "mod_doc"
+        ],
+        [
+          588,
+          false,
+          "mod_doc"
+        ],
+        [
+          598,
+          false,
+          "decl_doc"
+        ],
+        [
+          625,
+          false,
+          "decl_doc"
+        ],
+        [
+          660,
+          false,
+          "decl_doc"
+        ],
+        [
+          698,
+          false,
+          "decl_doc"
+        ],
+        [
+          799,
+          false,
+          "decl_doc"
+        ],
+        [
+          901,
+          false,
+          "mod_doc"
+        ],
+        [
+          915,
+          false,
+          "decl_doc"
+        ],
+        [
+          984,
+          false,
+          "decl_doc"
+        ],
+        [
+          1017,
+          false,
+          "decl_doc"
+        ],
+        [
+          1064,
+          false,
+          "decl_doc"
+        ],
+        [
+          1068,
+          false,
+          "decl_doc"
+        ],
+        [
+          1187,
+          false,
+          "decl_doc"
+        ],
+        [
+          1370,
+          false,
+          "decl_doc"
+        ],
+        [
+          1551,
+          false,
+          "decl_doc"
+        ],
+        [
+          1556,
+          false,
+          "mod_doc"
+        ],
+        [
+          1556,
+          false,
+          "decl_doc"
+        ],
+        [
+          1561,
+          false,
+          "decl_doc"
+        ],
+        [
+          1579,
+          false,
+          "decl_doc"
+        ],
+        [
+          1594,
+          false,
+          "decl_doc"
+        ]
       ]
     },
     {
@@ -255,31 +735,31 @@
       "path": "CayleyGraphsSecondEigenvalue/fidelity.json",
       "source_sha256": "8af41474094fee617a16ceaabcabee547e6a1166ac5ebd0c281c52bd269a7c7b",
       "source_lines": 662,
-      "reader_sha256": "bd3ac2477f3ee1fc219b2d21de657668df4bf062e01094ffbba13e5ca5142979",
-      "reader_lines": 614,
-      "summary": "standalone reader metadata export; reader prose normalized"
+      "reader_sha256": "257b4e357d17a4b387972f4696bed74b44c68b592b9ecf67de0e62db260944b4",
+      "reader_lines": 615,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "CayleyGraphsSecondEigenvalue/receipt.json",
-      "source_sha256": "bc63c81280915a6d78d9e70515cce3e8f10691102c508e6aa0d841232d3629b1",
-      "source_lines": 6262,
-      "reader_sha256": "d5ba91a42cdf30566fc1c52119d9095ef40a3b598549b949e0bce8a8f0b82189",
-      "reader_lines": 5301,
+      "source_sha256": "622cc0e223fdc3ba6004d177626bab9110e1b97c26d417aa95839ed12406dc07",
+      "source_lines": 6281,
+      "reader_sha256": "4f24a416cee363f5b473511675f495876a564a35f75138ecf81d392bad4986e4",
+      "reader_lines": 5302,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "bb1033025afe4a89098ef0b2f7027f1125659a92cdd4716af17d120aee8b204d",
+      "source_sha256": "c5e1fdb228a641f15f8fd7374a596dd8456f1bd08671bd72f028392e784883b9",
       "source_lines": 53,
-      "reader_sha256": "b298670ca1be4bdc4c3933617f65dc7ce1c88e5aeb4c6d97454898e11c41f888",
+      "reader_sha256": "cc7257d950221363b6325dd5d07c38a208e61cf510e8e63f268be1c1c6e3dd3a",
       "reader_lines": 55,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "fe9b9c9737875fb7d0e1704fa888d3bd24be314ccaed58ba1e2fc6fc10a80f39",
+      "source_sha256": "dc62d9a3b3ae4a5bfe9f4a74e5791e0683eba5b067311556bdfd586e98076f2e",
       "source_lines": 286,
-      "reader_sha256": "e6e41cf44b1d02e8ee92dcc1fec9127e14fa609c52e3c4497614cbf1a14e624c",
+      "reader_sha256": "af838bc12a08a4c9ef4ef5abd318ac7a857bd8fef2805d9098747bbe839e6a26",
       "reader_lines": 286,
       "summary": "standalone reader metadata export"
     },

@@ -19,11 +19,11 @@ import Mathlib.Tactic.SplitIfs
 Copyright (c) 2026 Tyler B. Hughes. Released under the Apache 2.0 license.
 Attribution: AI systems built and directed by Tyler B. Hughes.
 
-This module moves two finite computations of the paper into the Lean kernel. Each finite
-numerical check is proved by `decide +kernel` over tree-structured recursion on `partsAux`
-(keeping kernel stack depth bounded by `O(n)` for independent kernels such as `nanoda`), so
-the kernel itself evaluates the combinatorics; no `native_decide` and no compiled code is
-trusted.
+This module moves two finite computations of the paper into the Lean kernel. The main
+numerical checks use `decide +kernel`. The Table 1 checks use `checkTable1N`. The large
+partition checks use `allPartsAux` and `sumPartsAux` to follow the recursion tree of
+`partsAux`. The kernel itself evaluates the combinatorics without trusting `native_decide`
+or compiled code.
 
 * `table1_window`: the closed forms `chiSgn … chiA` of the frozen specification (Table 2
   and Lemma 2.3 of Li, Xia and Zhou) agree with the Murnaghan–Nakayama value
