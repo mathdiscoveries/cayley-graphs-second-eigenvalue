@@ -741,7 +741,7 @@
     },
     {
       "path": "CayleyGraphsSecondEigenvalue/receipt.json",
-      "source_sha256": "622cc0e223fdc3ba6004d177626bab9110e1b97c26d417aa95839ed12406dc07",
+      "source_sha256": "9f77668244ed2456bfb0ab38d8c24e1ac4223417f635e2b530b36be3806b75ae",
       "source_lines": 6281,
       "reader_sha256": "4f24a416cee363f5b473511675f495876a564a35f75138ecf81d392bad4986e4",
       "reader_lines": 5302,
@@ -757,9 +757,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "dc62d9a3b3ae4a5bfe9f4a74e5791e0683eba5b067311556bdfd586e98076f2e",
+      "source_sha256": "81b6cbfa0780beb5692e328ea9c0ee7e7dbc9fb99c735e5130f7f053b86205ee",
       "source_lines": 286,
-      "reader_sha256": "5fc9081780c417fa62aa38da8290d9cd26ed7d0559af83951149e0f2e8a64e52",
+      "reader_sha256": "e86d154a5c265b378e2bc0051530d02b585760fd4de75fd3e9cdaf763cfa84f3",
       "reader_lines": 286,
       "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
     },
