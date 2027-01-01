@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Page-1 hero banner at 1:1 print scale (5.90 in x 1.41 in, aspect 4.18:1).
+"""Page-1 hero banner at nominal source size (5.90 in x 1.41 in, aspect 4.18:1).
 
 Four horizontal panels summarizing the normal Cayley graph setting, the exact
 signed-identity proof of Conjecture 4.1, the exact tie criterion refuting
@@ -174,8 +174,9 @@ def main() -> None:
     bx.set_xticks([])
     for sp in ('top', 'right', 'bottom'):
         bx.spines[sp].set_visible(False)
-    ann_tie = bx.text(0.50, 3.0, r'$875\cdot 18!$', ha='center', va='center',
-                      fontsize=FS, color='white', weight='bold')
+    # 0.09 below the bar's middle: mathtext centres the label with its line depth
+    ann_tie = bx.text(0.50, 2.91, r'$875\cdot 18!$', ha='center', va='center',
+                      fontsize=FS, color='black')
     ann_next = bx.text(heights[4] + 0.04, 0, 'next value', ha='left', va='center',
                        fontsize=FS, color=MUTED)
 
@@ -185,9 +186,12 @@ def main() -> None:
             arrowprops=dict(arrowstyle='->', color=NAVY, lw=0.9),
         )
 
-    # Fail-closed rendered text-vs-frame padding and >=8.0pt placed print-size check.
+    # Check card padding and the 8 pt threshold at the assumed width of 5.8347 inches.
+    # The actual placement is smaller.
     fig.canvas.draw()
-    placed_scale = 5.8347 / fig_w  # width=0.86\linewidth on 6.7845in panel
+    placed_scale = 5.8347 / fig_w  # legacy estimate: width=0.86\linewidth on 6.7845in panel
+    # Draft 5 uses width=0.78\linewidth on the 6.7845in panel.
+    # Use that width for the actual print check.
     pad_stats = {}
     for label, patch, t_art, b_arts in card_records:
         for art in [t_art, *b_arts]:

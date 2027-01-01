@@ -1,12 +1,21 @@
 #!/usr/bin/env python3
-"""Standalone parser and exact-arithmetic verifier for Lean 4 certificates and
-witness tables in `lean/CayleyGraphsSecondEigenvalue/` (zero floats, zero
-hardcoded answers).
+"""Exact checks of finite data stated in `lean/CayleyGraphsSecondEigenvalue/`
+(zero floats, standard library only).
 
-Reads `Spectrum.lean`, `Supplement.lean`, and `Sanity.lean` directly from text,
-extracts every serialized partition list, window bound, spectrum certificate
-conjunct, factorial-family value, and ground/mutant sanity witness, and
-re-verifies each one from first principles over `int` and `fractions.Fraction`.
+Reads `Spectrum.lean`, `Supplement.lean`, and `Sanity.lean` as text and takes
+from them the parameters and values it needs: the range of `table1_window`;
+the order, cycle lengths, partition count, eigenvalues, partitions, degrees,
+multiplicity and ratio in `spectrum23_certificate`, `tied23`, `tied23_facts`
+and `eig_third`; four small ground and mutant theorems; the values in
+`familyN_values` and the power in `admissible61_23_count`. It recomputes them
+over `int` and `fractions.Fraction`. It does not compare the Lean theorems
+clause by clause: identities such as the sum of the squared degrees are checked
+in their standard form.
+
+Of `Sanity.lean` it checks the relations that match the one-line pattern in
+`verify_supplement_and_sanity` and whose two sides `eval_sanity_expr` can
+evaluate, and it skips the others. The text summary gives their number in its
+last line, the JSON output as `sanity_relations_verified`.
 
 Every CLI option carries a single-letter form (`-l`, `-o`, `-j`, `-q`, `-h`).
 """
@@ -374,7 +383,8 @@ def verify_supplement_and_sanity(lean_dir: Path) -> dict:
     m_pow = re.search(r'\((\d+)\s*:\s*ℕ\)\s*\^\s*(\d+)\s*=\s*(\d+)', ac_blk)
     require(int(m_pow.group(1)) ** int(m_pow.group(2)) == int(m_pow.group(3)), m_pow.groups())
 
-    # Sanity: parse and evaluate every single-line ground/mutant relation.
+    # Sanity: relations that match this pattern and whose two sides
+    # eval_sanity_expr can evaluate; the others are skipped.
     sanity_checked = 0
     for m in re.finditer(
         r'theorem\s+(\w+)\s*:\s*([^\n:=]+?)\s*(=|≠|<)\s*([^\n:=]+?)\s*:=',
@@ -483,7 +493,7 @@ def eval_sanity_expr(expr: str) -> Fraction | None:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        description='Parse and replay Lean 4 certificates and sanity witnesses directly from .lean sources.'
+        description='Repeat finite checks of the Lean 4 certificates and sanity relations directly from .lean sources.'
     )
     p.add_argument(
         '-l', '--lean-dir',
@@ -529,7 +539,7 @@ def main(argv: list[str] | None = None) -> int:
             f"  Spectrum.spectrum23_certificate: {report['partitions_verified']} partitions of {report['spectrum_order']} at I = {report['spectrum_cycles']} verified (4-way tie, multiplicity {report['multiplicity_second']})\n"
             f"  Spectrum ground/mutant checks: {report['ground_theorems_verified']} theorems verified\n"
             f"  Supplement.familyN_values: {report['supplement_family_values_verified']} orders + admissible count verified\n"
-            f"  Sanity.lean closed relations: {report['sanity_relations_verified']} ground/mutant assertions verified\n"
+            f"  Sanity.lean closed relations: {report['sanity_relations_verified']} verified\n"
         )
     if args.out is not None:
         args.out.write_text(text, encoding='utf-8')

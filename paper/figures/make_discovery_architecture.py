@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Section 1 Discovery & Proof Architecture schematic (`figure*[t]`, 1:1 scale).
+"""Section 1 Discovery & Proof Architecture schematic (nominal 7-inch
+source width, scaled to 0.98 of text width in each edition).
 
 Three columns per row: (i) what was found, (ii) how it was found, and
 (iii) how it is proved in the paper (`Lean 4 kernel` and a
